@@ -103,7 +103,7 @@ axes:
   output_pin: gpio.6
   enable_pin: NO_PIN
   direction_pin: NO_PIN
-  spinup_ms: 0
+  spinup_ms: 4000               # VFD ramps 0-400 Hz in 5 s (P06.01), ~3.75 s to 18000 rpm; wait before cutting after M3/S change
   spindown_ms: 0
   tool_num: 0
   speed_map: 0=0.000% 24000=100.000%
