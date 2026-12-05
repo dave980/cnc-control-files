@@ -27,9 +27,9 @@ Last updated 2026-12-05. Items marked *(pending)* still need confirming. Copies 
 | **End stop** | Insert at **X −350, Y −8** | Post 12.96 mm diameter, so the **sheet's rear edge sits at Y −14.48**. Use it for tile 1 only, and **remove it before sliding the sheet**. |
 | **Insert R** (threaded) | Planned at X −25, Y −287. **The pin actually stands at about X −25.5.** | M14 to M10 brass insert, 12.25 mm bore, 18 mm deep, set 0.5 to 1 mm below the spoilboard surface. Pin 10.05 mm, threaded, can be tightened. **Metal: never cut deeper than the surface over it.** |
 | **Hole R2** (dowel) | **X −690, Y −287** | Plain bored hole: programmed 10.30, cuts about 10.08, 15 mm deep, takes a 10 mm dowel. File `spoilboard_hole_R2.nc`. Whether it has been cut yet *(pending)*. |
-| **Spoilboard** | Surface at about machine Z −89.7 to −93.8 | **Not flat: about 4.1 mm variation.** Flattening isn't practical. Through-cuts use a height map instead. See section 5. |
+| **Spoilboard** | Surface at about machine Z −96.4 to −99.8 with the current bit | **Not flat: about 3.4 mm variation**, lowest toward X −1200. Flattening isn't practical. Through-cuts use a height map instead. See section 5. |
 
-Spoilboard probe readings from 2026-12-05 (machine Z, 6 points): at X −30 / −600 / −1200 and Y 0, −91.953, −89.666, −89.750. At the same X points and Y −1150, −90.381, −91.369, −93.791. A 4 × 3 grid with `probe_spoilboard_grid.nc` is *(pending)*. The touch plate is **0.5 mm** thick.
+Spoilboard height map, 2026-12-05: 4 × 3 grid at X −30 / −400 / −800 / −1200 and Y 0 / −575 / −1150, probed with the 0.5 mm plate. Stored in `cnc/spoilboard_heightmap.csv` (raw PRB and surface = PRB − 0.5). The readings depend on the bit's stick-out, so use **differences** between points, not the raw numbers, once the bit has been changed. To read probe results, pause **after** each G38.2 (`probe_spoilboard_redo.nc`); the WebUI terminal scrolls them away within seconds.
 
 ## 3. Tiling (sheets longer than the bed)
 
@@ -50,9 +50,11 @@ Spoilboard probe readings from 2026-12-05 (machine Z, 6 points): at X −30 / �
 
 ## 5. Through-cutting on the uneven spoilboard
 
-- A fixed depth (for example 16.2 for 15.9 MDF) won't cut through over the low areas, because the bed varies by 4.1 mm.
-- **Chosen fix:** build a height-map correction into the G-code. Each cut's depth follows the probed surface and ends **0.5 mm into the spoilboard** everywhere *(in progress)*.
-- **Never cut more than about 0.3 mm into the spoilboard within about 15 mm of insert R** (brass).
+- A fixed depth won't cut through over the low areas, because the bed varies by about 3.4 mm.
+- **Chosen fix:** `tools/heightmap_tiles.py` splits a VCarve file into tiles like `tile_gcode.py` and remaps every Z from the height map (bilinear, 10 mm steps). The final pass ends **0.5 mm into the spoilboard** everywhere; the passes are scaled between the local sheet top and that depth.
+- **Z0 for these files:** touch off on the **sheet top at machine X −400, Y −575** (grid point 6) on tile 1, and keep it for all tiles. With the bit used for the map, work Z0 then sits at about machine Z −81.6 for 16 mm MDF.
+- **Never cut more than about 0.3 mm into the spoilboard within about 15 mm of insert R** (brass). The script holds that automatically, with 0.5 mm steps near R.
+- Files: `cnc/moulds-heightmap/` (16 mm MDF).
 
 ## 6. Tools, feeds and materials
 
@@ -63,7 +65,7 @@ Spoilboard probe readings from 2026-12-05 (machine Z, 6 points): at X −30 / �
 | MDF profiling | Feed **2500** mm/min, plunge **600** mm/min, about 2.7 to 3 mm per pass. |
 | Bores and holes | 1 mm per helix turn at F1000. **Holes cut about 0.22 mm under the programmed size in MDF.** Program a 10.30 mm hole for 10.08 actual, or 10.45 for 10.23. |
 | Rapids and clearance | **Z10** over the sheet. Any pin or dowel top must sit **below 10 mm** above the sheet. |
-| Mould MDF | Nominal 15.9 mm. **Measure each sheet.** |
+| Mould MDF | Nominal 15.9 mm; the current mould sheets measure **16.0 mm**. **Measure each sheet.** |
 | Test board | 623 × 2465 × 16.25 mm. |
 
 ## 7. FluidNC messages seen
