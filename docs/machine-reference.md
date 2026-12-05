@@ -25,7 +25,7 @@ Last updated 2026-12-05. Items marked *(pending)* still need confirming. Copies 
 |---|---|---|
 | **Fence** (straight edge) | Face at **X0**, along Y | Wood, 19.25 mm high. Cut parallel to Y by `fence_skim.nc`, which cuts Y −1 to Y −1198. Sheets sit on the X-negative side of it. The old aluminium fence was 1.2 mm out over its length, which caused tiling steps. |
 | **End stop** | Insert at **X −350, Y −8** | Post 12.96 mm diameter, so the **sheet's rear edge sits at Y −14.48**. Use it for tile 1 only, and **remove it before sliding the sheet**. |
-| **Insert R** (threaded) | Planned at X −25, Y −287. **The pin actually stands at about X −25.5.** | M14 to M10 brass insert, 12.25 mm bore, 18 mm deep, set 0.5 to 1 mm below the spoilboard surface. Pin 10.05 mm, threaded, can be tightened. **Metal: never cut deeper than the surface over it.** |
+| **Insert R** (threaded) | Planned at X −25, Y −287. **The pin actually stands at about X −25.5.** | M14 to M10 brass insert, 12.25 mm bore, 18 mm deep, set 0.5 to 1 mm below the spoilboard surface. Pin 10.05 mm, threaded, can be tightened. **Metal: never cut more than 0.3 mm into the spoilboard over or near it.** Sheet 1 tile 2 passes about 8.5 mm from its centre, held to 0.3 mm. |
 | **Hole R2** (dowel) | **X −690, Y −287** | Plain bored hole: programmed 10.30, cuts about 10.08, 15 mm deep, takes a 10 mm dowel. File `spoilboard_hole_R2.nc`. Whether it has been cut yet *(pending)*. |
 | **Spoilboard** | Surface at about machine Z −96.4 to −99.8 with the current bit | **Not flat: about 3.4 mm variation**, lowest toward X −1200. Flattening isn't practical. Through-cuts use a height map instead. See section 5. |
 
@@ -88,7 +88,7 @@ Spoilboard height map, 2026-12-05: 4 × 3 grid at X −30 / −400 / −800 / �
 6. **Check every move against the travel**, including probe targets and helix bores: X 0 to −1220, Y 0 to −1200, Z 0 to −115.
 7. **Run `python3 tools/check_gcode.py`** (repo: dave980/morbic12_build) on every `.nc` file. It must print **OK** before the file is handed over. The git pre-commit hook enforces this: `git config core.hooksPath .githooks`.
 8. **Verify split or generated files** against the source: total cut length, coverage, bounds, and no rapids below clearance.
-9. **Never cut over insert R** below the spoilboard surface. Keep rapids clear of pins and dowels.
+9. **Never cut more than 0.3 mm into the spoilboard within 15 mm of insert R.** Keep rapids clear of pins and dowels.
 
 ## 9. Mould sheets (Morbic 12)
 
