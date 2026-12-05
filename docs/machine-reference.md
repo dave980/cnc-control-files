@@ -94,4 +94,5 @@ Spoilboard height map, 2026-12-05: 4 × 3 grid at X −30 / −400 / −800 / �
 
 - Both panels go **the right-hand end, as drawn in the DXF, against the stop, and the bottom edge against the fence**, cut as drawn with no mirroring.
 - **Panel 1** (VCarve Sheet 1) uses **hole R2** (X −690). **Panel 2** (Sheet 2) uses **insert R** (X −25.5).
-- Tile files: `cnc/moulds-heightmap/` (height-map depths, 16 mm MDF; use these). The older fixed-depth files are in `cnc/moulds/`. Hole H is built into tiles 1 and 2.
+- **Sheet 1 is done** (cut with the fixed-depth files). Sheet 2 is still to cut.
+- Tile files: `cnc/moulds-heightmap/` (height-map depths, 16 mm MDF; use these for sheet 2). The older fixed-depth files are in `cnc/moulds/`. Hole H is built into tiles 1 and 2.
