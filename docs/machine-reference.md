@@ -44,7 +44,7 @@ Spoilboard height map, 2026-12-05: 4 × 3 grid at X −30 / −400 / −800 / �
 
 - `G10 L2 P1 X0`: work X0 = fence.
 - `G10 L2 P1 Y-14.48`: work Y0 = the sheet's rear edge on tile 1.
-- **Z0 = top of the material**, set once on tile 1 and not reset between tiles. Exception: height-map files set Z with a command. See section 5.
+- **Z0 = top of the material**, set once on tile 1 and not reset between tiles. Height-map files: touch off on the sheet top at machine X −400, Y −575. See section 5.
 - **Use the same G54 for every tile.** The pin positions the sheet, and the work offset stays the same.
 - VCarve job: **XY datum top-right** (set for **each sheet**, because VCarve stores it per sheet), Z zero at the material surface.
 
@@ -94,4 +94,4 @@ Spoilboard height map, 2026-12-05: 4 × 3 grid at X −30 / −400 / −800 / �
 
 - Both panels go **the right-hand end, as drawn in the DXF, against the stop, and the bottom edge against the fence**, cut as drawn with no mirroring.
 - **Panel 1** (VCarve Sheet 1) uses **hole R2** (X −690). **Panel 2** (Sheet 2) uses **insert R** (X −25.5).
-- Tile files are in `cnc/moulds/`. Hole H is built into tiles 1 and 2.
+- Tile files: `cnc/moulds-heightmap/` (height-map depths, 16 mm MDF; use these). The older fixed-depth files are in `cnc/moulds/`. Hole H is built into tiles 1 and 2.
