@@ -96,3 +96,4 @@ Spoilboard height map, 2026-12-05: 4 × 3 grid at X −30 / −400 / −800 / �
 - **Panel 1** (VCarve Sheet 1) uses **hole R2** (X −690). **Panel 2** (Sheet 2) uses **insert R** (X −25.5).
 - **Sheet 1 is done** (cut with the fixed-depth files). Sheet 2 is still to cut.
 - Tile files: `cnc/moulds-heightmap/` (height-map depths, 16 mm MDF; use these for sheet 2). The older fixed-depth files are in `cnc/moulds/`. Hole H is built into tiles 1 and 2.
+- **Frame sheets** (VCarve job `Morbic12 frame MDF.crv`, 16 mm MDF): sheets 1 and 2 are the building-frame girders (Vivier's 2.44 m version), sheet 3 the extra hull supports, shifted 60 mm off the fence so hole H clears the parts. All three use **insert R** (X −25.5). Tile files in `cnc/frame-heightmap/`.
