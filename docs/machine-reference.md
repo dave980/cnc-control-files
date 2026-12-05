@@ -1,0 +1,95 @@
+# CNC machine reference: limits, setup and G-code rules
+
+This covers Dave's home-built CNC router, run by FluidNC with toolpaths from VCarve Pro 12.5. **Check everything here before writing, editing or handing over any G-code.**
+
+Last updated 2026-12-05. Items marked *(pending)* still need confirming. Copies of this file are kept in dave980/morbic12_build (`cnc/MACHINE_REFERENCE.md`), dave980/cnc-control-files (`docs/machine-reference.md`) and the Wooden Boats project doc "Workshop/CNC machine reference". Keep them the same.
+
+---
+
+## 1. Machine envelope
+
+| Item | Value | Notes |
+|---|---|---|
+| Controller | FluidNC on a Doberman board (ESP32-S3) | Closed-loop CL57T drivers, auto-squaring Y (Y1/Y2), YL620-A VFD, RapidChange 6-pocket ATC (`M6` runs `tc.nc`). Build details are in the repo dave980/cnc-control-files. |
+| Machine zero | **Rear-right corner**, Z at the top | Set by homing (`$H`). After homing, MPos reads about X −0.04, Y −0.37 (pull-off). |
+| X travel | **0 to −1220 mm** | X runs negative to the left. |
+| Y travel | **0 to −1200 mm** | Y runs negative toward the front. Not 1220. |
+| Z travel | **0 to −115 mm** (top = Z 0) | From config.yaml. A probe aimed at Z −125 tripped the soft limit; −98 is fine. **The Z soft limit does not protect the spoilboard:** with a tool fitted, the tip reaches the board well before −115. |
+| Max rates | X and Y 3000 mm/min, Z 2500 mm/min | Acceleration: X and Y 150, Z 100 mm/s². |
+| Soft limits | **On** | FluidNC checks the **end point of every move before it starts**, probe moves (G38.2) included. A move past the travel gives ALARM:2 without moving. |
+| Sheet direction | **Y only** | The front and back are open, so long sheets slide through in Y and hang off both ends. X has no room. |
+
+## 2. Fixtures on the bed (machine coordinates)
+
+| Fixture | Position | Size / notes |
+|---|---|---|
+| **Fence** (straight edge) | Face at **X0**, along Y | Wood, 19.25 mm high. Cut parallel to Y by `fence_skim.nc`, which cuts Y −1 to Y −1198. Sheets sit on the X-negative side of it. The old aluminium fence was 1.2 mm out over its length, which caused tiling steps. |
+| **End stop** | Insert at **X −350, Y −8** | Post 12.96 mm diameter, so the **sheet's rear edge sits at Y −14.48**. Use it for tile 1 only, and **remove it before sliding the sheet**. |
+| **Insert R** (threaded) | Planned at X −25, Y −287. **The pin actually stands at about X −25.5.** | M14 to M10 brass insert, 12.25 mm bore, 18 mm deep, set 0.5 to 1 mm below the spoilboard surface. Pin 10.05 mm, threaded, can be tightened. **Metal: never cut deeper than the surface over it.** |
+| **Hole R2** (dowel) | **X −690, Y −287** | Plain bored hole: programmed 10.30, cuts about 10.08, 15 mm deep, takes a 10 mm dowel. File `spoilboard_hole_R2.nc`. Whether it has been cut yet *(pending)*. |
+| **Spoilboard** | Surface at about machine Z −89.7 to −93.8 | **Not flat: about 4.1 mm variation.** Flattening isn't practical. Through-cuts use a height map instead. See section 5. |
+
+Spoilboard probe readings from 2026-12-05 (machine Z, 6 points): at X −30 / −600 / −1200 and Y 0, −91.953, −89.666, −89.750. At the same X points and Y −1150, −90.381, −91.369, −93.791. A 4 × 3 grid with `probe_spoilboard_grid.nc` is *(pending)*. The touch plate is **0.5 mm** thick.
+
+## 3. Tiling (sheets longer than the bed)
+
+- **Pitch: 813 mm, overlap 0.** Three tiles cover 2439 mm.
+- **Tile 1:** end stop in, sheet tight against the stop and the fence.
+- **Hole H:** at the end of tiles 1 and 2, drill hole H through the sheet at **(pin X, Y −1100)**. That's X −25.5 for insert R, or X −690 for hole R2. H is programmed at **10.45 mm**, which cuts about **10.23 mm**, at depth **sheet + 1.5 mm**.
+- **Tiles 2 and 3:** end stop out. Slide the sheet **813 mm toward the rear (+Y)**, push it tight to the fence **along its full length**, clamp the rear then the front, and put the pin through H into R or R2.
+- **Order matters:** VCarve's own tiling needs a bottom-left origin, which doesn't match this setup. **Use `tools/tile_gcode.py`** to split a full-sheet VCarve file, made with a top-right datum, into tiles.
+- Watch for: the board pulled off the fence at the rear (steps that grow at each seam), and a mismatch between H and the pin (steps that stay the same size).
+
+## 4. Work offsets and Z
+
+- `G10 L2 P1 X0`: work X0 = fence.
+- `G10 L2 P1 Y-14.48`: work Y0 = the sheet's rear edge on tile 1.
+- **Z0 = top of the material**, set once on tile 1 and not reset between tiles. Exception: height-map files set Z with a command. See section 5.
+- **Use the same G54 for every tile.** The pin positions the sheet, and the work offset stays the same.
+- VCarve job: **XY datum top-right** (set for **each sheet**, because VCarve stores it per sheet), Z zero at the material surface.
+
+## 5. Through-cutting on the uneven spoilboard
+
+- A fixed depth (for example 16.2 for 15.9 MDF) won't cut through over the low areas, because the bed varies by 4.1 mm.
+- **Chosen fix:** build a height-map correction into the G-code. Each cut's depth follows the probed surface and ends **0.5 mm into the spoilboard** everywhere *(in progress)*.
+- **Never cut more than about 0.3 mm into the spoilboard within about 15 mm of insert R** (brass).
+
+## 6. Tools, feeds and materials
+
+| Item | Value |
+|---|---|
+| Bit T1 | SpeTool W04004, 1/4" (6.35 mm) 2-flute **down-cut**, 1" cut length. Maximum practical depth is about 24 mm. |
+| Spindle | 18000 rpm, started with `M3 S18000` then `G4 P3`. |
+| MDF profiling | Feed **2500** mm/min, plunge **600** mm/min, about 2.7 to 3 mm per pass. |
+| Bores and holes | 1 mm per helix turn at F1000. **Holes cut about 0.22 mm under the programmed size in MDF.** Program a 10.30 mm hole for 10.08 actual, or 10.45 for 10.23. |
+| Rapids and clearance | **Z10** over the sheet. Any pin or dowel top must sit **below 10 mm** above the sheet. |
+| Mould MDF | Nominal 15.9 mm. **Measure each sheet.** |
+| Test board | 623 × 2465 × 16.25 mm. |
+
+## 7. FluidNC messages seen
+
+| Message | Meaning | What to do |
+|---|---|---|
+| **ALARM:17** | G-code error while running a job. FluidNC reads ahead, so it can stop before anything moves. | Find the bad line. It has always been a comment problem so far. `$X`, fix it, re-run. |
+| **ALARM:2** | Soft limit: a move, or a probe target, is past the travel. | Check X, Y and Z against section 1. |
+| **error:40 + "Check startup pins"**, `Pn:E` in status | E-stop input active. | Release the e-stop, Ctrl-X, `$H`. |
+| `$C` | Check mode: runs the file without moving. | Use it to dry-run a new file. |
+
+## 8. G-code rules (all files)
+
+1. **Comments:** `( )` only, **on their own line**, **under 72 characters**, using **only letters, digits, spaces and `. , : / + - _`**. No brackets, `;`, `=`, apostrophes or other symbols inside a comment, and no comments at the end of G-code lines. *(Nested brackets, a `;` and a 135-character line have all caused ALARM:17.)*
+2. **Plain ASCII.** No fancy minus signs or multiplication signs.
+3. **Metric (G21).** The VCarve post must be the **mm** version. An inch post was used once by mistake.
+   VCarve output includes `T1` and `M6 T1`. On this machine `M6` runs the ATC macro, so generated tile files leave them out and assume the right bit is already in the spindle.
+4. **Set a feed (F) before** the first G1, G2 or G3.
+5. **G53** only on lines with G0 or G1. Fixture and spoilboard work uses G53 X/Y, so it doesn't depend on G54.
+6. **Check every move against the travel**, including probe targets and helix bores: X 0 to −1220, Y 0 to −1200, Z 0 to −115.
+7. **Run `python3 tools/check_gcode.py`** (repo: dave980/morbic12_build) on every `.nc` file. It must print **OK** before the file is handed over. The git pre-commit hook enforces this: `git config core.hooksPath .githooks`.
+8. **Verify split or generated files** against the source: total cut length, coverage, bounds, and no rapids below clearance.
+9. **Never cut over insert R** below the spoilboard surface. Keep rapids clear of pins and dowels.
+
+## 9. Mould sheets (Morbic 12)
+
+- Both panels go **the right-hand end, as drawn in the DXF, against the stop, and the bottom edge against the fence**, cut as drawn with no mirroring.
+- **Panel 1** (VCarve Sheet 1) uses **hole R2** (X −690). **Panel 2** (Sheet 2) uses **insert R** (X −25.5).
+- Tile files are in `cnc/moulds/`. Hole H is built into tiles 1 and 2.
