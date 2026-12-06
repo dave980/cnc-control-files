@@ -38,6 +38,7 @@ Spoilboard height map, 2026-12-05: 4 × 3 grid at X −30 / −400 / −800 / �
 - **Hole H:** at the end of tiles 1 and 2, drill hole H through the sheet at **(pin X, Y −1100)**. That's X −25.5 for insert R, or X −690 for hole R2. H is programmed at **10.45 mm**, which cuts about **10.23 mm**, at depth **sheet + 1.5 mm**.
 - **Tiles 2 and 3:** end stop out. Slide the sheet **813 mm toward the rear (+Y)**, push it tight to the fence **along its full length**, clamp the rear then the front, and put the pin through H into R or R2.
 - **Order matters:** VCarve's own tiling needs a bottom-left origin, which doesn't match this setup. **Use `tools/tile_gcode.py`** to split a full-sheet VCarve file, made with a top-right datum, into tiles.
+- **No puzzle (zigzag) joint across a tile joint.** Every puzzle joint, and any other small detail, must sit wholly inside one tile, at least 10 mm clear of sheet Y −813 and −1626. Move parts in VCarve if needed. `tools/heightmap_tiles.py` checks this and stops (override with `--allow-joint` only for plain corners that are known to be fine, as on the mould sheets).
 - Watch for: the board pulled off the fence at the rear (steps that grow at each seam), and a mismatch between H and the pin (steps that stay the same size).
 
 ## 4. Work offsets and Z
@@ -96,4 +97,4 @@ Spoilboard height map, 2026-12-05: 4 × 3 grid at X −30 / −400 / −800 / �
 - **Panel 1** (VCarve Sheet 1) uses **hole R2** (X −690). **Panel 2** (Sheet 2) uses **insert R** (X −25.5).
 - **Sheet 1 is done** (cut with the fixed-depth files). Sheet 2 is still to cut.
 - Tile files: `cnc/moulds-heightmap/` (height-map depths, 16 mm MDF; use these for sheet 2). The older fixed-depth files are in `cnc/moulds/`. Hole H is built into tiles 1 and 2.
-- **Frame sheets** (VCarve job `Morbic12 frame MDF.crv`, 16 mm MDF): sheets 1 and 2 are the building-frame girders (Vivier's 2.44 m version), sheet 3 the extra hull supports, shifted 60 mm off the fence so hole H clears the parts. All three use **insert R** (X −25.5). Tile files in `cnc/frame-heightmap/`.
+- **Frame sheets** (VCarve job `Morbic12 frame MDF.crv`, 16 mm MDF): sheets 1 and 2 are the building-frame girders (Vivier's 2.44 m version), sheet 3 the extra hull supports, shifted 60 mm off the fence so hole H clears the parts. All three use **insert R** (X −25.5). On sheet 2 the two girder sides are moved 45 mm toward the front so their puzzle joints clear the Y −1626 tile joint. Tile files in `cnc/frame-heightmap/`.
