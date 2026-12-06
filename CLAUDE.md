@@ -9,3 +9,4 @@ Key rules, in short:
 - `M6` runs the tool-change macro (`macros/tc.nc`). Don't add it to job files unless a tool change is intended.
 - The same reference is kept in dave980/morbic12_build (`cnc/MACHINE_REFERENCE.md`) and the Wooden Boats project doc "Workshop/CNC machine reference". Keep all three the same.
 - Tiled sheets: no puzzle (zigzag) joint or small detail across a tile joint (813 mm pitch).
+- Leave 1/4 in (6.35 mm) of stock between neighbouring toolpaths.
