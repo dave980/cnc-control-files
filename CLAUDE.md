@@ -10,3 +10,6 @@ Key rules, in short:
 - The same reference is kept in dave980/morbic12_build (`cnc/MACHINE_REFERENCE.md`) and the Wooden Boats project doc "Workshop/CNC machine reference". Keep all three the same.
 - Tiled sheets: no puzzle (zigzag) joint or small detail across a tile joint (813 mm pitch).
 - Leave 1/4 in (6.35 mm) of stock between neighbouring toolpaths.
+
+## Working in VCarve on Dave's computer
+- Before starting any VCarve work, tell Dave to close the Claude dialog box (it blocks the Toolpaths panel). At the very least, put a short note on screen and wait 5 seconds for him to close it before starting.
