@@ -99,3 +99,7 @@ Spoilboard height map, 2026-12-05: 4 × 3 grid at X −30 / −400 / −800 / �
 - **Sheet 1 is done** (cut with the fixed-depth files). Sheet 2 is still to cut.
 - Tile files: `cnc/moulds-heightmap/` (height-map depths, 16 mm MDF; use these for sheet 2). The older fixed-depth files are in `cnc/moulds/`. Hole H is built into tiles 1 and 2.
 - **Frame sheets** (VCarve job `Morbic12 frame MDF.crv`, 16 mm MDF): sheets 1 and 2 are the building-frame girders (Vivier's 2.44 m version), sheet 3 the extra hull supports, shifted 60 mm off the fence so hole H clears the parts. All three use **insert R** (X −25.5). On sheet 2 the two girder sides are moved 45 mm toward the front so their puzzle joints clear the Y −1626 tile joint, and the 8 plates are spread to 19.5 mm apart. On sheet 3 the hull supports are nudged apart (3 to 9 mm) to leave 1/4 in between toolpaths. Tile files in `cnc/frame-heightmap/`.
+
+## 10. Working in VCarve on Dave's computer
+
+- **Before starting any VCarve work, tell Dave to close the Claude dialog box.** It blocks the Toolpaths panel. At the very least, put a short note on screen and wait 5 seconds for him to close it before starting.
