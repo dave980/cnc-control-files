@@ -55,7 +55,8 @@ Spoilboard height map, 2026-12-05: 4 × 3 grid at X −30 / −400 / −800 / �
 - A fixed depth won't cut through over the low areas, because the bed varies by about 3.4 mm.
 - **Chosen fix:** `tools/heightmap_tiles.py` splits a VCarve file into tiles like `tile_gcode.py` and remaps every Z from the height map (bilinear, 10 mm steps). The final pass ends **0.5 mm into the spoilboard** everywhere; the passes are scaled between the local sheet top and that depth.
 - **Z0 for these files:** touch off on the **sheet top at machine X −400, Y −575** (grid point 6) on tile 1, and keep it for all tiles. With the bit used for the map, work Z0 then sits at about machine Z −81.6 for 16 mm MDF.
-- **Never cut more than about 0.3 mm into the spoilboard within about 15 mm of insert R** (brass). The script holds that automatically, with 0.5 mm steps near R.
+- **Never cut more than about 0.3 mm into the spoilboard within about 15 mm of insert R** (brass).
+- **Touch-off drift = loose bit.** The down-cut bit pulls itself out of a loose collet, so each touch-off reads higher (on 2026-12-06: −81.50, −81.26, −80.72). Check the collet is tight and mark the shank at the nut. If the bit has moved, touch off on the sheet and do not apply a map-based Z correction. Re-probe a spoilboard point (for example X −400, Y −1150, bare during tile 3) to re-anchor the map. The script holds that automatically, with 0.5 mm steps near R.
 - Files: `cnc/moulds-heightmap/` (16 mm MDF).
 
 ## 6. Tools, feeds and materials
@@ -96,9 +97,9 @@ Spoilboard height map, 2026-12-05: 4 × 3 grid at X −30 / −400 / −800 / �
 
 - Both panels go **the right-hand end, as drawn in the DXF, against the stop, and the bottom edge against the fence**, cut as drawn with no mirroring.
 - **Panel 1** (VCarve Sheet 1) uses **hole R2** (X −690). **Panel 2** (Sheet 2) uses **insert R** (X −25.5).
-- **Sheet 1 is done** (cut with the fixed-depth files). Sheet 2 is still to cut.
+- **Both mould sheets are done.** Sheet 1 was cut with the fixed-depth files, sheet 2 with the height-map files.
 - Tile files: `cnc/moulds-heightmap/` (height-map depths, 16 mm MDF; use these for sheet 2). The older fixed-depth files are in `cnc/moulds/`. Hole H is built into tiles 1 and 2.
-- **Frame sheets** (VCarve job `Morbic12 frame MDF.crv`, 16 mm MDF): sheets 1 and 2 are the building-frame girders (Vivier's 2.44 m version), sheet 3 the extra hull supports, shifted 60 mm off the fence so hole H clears the parts. All three use **insert R** (X −25.5). On sheet 2 the two girder sides are moved 45 mm toward the front so their puzzle joints clear the Y −1626 tile joint, and the 8 plates are spread to 19.5 mm apart. On sheet 3 the hull supports are nudged apart (3 to 9 mm) to leave 1/4 in between toolpaths. Tile files in `cnc/frame-heightmap/`.
+- **Frame sheets** (VCarve job `Morbic12 frame MDF.crv`, 16 mm MDF): sheets 1 and 2 are the building-frame girders (Vivier's 2.44 m version), sheet 3 the extra hull supports, shifted 60 mm off the fence so hole H clears the parts. All three use **insert R** (X −25.5). On sheet 2 the two girder sides are moved 45 mm toward the front so their puzzle joints clear the Y −1626 tile joint, and the 8 plates are spread to 19.5 mm apart. On sheet 3 the hull supports are nudged apart (3 to 9 mm) to leave 1/4 in between toolpaths. Tile files in `cnc/frame-heightmap/`. **All three frame sheets are done (2026-12-06), cut through cleanly.**
 
 ## 10. Working in VCarve on Dave's computer
 
