@@ -42,6 +42,7 @@ config/config.yaml              FluidNC machine config
 macros/tc.nc                    M6 tool change
 macros/measuretool.nc           macro0 — measure current tool
 macros/findzposition.nc         macro1 — find IR beam Z position
+macros/probe_point6.nc          go to spoilboard point 6 (X-400 Y-575), 28 mm up
 docs/wiring.md                  pin assignments and the reasoning behind them
 docs/vfd-yl620a.md              VFD parameters and speed calibration
 docs/tool-changer.md            ATC coordinates, sequence, recovery
