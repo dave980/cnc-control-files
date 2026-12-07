@@ -25,7 +25,7 @@ Last updated 2026-12-05. Items marked *(pending)* still need confirming. Copies 
 |---|---|---|
 | **Fence** (straight edge) | Face at **X0**, along Y | Wood, 19.25 mm high. Cut parallel to Y by `fence_skim.nc`, which cuts Y −1 to Y −1198. Sheets sit on the X-negative side of it. The old aluminium fence was 1.2 mm out over its length, which caused tiling steps. |
 | **End stop** | Insert at **X −350, Y −8** | Post 12.96 mm diameter, so the **sheet's rear edge sits at Y −14.48**. Use it for tile 1 only, and **remove it before sliding the sheet**. |
-| **Insert R** (threaded) | Planned at X −25, Y −287. **The pin actually stands at about X −25.5.** | M14 to M10 brass insert, 12.25 mm bore, 18 mm deep, set 0.5 to 1 mm below the spoilboard surface. Pin 10.05 mm, threaded, can be tightened. **Metal: never cut more than 0.3 mm into the spoilboard over or near it.** Sheet 1 tile 2 passes about 8.5 mm from its centre, held to 0.3 mm. |
+| **Insert R** (threaded) | Planned at X −25, Y −287. **Hole H for this pin is drilled at X −25.8** (changed 2026-12-07 from X −25.5, which was used for all the MDF sheets). | M14 to M10 brass insert, 12.25 mm bore, 18 mm deep, set 0.5 to 1 mm below the spoilboard surface. Pin 10.05 mm, threaded, can be tightened. **Metal: never cut more than 0.3 mm into the spoilboard over or near it.** Sheet 1 tile 2 passes about 8.5 mm from its centre, held to 0.3 mm. |
 | **Hole R2** (dowel) | **X −690, Y −287** | Plain bored hole: programmed 10.30, cuts about 10.08, 15 mm deep, takes a 10 mm dowel. File `spoilboard_hole_R2.nc`. Whether it has been cut yet *(pending)*. |
 | **Spoilboard** | Surface at about machine Z −96.4 to −99.8 with the current bit | **Not flat: about 3.4 mm variation**, lowest toward X −1200. Flattening isn't practical. Through-cuts use a height map instead. See section 5. |
 
@@ -35,7 +35,7 @@ Spoilboard height map, 2026-12-05: 4 × 3 grid at X −30 / −400 / −800 / �
 
 - **Pitch: 813 mm, overlap 0.** Three tiles cover 2439 mm.
 - **Tile 1:** end stop in, sheet tight against the stop and the fence.
-- **Hole H:** at the end of tiles 1 and 2, drill hole H through the sheet at **(pin X, Y −1100)**. That's X −25.5 for insert R, or X −690 for hole R2. H is programmed at **10.45 mm**, which cuts about **10.23 mm**, at depth **sheet + 1.5 mm**.
+- **Hole H:** at the end of tiles 1 and 2, drill hole H through the sheet at **(pin X, Y −1100)**. That's **X −25.8** for insert R (X −25.5 before 2026-12-07), or X −690 for hole R2. H is programmed at **10.45 mm**, which cuts about **10.23 mm**, at depth **sheet + 1.5 mm**.
 - **Tiles 2 and 3:** end stop out. Slide the sheet **813 mm toward the rear (+Y)**, push it tight to the fence **along its full length**, clamp the rear then the front, and put the pin through H into R or R2.
 - **Order matters:** VCarve's own tiling needs a bottom-left origin, which doesn't match this setup. **Use `tools/tile_gcode.py`** to split a full-sheet VCarve file, made with a top-right datum, into tiles.
 - **No puzzle (zigzag) joint across a tile joint.** Every puzzle joint, and any other small detail, must sit wholly inside one tile, at least 10 mm clear of sheet Y −813 and −1626. Move parts in VCarve if needed. `tools/heightmap_tiles.py` checks this and stops (override with `--allow-joint` only for plain corners that are known to be fine, as on the mould sheets).
