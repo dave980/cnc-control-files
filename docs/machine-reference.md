@@ -2,7 +2,7 @@
 
 This covers Dave's home-built CNC router, run by FluidNC with toolpaths from VCarve Pro 13.004 (V13.0). **Check everything here before writing, editing or handing over any G-code.**
 
-Last updated 2026-12-10. Items marked *(pending)* still need confirming. Copies of this file are kept in dave980/morbic12_build (`cnc/MACHINE_REFERENCE.md`), dave980/cnc-control-files (`docs/machine-reference.md`) and the Wooden Boats project doc "Workshop/CNC machine reference". Keep them the same.
+Last updated 2026-12-10. Items marked *(pending)* still need confirming. **This file is the only master copy.** Other repos and Claude projects point here instead of keeping their own copy. dave980/morbic12_build has only a pointer at `cnc/MACHINE_REFERENCE.md`. Make all changes here.
 
 ---
 
