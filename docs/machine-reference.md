@@ -1,8 +1,8 @@
 # CNC machine reference: limits, setup and G-code rules
 
-This covers Dave's home-built CNC router, run by FluidNC with toolpaths from VCarve Pro 12.5. **Check everything here before writing, editing or handing over any G-code.**
+This covers Dave's home-built CNC router, run by FluidNC with toolpaths from VCarve Pro 13.004 (V13.0). **Check everything here before writing, editing or handing over any G-code.**
 
-Last updated 2026-12-05. Items marked *(pending)* still need confirming. Copies of this file are kept in dave980/morbic12_build (`cnc/MACHINE_REFERENCE.md`), dave980/cnc-control-files (`docs/machine-reference.md`) and the Wooden Boats project doc "Workshop/CNC machine reference". Keep them the same.
+Last updated 2026-12-10. Items marked *(pending)* still need confirming. Copies of this file are kept in dave980/morbic12_build (`cnc/MACHINE_REFERENCE.md`), dave980/cnc-control-files (`docs/machine-reference.md`) and the Wooden Boats project doc "Workshop/CNC machine reference". Keep them the same.
 
 ---
 
@@ -84,7 +84,7 @@ Spoilboard height map, 2026-12-05: 4 × 3 grid at X −30 / −400 / −800 / �
 
 1. **Comments:** `( )` only, **on their own line**, **under 72 characters**, using **only letters, digits, spaces and `. , : / + - _`**. No brackets, `;`, `=`, apostrophes or other symbols inside a comment, and no comments at the end of G-code lines. *(Nested brackets, a `;` and a 135-character line have all caused ALARM:17.)*
 2. **Plain ASCII.** No fancy minus signs or multiplication signs.
-3. **Metric (G21).** The VCarve post must be the **mm** version. An inch post was used once by mistake.
+3. **Metric (G21).** The VCarve post must be the **mm** version. An inch post was used once by mistake. The post in use is **Grbl ATC (mm) (*.gcode)**, the default in VCarve Pro 13.004 (checked 2026-12-10). Don't pick **Grbl ATC (inch)**, which sits right next to it in the list.
    VCarve output includes `T1` and `M6 T1`. On this machine `M6` runs the ATC macro, so generated tile files leave them out and assume the right bit is already in the spindle.
 4. **Set a feed (F) before** the first G1, G2 or G3.
 5. **G53** only on lines with G0 or G1. Fixture and spoilboard work uses G53 X/Y, so it doesn't depend on G54.
