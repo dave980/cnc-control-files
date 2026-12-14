@@ -89,7 +89,9 @@ The full list of bits and the ATC pocket for each is in `docs/bit-catalogue.md`.
 1. **Comments:** `( )` only, **on their own line**, **under 72 characters**, using **only letters, digits, spaces and `. , : / + - _`**. No brackets, `;`, `=`, apostrophes or other symbols inside a comment, and no comments at the end of G-code lines. *(Nested brackets, a `;` and a 135-character line have all caused ALARM:17.)*
 2. **Plain ASCII.** No fancy minus signs or multiplication signs.
 3. **Metric (G21).** The VCarve post must be the **mm** version. An inch post was used once by mistake. The post in use is **Grbl ATC (mm) (*.gcode)**, the default in VCarve Pro 13.004 (checked 2026-12-10). Don't pick **Grbl ATC (inch)**, which sits right next to it in the list.
-   VCarve output includes `T1` and `M6 T1`. On this machine `M6` runs the ATC macro, so generated tile files leave them out and assume the right bit is already in the spindle.
+   VCarve output includes `T1` and `M6 T1`. On this machine `M6` runs the ATC macro. Two modes (decided 2026-12-13):
+   - **ATC on the bed (default):** jobs that use more than one bit keep `M6 Tn` at each tool change, with tool numbers from `docs/bit-catalogue.md`. The magazine sits at about X -1211, so the stock must stay clear of it: full 1219 mm sheets don't fit, and cabinet sheets are ripped narrower first (about 1150 mm, pending a measurement of the magazine's inner edge). After `M6`, the first move must be XY, not Z (see `docs/tool-changer.md`).
+   - **ATC removed (full-width sheets):** no `M6`. One file per bit, each assuming the right bit is already in the spindle, with Z set by the touch plate. Generated tile files for this mode leave `T` and `M6` out, as before.
 4. **Set a feed (F) before** the first G1, G2 or G3.
 5. **G53** only on lines with G0 or G1. Fixture and spoilboard work uses G53 X/Y, so it doesn't depend on G54.
 6. **Check every move against the travel**, including probe targets and helix bores: X 0 to −1220, Y 0 to −1200, Z 0 to −115.
