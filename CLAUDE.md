@@ -18,4 +18,4 @@ Key rules, in short:
 - Leave 1/4 in (6.35 mm) of stock between neighbouring toolpaths.
 
 ## Working in VCarve on Dave's computer
-- Before starting any VCarve work, tell Dave to close the Claude dialog box (it blocks the Toolpaths panel). At the very least, put a short note on screen and wait 5 seconds for him to close it before starting.
+- VCarve Pro has its own MCP connection (Lua scripting, screenshots). Use it directly; there is no dialog box to close first.

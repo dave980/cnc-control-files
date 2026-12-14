@@ -109,4 +109,4 @@ The full list of bits and the ATC pocket for each is in `docs/bit-catalogue.md`.
 
 ## 10. Working in VCarve on Dave's computer
 
-- **Before starting any VCarve work, tell Dave to close the Claude dialog box.** It blocks the Toolpaths panel. At the very least, put a short note on screen and wait 5 seconds for him to close it before starting.
+- VCarve Pro 13.004 has its own MCP connection (Lua scripting, screenshots, simulation). Use it directly; the old step of asking Dave to close the Claude dialog box first is no longer needed (2026-12-14).
