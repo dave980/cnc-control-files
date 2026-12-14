@@ -6,7 +6,7 @@ Full table, with sizes, flutes, cut lengths, overall lengths, coatings, speeds, 
 https://claude.ai/artifact/3UfGJKtgsjvP7N9seknJUp (tab "Bits"; tab "ATC setups" has the loadouts below).
 In that sheet, blue RPM cells are estimates (the maker publishes none) and green rows are bits still to order.
 
-Last updated 2026-12-13.
+Last updated 2026-12-14.
 
 ## Fixed ATC tools (all 1/4" shank)
 
@@ -23,7 +23,7 @@ Note: section 6 of the machine reference still names T1 as a SpeTool W04004. The
 | Job | T4 | T5 | T6 |
 |---|---|---|---|
 | Signs (default load) | W06006 60 deg V | Jiiolioa V21201 20 deg V | W01014 tapered ball R1/16" |
-| Cabinets | W02003 1/4" compression | W06002 90 deg V (on order; W06006 until then) | W01014 |
+| Cabinets | W02003 1/4" compression | Freud 20-104 90 deg V, 1/2" (arriving 2026-12-16) | Workkyma 90 deg V, 1/4" (chamfers) |
 | 3D carving | Sharpro 1/4" ball nose (rough) | W01014 (finish) | W01005 tapered ball R0.25 mm (detail) |
 | Bowls and trays | Sicwood 3/4" bowl | Sicwood 1/2" bowl | Whiteside 1404 round nose |
 | Plastics and acrylic | W03001 1/4" O-flute | blue-cap 1/8" O-flute (1/4" shank) | W06006 |
@@ -41,11 +41,13 @@ Each bit sits in the ATC with its own collet and nut, so a 1/8"-shank bit can go
 - 1/4" shank spares: blue-cap 1/4" ball nose, blue-cap 1/4" 2-flute end mill (direction not yet checked), blue-cap 30 deg V, ZQ132 tapered ball nose (1/32" tip diameter, 6.2 deg).
 - Sicwood bowl and tray bits 5/8" and 1-1/8".
 - SpeTool W05004 1-1/4" spoilboard surfacing bit (1/4" shank, carbide inserts) with spare inserts.
+- Freud 20-104 90 deg V-grooving bit, 1/2" (12.7 mm) diameter, 1/4" shank (arriving 2026-12-16). Takes the place of the SpeTool W06002 on the to-order list: a straight 5 mm plunge cuts the 10 mm confirmat countersink.
+- Workkyma 90 deg V-groove / chamfer bit, 2-pack: 1/4" (6.35 mm) diameter, 2 flutes, 1/4" shank, 43 mm long, non-stick coating (arrived 2026-12-14). Good for chamfers and small V grooves. Its cone is only 6.35 mm across, so a plunge can't make the 10 mm confirmat countersink; it would need a profile on a 4 mm circle at 3 mm deep. Use the Freud for countersinks.
 
 ## To order (SpeTool)
 
 - W02003: spare 1/4" compression (Canadian store: CA W02003).
-- W06002: 90 deg V, 1/2" diameter, 1/4" shank. A straight 5 mm plunge cuts the 10 mm confirmat countersink.
+- (W06002 90 deg V no longer needed: the Freud 20-104 is the same size.)
 
 ## Still to check
 
