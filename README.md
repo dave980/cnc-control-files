@@ -48,6 +48,7 @@ docs/vfd-yl620a.md              VFD parameters and speed calibration
 docs/tool-changer.md            ATC coordinates, sequence, recovery
 docs/troubleshooting.md         problems hit during commissioning and what fixed them
 docs/machine-reference.md       limits, bed fixtures, tiling, offsets, feeds and G-code rules
+docs/bit-catalogue.md           every bit owned, ATC pocket per job, bits to order
 docs/deploying.md               getting files onto the controller
 docs/images/                    photos of the machine and the wiring
 cad/dust-shoe/                  dust shoe: Fusion source and per-part meshes

@@ -1,0 +1,54 @@
+# Bit catalogue and ATC loadouts
+
+Read this with `docs/machine-reference.md` before writing, changing or checking any G-code, macro or VCarve setup. It is the master list of the bits Dave owns and which ATC pocket (tool number) each goes in.
+
+Full table, with sizes, flutes, cut lengths, overall lengths, coatings, speeds, uses and product links:
+https://claude.ai/artifact/3UfGJKtgsjvP7N9seknJUp (tab "Bits"; tab "ATC setups" has the loadouts below).
+In that sheet, blue RPM cells are estimates (the maker publishes none) and green rows are bits still to order.
+
+Last updated 2026-12-13.
+
+## Fixed ATC tools (all 1/4" shank)
+
+| Tool | Bit | Size |
+|---|---|---|
+| T1 | SpeTool W04019 | 1/4" (6.35 mm) 2-flute downcut, 1" cut, 2-1/2" long |
+| T2 | SpeTool W04018 | 1/8" (3.175 mm) 2-flute downcut, 1" cut, 3" long |
+| T3 | Sharpro SPWS2LXD14116122 | 1/16" (1.58 mm) 2-flute downcut, 1/2" cut, 2" long |
+
+Note: section 6 of the machine reference still names T1 as a SpeTool W04004. The W04019 is the same size (1/4" downcut, 1" cut, 2-1/2" long).
+
+## T4 to T6 by job
+
+| Job | T4 | T5 | T6 |
+|---|---|---|---|
+| Signs (default load) | W06006 60 deg V | Jiiolioa V21201 20 deg V | W01014 tapered ball R1/16" |
+| Cabinets | W02003 1/4" compression | W06002 90 deg V (on order; W06006 until then) | W01014 |
+| 3D carving | Sharpro 1/4" ball nose (rough) | W01014 (finish) | W01005 tapered ball R0.25 mm (detail) |
+| Bowls and trays | Sicwood 3/4" bowl | Sicwood 1/2" bowl | Whiteside 1404 round nose |
+| Plastics and acrylic | W03001 1/4" O-flute | blue-cap 1/8" O-flute (1/4" shank) | W06006 |
+| Aluminum | A02001 1/4" 2-flute | A02005 1/4" 3-flute (long) | W03001 |
+
+Each bit sits in the ATC with its own collet and nut, so a 1/8"-shank bit can go in any pocket in a 1/8" ER20 collet. Re-measure the tool with the setter after any swap.
+
+## Speeds
+
+18000 rpm for most bits (the speed the machine normally runs). Exceptions: A02001, A02005 and M03008 at 12000; Sicwood 3/4" bowl bit 16000; Sicwood 1-1/8" bowl bit 14000.
+
+## Other bits owned
+
+- 1/8" shank (need a 1/8" ER20 collet): SpeTool W03010 1/8" O-flute, M03008 1/8" metal end mill, W01001 to W01004 tapered ball noses (R0.25 to R1.0 mm), Hozly 1/16" upcut, HQ Master 1/8" flat 2-flute.
+- 1/4" shank spares: blue-cap 1/4" ball nose, blue-cap 1/4" 2-flute end mill (direction not yet checked), blue-cap 30 deg V, ZQ132 tapered ball nose (1/32" tip diameter, 6.2 deg).
+- Sicwood bowl and tray bits 5/8" and 1-1/8".
+- SpeTool W05004 1-1/4" spoilboard surfacing bit (1/4" shank, carbide inserts) with spare inserts.
+
+## To order (SpeTool)
+
+- W02003: spare 1/4" compression (Canadian store: CA W02003).
+- W06002: 90 deg V, 1/2" diameter, 1/4" shank. A straight 5 mm plunge cuts the 10 mm confirmat countersink.
+
+## Still to check
+
+- Length of the up-cut section on the W02003 compression bit: the first pass must go deeper than it.
+- Tip widths of the 20 deg and 30 deg V-bits; whether the ZQ132's 6.2 deg is per side; cut length of the blue-cap O-flute.
+- Before surfacing the spoilboard: about 3.4 mm would come off the high end. Brass insert R is only 0.5 to 1 mm below the surface, the tiling pins and end stop are referenced to the current surface, and the ATC holder's 4 M5 inserts are in the spoilboard. See also `docs/surfacing.md`.

@@ -4,6 +4,8 @@ This covers Dave's home-built CNC router, run by FluidNC with toolpaths from VCa
 
 Last updated 2026-12-10. Items marked *(pending)* still need confirming. **This file is the only master copy.** Other repos and Claude projects point here instead of keeping their own copy. dave980/morbic12_build has only a pointer at `cnc/MACHINE_REFERENCE.md`. Make all changes here.
 
+**Read `docs/bit-catalogue.md` with this file.** It lists every bit, its size and speed, and which ATC pocket (tool number) it goes in for each kind of job.
+
 ---
 
 ## 1. Machine envelope
@@ -60,6 +62,8 @@ Spoilboard height map, 2026-12-05: 4 × 3 grid at X −30 / −400 / −800 / �
 - Files: `cnc/moulds-heightmap/` (16 mm MDF).
 
 ## 6. Tools, feeds and materials
+
+The full list of bits and the ATC pocket for each is in `docs/bit-catalogue.md`.
 
 | Item | Value |
 |---|---|

@@ -1,12 +1,13 @@
 # Working rules for this repo
 
-**Before writing, changing or checking any G-code, macro or config, read `docs/machine-reference.md`.** It has the machine travel, bed fixtures, tiling setup, work offsets, feeds and the G-code rules for this FluidNC machine. Check every new file against it.
+**Before writing, changing or checking any G-code, macro, config or VCarve setup, read `docs/machine-reference.md` and `docs/bit-catalogue.md`.** The machine reference has the machine travel, bed fixtures, tiling setup, work offsets, feeds and the G-code rules for this FluidNC machine. The bit catalogue lists every bit Dave owns, which ATC pocket each one goes in, and the tool numbers. Check every new file against both.
 
 Key rules, in short:
 - Comments use `( )` only, on their own line, under 72 characters, using only letters, digits, spaces and `. , : / + - _`. Anything else risks ALARM:17.
 - Plain ASCII, metric (G21), feed set before the first G1, G53 only with G0/G1.
 - Every move, including probe targets, must stay within X 0 to -1220, Y 0 to -1200, Z 0 to -115.
 - `M6` runs the tool-change macro (`macros/tc.nc`). Don't add it to job files unless a tool change is intended.
+- `docs/bit-catalogue.md` is the master list of bits and ATC pockets. Use its tool numbers, and don't pick a bit that isn't in it without saying so.
 - `docs/machine-reference.md` is the only master copy. Other repos and Claude projects point to it, and none keeps its own copy. Make all changes here.
 - Tiled sheets: no puzzle (zigzag) joint or small detail across a tile joint (813 mm pitch).
 - Leave 1/4 in (6.35 mm) of stock between neighbouring toolpaths.
