@@ -1,5 +1,10 @@
 # Working rules for this repo
 
+## Must-read files
+This list is the single place that says what to read. Chat and project instructions point here, so add or remove a file here and nowhere else.
+- `docs/machine-reference.md`
+- `docs/bit-catalogue.md`
+
 **Before writing, changing or checking any G-code, macro, config or VCarve setup, read `docs/machine-reference.md` and `docs/bit-catalogue.md`.** The machine reference has the machine travel, bed fixtures, tiling setup, work offsets, feeds and the G-code rules for this FluidNC machine. The bit catalogue lists every bit Dave owns, which ATC pocket each one goes in, and the tool numbers. Check every new file against both.
 
 Key rules, in short:
