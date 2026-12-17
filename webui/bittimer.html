@@ -115,8 +115,10 @@
   // The magazine, tool setter and dust shoe stand all sit at about machine X -1210.
   // Jobs keep clear of them, so time spent out there counts as tool change too.
   var TC_ZONE_X = -1195;
-  // A gap in status reports longer than this goes to "untracked" instead of a phase.
-  var MAX_GAP_MS = 30000;
+  // FluidNC pushes status reports on its own at this rate while the machine moves,
+  // and at once on every state change. Browsers slow down the WebUI's own 3 s
+  // polling when the window is minimized, but not messages that arrive by themselves.
+  var AUTO_REPORT_MS = 1000;
 
   // From docs/bit-catalogue.md. T1 to T3 are fixed; T4 to T6 depend on the job type.
   var FIXED = {
@@ -163,7 +165,8 @@
   // ---------- Live state ----------
   var live = {
     state: "?", x: null, spindle: 0, sdFile: null, sdPct: null,
-    lastReport: 0, missingSd: 0, tool: null, inTc: false, tcStart: 0
+    lastReport: 0, missingSd: 0, tool: null, inTc: false, tcStart: 0,
+    gapUntracked: false
   };
 
   function newJob(file, manual) {
@@ -211,7 +214,10 @@
     var dt = now - j.lastTick;
     j.lastTick = now;
     if (dt <= 0) { return; }
-    if (dt > MAX_GAP_MS) { j.untracked += dt; return; }
+    // Time while the page was closed or the connection was down: nobody saw it.
+    if (live.gapUntracked) { j.untracked += dt; live.gapUntracked = false; return; }
+    // Otherwise the machine stayed in the state of the last report until this one,
+    // because FluidNC reports every state change straight away.
     var st = live.state;
     if (live.inTc) { j.tc += dt; return; }
     if (st.indexOf("Hold") === 0 || st.indexOf("Door") === 0) { j.hold += dt; return; }
@@ -349,7 +355,11 @@
     } else if (d.type === "cmd" && d.id === "bittimer" && d.content) {
       handleText(d.content.response);
     } else if (d.type === "notification" && d.content && d.content.isConnected === false) {
+      tick(Date.now());
+      live.gapUntracked = true;
       document.getElementById("conn").textContent = "disconnected";
+    } else if (d.type === "notification" && d.content && d.content.isConnected === true) {
+      setTimeout(startAutoReport, 1000);
     }
   }, false);
 
@@ -391,7 +401,7 @@
 
     if (j) {
       // Show the time since the last report in its phase, so the clock runs smoothly.
-      var extra = Math.min(now - j.lastTick, MAX_GAP_MS);
+      var extra = live.gapUntracked ? 0 : now - j.lastTick;
       var elapsed = now - j.start;
       $("file").textContent = (j.check ? "Dry run: " : "") + j.file;
       $("elapsed").textContent = fmt(elapsed);
@@ -549,9 +559,17 @@
     }).catch(function () { alert("Could not read that file."); });
   });
 
+  // Ask FluidNC to push status reports to this browser by itself. Read-only for the
+  // machine, allowed in any state, and it only affects this connection.
+  function startAutoReport() {
+    sendMessage({ type: "cmd", target: "webui", id: "bittimer",
+                  content: "$Report/Interval=" + AUTO_REPORT_MS });
+  }
+
   // ---------- Start up ----------
-  // A job left open from before a reload carries on. Its next tick sees the long
-  // gap and counts the time the page was closed as untracked, not as cutting.
+  // A job left open from before a reload carries on. The time the page was closed
+  // is counted as untracked, not as cutting.
+  if (data.active) { live.gapUntracked = true; }
   renderStatic();
   render();
   setInterval(function () {
@@ -562,6 +580,7 @@
   setInterval(function () {
     if (data.history.length !== shownTotals) { shownTotals = data.history.length; renderStatic(); }
   }, 2000);
+  setTimeout(startAutoReport, 1000);
   setTimeout(askTool, 1500);
 })();
 </script>

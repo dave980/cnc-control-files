@@ -22,7 +22,10 @@
 
 ## How it decides what's happening
 
-It reads the status reports the WebUI already gets from FluidNC. It sends nothing but `$G`, which is read-only and allowed in any state, to read the tool number.
+It reads the status reports the WebUI already gets from FluidNC. It sends two read-only commands, both allowed in any state:
+
+- `$G` reads the tool number.
+- `$Report/Interval=1000` asks FluidNC to push status reports to this browser by itself: every second while moving, and at once on every state change and tool change. It only affects this browser's connection. It matters when the window is minimized, because browsers slow the WebUI's own 3 s `?` polling to about once a minute after a few minutes in the background, but messages FluidNC pushes still arrive at once.
 
 | What | How it's detected |
 |---|---|
@@ -42,7 +45,8 @@ T1 to T3 are the fixed tools from `docs/bit-catalogue.md`. For T4 to T6, pick th
 
 ## Limits
 
-- **It only times while a WebUI page with the panel is open.** It works from what the browser sees. If no WebUI tab is open, nothing is recorded. If the page is closed mid-job and reopened, the job carries on and the closed time is logged as **untracked**.
+- **It only times while a WebUI page with the panel is open.** A minimized window or a tab in the background is fine. If no WebUI tab is open, nothing is recorded. If the page is closed, or the connection drops, mid-job, the job carries on when it comes back and the missing time is logged as **untracked**.
+- **The computer must stay awake.** If it sleeps, the connection drops and that time is untracked.
 - **Data lives in that browser** (local storage on the 192.168.0.23 page). A different computer or browser keeps its own separate log. Use **Back up data** and **Restore data** to move it.
 - The tool-change and job detection relies on FluidNC showing the running macro's name in `SD:` during `M6`. Current FluidNC does; if yours doesn't, the X −1195 position test still catches tool changes.
 - Time left is a straight-line guess from % done, which counts lines, not time.
