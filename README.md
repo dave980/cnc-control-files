@@ -50,6 +50,8 @@ docs/troubleshooting.md         problems hit during commissioning and what fixed
 docs/machine-reference.md       limits, bed fixtures, tiling, offsets, feeds and G-code rules
 docs/bit-catalogue.md           every bit owned, ATC pocket per job, bits to order
 docs/deploying.md               getting files onto the controller
+webui/bittimer.html             WebUI v3 panel: job timer, time per bit, tool change time
+docs/webui-job-timer.md         installing and using the Job Timer panel
 docs/images/                    photos of the machine and the wiring
 cad/dust-shoe/                  dust shoe: Fusion source and per-part meshes
 cad/dust-extraction/            printable hose cuffs, adapters and couplers

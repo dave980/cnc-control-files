@@ -42,6 +42,7 @@ FILES=(
     "${REPO}/macros/dustshoe_load.nc"
     "${REPO}/macros/zprobe.nc"
     "${REPO}/macros/probe_point6.nc"
+    "${REPO}/webui/bittimer.html"
 )
 
 api() { curl -sS --max-time "${2:-15}" --get --data-urlencode "commandText=$1" "http://${BOARD}/command"; }

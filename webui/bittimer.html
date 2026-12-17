@@ -1,0 +1,567 @@
+<script type="application/json" id="esp3dext-manifest">
+{
+  "name": "Job Timer",
+  "owner": "dave980",
+  "version": "1.0.0",
+  "github": "https://github.com/dave980/cnc-control-files",
+  "description": "Job timer with time per bit, cutting time, tool change time and running bit totals",
+  "icon": "Clock",
+  "target": "panel",
+  "refreshtime": "0",
+  "supportedVersion": "3.*",
+  "targetSystem": "cnc"
+}
+</script>
+<style>
+  .bt { font-size: 0.8rem; padding: 0.3rem; }
+  .bt .row { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+  .bt .big { font-size: 1.9rem; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .bt .num { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+  .bt .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.3rem; margin: 0.4rem 0; }
+  .bt .tile { border: 1px solid rgba(128,128,128,0.35); border-radius: 4px; padding: 0.2rem 0.3rem; }
+  .bt .tile .k { font-size: 0.68rem; opacity: 0.7; }
+  .bt .tile .v { font-size: 1rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .bt .state { display: inline-block; padding: 0 0.4rem; border-radius: 3px; font-weight: 600; font-size: 0.75rem; background: rgba(128,128,128,0.25); }
+  .bt .state.run { background: #2e7d32; color: #fff; }
+  .bt .state.tc { background: #ef6c00; color: #fff; }
+  .bt .state.hold { background: #f9a825; color: #000; }
+  .bt .state.alarm { background: #c62828; color: #fff; }
+  .bt .bar { height: 5px; background: rgba(128,128,128,0.25); border-radius: 3px; overflow: hidden; margin: 0.2rem 0; }
+  .bt .bar > div { height: 100%; background: #1976d2; width: 0; }
+  .bt table { width: 100%; border-collapse: collapse; margin: 0.2rem 0 0.4rem; }
+  .bt th, .bt td { padding: 0.1rem 0.25rem; border-bottom: 1px solid rgba(128,128,128,0.2); font-size: 0.75rem; }
+  .bt th { text-align: left; opacity: 0.75; font-weight: 600; }
+  .bt tr.cur td { font-weight: 700; }
+  .bt details { margin-top: 0.3rem; }
+  .bt summary { cursor: pointer; font-weight: 600; }
+  .bt .muted { opacity: 0.65; }
+  .bt .file { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+  .bt button { margin: 0.1rem; }
+  .bt select { max-width: 11rem; }
+</style>
+
+<div class="bt" id="bt">
+  <div class="row" style="justify-content: space-between;">
+    <span><span id="state" class="state">Waiting</span> <span id="tool" class="muted"></span></span>
+    <span class="muted" id="conn">no status yet</span>
+  </div>
+  <div class="file" id="file">No job running</div>
+  <div class="row" style="justify-content: space-between;">
+    <span class="big" id="elapsed">0:00:00</span>
+    <span class="num"><span id="pct"></span><br><span class="muted" id="eta"></span></span>
+  </div>
+  <div class="bar"><div id="barfill"></div></div>
+  <div class="tiles">
+    <div class="tile"><div class="k">Spindle on</div><div class="v" id="t_cut">0:00</div></div>
+    <div class="tile"><div class="k">Moving, spindle off</div><div class="v" id="t_move">0:00</div></div>
+    <div class="tile"><div class="k">Tool changes <span id="t_tcn"></span></div><div class="v" id="t_tc">0:00</div></div>
+    <div class="tile"><div class="k">Paused</div><div class="v" id="t_hold">0:00</div></div>
+  </div>
+
+  <table>
+    <thead><tr><th>Tool</th><th>Bit</th><th class="num">Running</th><th class="num">Spindle on</th></tr></thead>
+    <tbody id="jobbits"><tr><td colspan="4" class="muted">Bits used in this job show here.</td></tr></tbody>
+  </table>
+
+  <details id="d_totals">
+    <summary>Bit totals, all jobs</summary>
+    <table>
+      <thead><tr><th>Bit</th><th class="num">Jobs</th><th class="num">Spindle hrs</th><th class="num">Running hrs</th><th>Since</th><th></th></tr></thead>
+      <tbody id="totals"></tbody>
+    </table>
+  </details>
+
+  <details>
+    <summary>Recent jobs</summary>
+    <table>
+      <thead><tr><th>Date</th><th>File</th><th class="num">Total</th><th class="num">Tool chg</th><th>End</th></tr></thead>
+      <tbody id="history"></tbody>
+    </table>
+    <button class="btn btn-sm" id="b_csv">Export CSV</button>
+    <button class="btn btn-sm" id="b_backup">Back up data</button>
+    <button class="btn btn-sm" id="b_restore">Restore data</button>
+    <input type="file" id="f_restore" accept=".json" style="display:none">
+  </details>
+
+  <details>
+    <summary>Setup</summary>
+    <div class="row" style="margin-top: 0.3rem;">
+      <label>T4 to T6 loadout
+        <select class="form-select select-sm" id="loadout"></select>
+      </label>
+    </div>
+    <table>
+      <thead><tr><th>Tool</th><th>Bit in that pocket</th></tr></thead>
+      <tbody id="map"></tbody>
+    </table>
+    <div class="row">
+      <button class="btn btn-sm" id="b_start">Start timer by hand</button>
+      <button class="btn btn-sm" id="b_stop">Stop timer by hand</button>
+    </div>
+    <div class="muted">Jobs run from the controller's files start and stop the timer by themselves. The hand buttons are for jobs streamed from a sender.</div>
+  </details>
+</div>
+
+<script type="text/javascript">
+(function () {
+  "use strict";
+
+  // ---------- Machine specifics ----------
+  // Files that are tool changing, not cutting. Their time counts as tool change.
+  var TC_FILES = ["tc.nc", "measuretool.nc"];
+  // Macros run on their own are setup, not jobs. Never start a job timer for these.
+  var MACRO_FILES = ["tc.nc", "measuretool.nc", "findzposition.nc", "dustshoe_unload.nc",
+                     "dustshoe_load.nc", "zprobe.nc", "probe_point6.nc"];
+  // The magazine, tool setter and dust shoe stand all sit at about machine X -1210.
+  // Jobs keep clear of them, so time spent out there counts as tool change too.
+  var TC_ZONE_X = -1195;
+  // A gap in status reports longer than this goes to "untracked" instead of a phase.
+  var MAX_GAP_MS = 30000;
+
+  // From docs/bit-catalogue.md. T1 to T3 are fixed; T4 to T6 depend on the job type.
+  var FIXED = {
+    1: "W04019 1/4in downcut",
+    2: "W04018 1/8in downcut",
+    3: "Sharpro 1/16in downcut"
+  };
+  var LOADOUTS = {
+    "Signs": ["W06006 60deg V", "V21201 20deg V", "W01014 tapered ball R1/16in"],
+    "Cabinets": ["W02003 1/4in compression", "Freud 20-104 90deg V 1/2in", "Workkyma 90deg V 1/4in"],
+    "3D carving": ["Sharpro 1/4in ball nose", "W01014 tapered ball R1/16in", "W01005 tapered ball R0.25mm"],
+    "Bowls and trays": ["Sicwood 3/4in bowl", "Sicwood 1/2in bowl", "Whiteside 1404 round nose"],
+    "Plastics and acrylic": ["W03001 1/4in O-flute", "Blue-cap 1/8in O-flute", "W06006 60deg V"],
+    "Aluminum": ["A02001 1/4in 2-flute", "A02005 1/4in 3-flute long", "W03001 1/4in O-flute"]
+  };
+
+  // ---------- Stored data ----------
+  var KEY = "bittimer.v1";
+  var data = load();
+  function blank() {
+    return { loadout: "Signs", overrides: {}, totals: {}, history: [], active: null };
+  }
+  function load() {
+    try {
+      var d = JSON.parse(localStorage.getItem(KEY));
+      if (d && d.totals) { return Object.assign(blank(), d); }
+    } catch (e) { /* storage unavailable or empty */ }
+    return blank();
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) { /* ignore */ }
+  }
+
+  function bitName(t) {
+    if (t === null || t === undefined) { return "Unknown tool"; }
+    if (data.overrides[t]) { return data.overrides[t]; }
+    if (t === 0) { return "No tool"; }
+    if (FIXED[t]) { return FIXED[t]; }
+    var lo = LOADOUTS[data.loadout];
+    if (lo && t >= 4 && t <= 6) { return lo[t - 4]; }
+    return "T" + t + " manual";
+  }
+
+  // ---------- Live state ----------
+  var live = {
+    state: "?", x: null, spindle: 0, sdFile: null, sdPct: null,
+    lastReport: 0, missingSd: 0, tool: null, inTc: false, tcStart: 0
+  };
+
+  function newJob(file, manual) {
+    data.active = {
+      file: file, manual: !!manual, start: Date.now(), lastTick: Date.now(),
+      check: live.state.indexOf("Check") === 0,
+      cut: 0, move: 0, tc: 0, hold: 0, untracked: 0, tcCount: 0,
+      pct: null, bits: {}, tool: live.tool
+    };
+    askTool();
+    save();
+  }
+
+  function endJob(how) {
+    var j = data.active;
+    if (!j) { return; }
+    tick(Date.now());
+    var total = Date.now() - j.start;
+    var bitList = [];
+    Object.keys(j.bits).forEach(function (k) {
+      var b = j.bits[k];
+      bitList.push({ tool: b.tool, name: b.name, run: b.run, spindle: b.spindle });
+      if (!j.check && b.name !== "No tool" && b.name !== "Unknown tool") {
+        var t = data.totals[b.name] || { jobs: 0, run: 0, spindle: 0, since: localIso(Date.now()).slice(0, 10) };
+        t.jobs += 1; t.run += b.run; t.spindle += b.spindle;
+        data.totals[b.name] = t;
+      }
+    });
+    data.history.unshift({
+      date: localIso(j.start), file: j.file, total: total,
+      cut: j.cut, move: j.move, tc: j.tc, hold: j.hold, untracked: j.untracked,
+      tcCount: j.tcCount, end: j.check ? "dry run" : how, bits: bitList
+    });
+    if (data.history.length > 200) { data.history.length = 200; }
+    data.active = null;
+    live.inTc = false;
+    save();
+    render();
+  }
+
+  // Add the time since the last tick to the right bucket.
+  function tick(now) {
+    var j = data.active;
+    if (!j) { return; }
+    var dt = now - j.lastTick;
+    j.lastTick = now;
+    if (dt <= 0) { return; }
+    if (dt > MAX_GAP_MS) { j.untracked += dt; return; }
+    var st = live.state;
+    if (live.inTc) { j.tc += dt; return; }
+    if (st.indexOf("Hold") === 0 || st.indexOf("Door") === 0) { j.hold += dt; return; }
+    if (st.indexOf("Alarm") === 0 || st === "Idle") { j.hold += dt; return; }
+    var key = String(j.tool);
+    var b = j.bits[key] || { tool: j.tool, name: bitName(j.tool), run: 0, spindle: 0 };
+    b.run += dt;
+    if (live.spindle > 0) { j.cut += dt; b.spindle += dt; } else { j.move += dt; }
+    j.bits[key] = b;
+  }
+
+  // Local date and time as YYYY-MM-DDTHH:MM, so dates match the shop clock, not UTC.
+  function localIso(ms) {
+    var d = new Date(ms);
+    var z = function (n) { return (n < 10 ? "0" : "") + n; };
+    return d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate()) +
+      "T" + z(d.getHours()) + ":" + z(d.getMinutes());
+  }
+
+  function base(path) {
+    if (!path) { return null; }
+    var p = path.trim().split("/");
+    return p[p.length - 1].toLowerCase();
+  }
+
+  // ---------- Status report parsing ----------
+  function onStatus(line) {
+    var now = Date.now();
+    var inner = line.slice(1, line.lastIndexOf(">"));
+    var parts = inner.split("|");
+    tick(now);
+    live.state = parts[0];
+    live.lastReport = now;
+    var sdFile = null, sdPct = null;
+    for (var i = 1; i < parts.length; i++) {
+      var p = parts[i];
+      if (p.indexOf("MPos:") === 0) {
+        live.x = parseFloat(p.slice(5).split(",")[0]);
+      } else if (p.indexOf("FS:") === 0) {
+        live.spindle = parseFloat(p.slice(3).split(",")[1]) || 0;
+      } else if (p.indexOf("SD:") === 0) {
+        var v = p.slice(3).trim();
+        var m = v.match(/^([\d.]+),(.*)$/);
+        if (m) { sdPct = parseFloat(m[1]); sdFile = m[2]; }
+        else { sdFile = v.replace(/:\s*Sent$/i, ""); }
+      }
+    }
+    var name = base(sdFile);
+    live.sdFile = name;
+    var j = data.active;
+
+    // Job start: a file that is not one of the macros.
+    if (!j && name && MACRO_FILES.indexOf(name) < 0) {
+      newJob(sdFile.trim(), false);
+      j = data.active;
+      j.lastTick = now;
+    }
+    // A reload during a job: the stored job is a different file, so close it.
+    if (j && !j.manual && name && MACRO_FILES.indexOf(name) < 0 && base(j.file) !== name) {
+      endJob("stopped");
+      newJob(sdFile.trim(), false);
+      j = data.active;
+    }
+
+    if (j) {
+      if (name && MACRO_FILES.indexOf(name) < 0 && sdPct !== null) { j.pct = sdPct; }
+      var wasTc = live.inTc;
+      live.inTc = (name && TC_FILES.indexOf(name) >= 0) ||
+                  (live.x !== null && live.x <= TC_ZONE_X);
+      if (live.inTc && !wasTc) { j.tcCount += 1; live.tcStart = now; }
+      if (!live.inTc && wasTc) { askTool(); }
+
+      // Job end: the file has gone from the status line.
+      if (!j.manual) {
+        if (!name) {
+          live.missingSd += 1;
+          if (live.missingSd >= 2) {
+            var how = live.state.indexOf("Alarm") === 0 ? "alarm" :
+                      (j.pct !== null && j.pct >= 99) ? "done" : "stopped";
+            if (j.pct !== null && j.pct >= 99 && how !== "alarm") { j.pct = 100; }
+            endJob(how);
+          }
+        } else {
+          live.missingSd = 0;
+        }
+      }
+    }
+  }
+
+  function onGc(line) {
+    var m = line.match(/\sT(\d+)/);
+    if (!m) { return; }
+    var t = parseInt(m[1], 10);
+    live.tool = t;
+    var j = data.active;
+    if (j && j.tool !== t) {
+      tick(Date.now());
+      j.tool = t;
+    }
+  }
+
+  function handleText(text) {
+    if (typeof text !== "string") { return; }
+    text.split(/\r?\n/).forEach(function (line) {
+      line = line.trim();
+      if (line.charAt(0) === "<" && line.indexOf(">") > 0) { onStatus(line); }
+      else if (line.indexOf("[GC:") === 0) { onGc(line); }
+    });
+  }
+
+  // ---------- Talking to the WebUI ----------
+  function sendMessage(msg) { window.parent.postMessage(msg, "*"); }
+  var lastAsk = 0;
+  var streamBuf = "";
+  function askTool() {
+    var now = Date.now();
+    if (now - lastAsk < 1500) { return; }
+    lastAsk = now;
+    sendMessage({ type: "cmd", target: "webui", id: "bittimer", content: "$G" });
+  }
+
+  window.addEventListener("message", function (ev) {
+    var d = ev.data;
+    if (!d || !d.type) { return; }
+    if (d.type === "stream" && typeof d.content === "string") {
+      // The WebUI passes on websocket chunks as they arrive, so a line can be split
+      // across two messages. Keep the unfinished end until the rest comes.
+      streamBuf += d.content;
+      var cut = Math.max(streamBuf.lastIndexOf("\n"), streamBuf.lastIndexOf("\r"));
+      if (cut >= 0) {
+        handleText(streamBuf.slice(0, cut));
+        streamBuf = streamBuf.slice(cut + 1);
+      }
+      if (streamBuf.length > 4000) { streamBuf = ""; }
+    } else if (d.type === "cmd" && d.id === "bittimer" && d.content) {
+      handleText(d.content.response);
+    } else if (d.type === "notification" && d.content && d.content.isConnected === false) {
+      document.getElementById("conn").textContent = "disconnected";
+    }
+  }, false);
+
+  // ---------- Display ----------
+  function fmt(ms, withSec) {
+    var s = Math.max(0, Math.round(ms / 1000));
+    var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+    var mm = (h > 0 && m < 10 ? "0" : "") + m;
+    if (withSec === false) { return h > 0 ? h + ":" + (m < 10 ? "0" : "") + m + " h" : m + " min"; }
+    return (h > 0 ? h + ":" + mm : String(m)) + ":" + (sec < 10 ? "0" : "") + sec;
+  }
+  function hrs(ms) { return (ms / 3600000).toFixed(2); }
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[c];
+    });
+  }
+  function $(id) { return document.getElementById(id); }
+
+  function render() {
+    var now = Date.now();
+    var j = data.active;
+    var st = live.state;
+
+    var badge = $("state");
+    var cls = "state", label = st === "?" ? "Waiting" : st;
+    if (j && live.inTc) { cls += " tc"; label = "Tool change"; }
+    else if (st.indexOf("Run") === 0) { cls += " run"; }
+    else if (st.indexOf("Hold") === 0 || st.indexOf("Door") === 0) { cls += " hold"; }
+    else if (st.indexOf("Alarm") === 0) { cls += " alarm"; }
+    badge.className = cls;
+    badge.textContent = label;
+
+    var t = j ? j.tool : live.tool;
+    $("tool").textContent = (t !== null && t !== undefined) ? "T" + t + " " + bitName(t) : "";
+
+    var age = live.lastReport ? Math.round((now - live.lastReport) / 1000) : null;
+    $("conn").textContent = age === null ? "no status yet" : (age <= 3 ? "live" : "last status " + age + " s ago");
+
+    if (j) {
+      // Show the time since the last report in its phase, so the clock runs smoothly.
+      var extra = Math.min(now - j.lastTick, MAX_GAP_MS);
+      var elapsed = now - j.start;
+      $("file").textContent = (j.check ? "Dry run: " : "") + j.file;
+      $("elapsed").textContent = fmt(elapsed);
+      var cut = j.cut, move = j.move, tc = j.tc, hold = j.hold;
+      if (live.inTc) { tc += extra; }
+      else if (st.indexOf("Run") === 0 && live.spindle > 0) { cut += extra; }
+      else if (st.indexOf("Run") === 0) { move += extra; }
+      else { hold += extra; }
+      $("t_cut").textContent = fmt(cut);
+      $("t_move").textContent = fmt(move);
+      $("t_tc").textContent = fmt(tc);
+      $("t_tcn").textContent = j.tcCount ? "(" + j.tcCount + ")" : "";
+      $("t_hold").textContent = fmt(hold);
+      if (j.pct !== null) {
+        $("pct").textContent = j.pct.toFixed(1) + " %";
+        $("barfill").style.width = Math.min(100, j.pct) + "%";
+        $("eta").textContent = j.pct > 2 && j.pct < 100 ?
+          "about " + fmt(elapsed * (100 - j.pct) / j.pct, false) + " left" : "";
+      } else {
+        $("pct").textContent = j.manual ? "timed by hand" : "";
+        $("barfill").style.width = "0";
+        $("eta").textContent = "";
+      }
+      var rows = Object.keys(j.bits).map(function (k) {
+        var b = j.bits[k];
+        var run = b.run, sp = b.spindle;
+        if (String(j.tool) === k && !live.inTc && st.indexOf("Run") === 0) {
+          run += extra; if (live.spindle > 0) { sp += extra; }
+        }
+        return "<tr" + (String(j.tool) === k ? " class=\"cur\"" : "") + "><td>T" + esc(b.tool) +
+          "</td><td>" + esc(b.name) + "</td><td class=\"num\">" + fmt(run) +
+          "</td><td class=\"num\">" + fmt(sp) + "</td></tr>";
+      });
+      $("jobbits").innerHTML = rows.length ? rows.join("") :
+        "<tr><td colspan=\"4\" class=\"muted\">Waiting for the first cut.</td></tr>";
+    } else {
+      var last = data.history[0];
+      $("file").textContent = last ? "Last job: " + last.file + " (" + last.end + ")" : "No job running";
+      $("elapsed").textContent = last ? fmt(last.total) : "0:00:00";
+      $("t_cut").textContent = last ? fmt(last.cut) : "0:00";
+      $("t_move").textContent = last ? fmt(last.move) : "0:00";
+      $("t_tc").textContent = last ? fmt(last.tc) : "0:00";
+      $("t_tcn").textContent = last && last.tcCount ? "(" + last.tcCount + ")" : "";
+      $("t_hold").textContent = last ? fmt(last.hold) : "0:00";
+      $("pct").textContent = "";
+      $("eta").textContent = "";
+      $("barfill").style.width = "0";
+      $("jobbits").innerHTML = last && last.bits.length ? last.bits.map(function (b) {
+        return "<tr><td>T" + esc(b.tool) + "</td><td>" + esc(b.name) + "</td><td class=\"num\">" +
+          fmt(b.run) + "</td><td class=\"num\">" + fmt(b.spindle) + "</td></tr>";
+      }).join("") : "<tr><td colspan=\"4\" class=\"muted\">Bits used in this job show here.</td></tr>";
+    }
+  }
+
+  function renderStatic() {
+    var names = Object.keys(data.totals).sort(function (a, b) {
+      return data.totals[b].spindle - data.totals[a].spindle;
+    });
+    $("totals").innerHTML = names.length ? names.map(function (n) {
+      var t = data.totals[n];
+      return "<tr><td>" + esc(n) + "</td><td class=\"num\">" + t.jobs + "</td><td class=\"num\">" +
+        hrs(t.spindle) + "</td><td class=\"num\">" + hrs(t.run) + "</td><td>" + esc(t.since) +
+        "</td><td><button class=\"btn btn-sm\" data-reset=\"" + esc(n) + "\" title=\"New bit fitted: start its count again\">New bit</button></td></tr>";
+    }).join("") : "<tr><td colspan=\"6\" class=\"muted\">Totals build up as jobs finish.</td></tr>";
+
+    $("history").innerHTML = data.history.slice(0, 15).map(function (h) {
+      return "<tr><td>" + esc(h.date.slice(5, 10)) + "</td><td>" + esc(base(h.file)) +
+        "</td><td class=\"num\">" + fmt(h.total) + "</td><td class=\"num\">" +
+        fmt(h.tc) + "</td><td>" + esc(h.end) + "</td></tr>";
+    }).join("") || "<tr><td colspan=\"5\" class=\"muted\">No jobs yet.</td></tr>";
+
+    var sel = $("loadout");
+    sel.innerHTML = Object.keys(LOADOUTS).map(function (k) {
+      return "<option" + (k === data.loadout ? " selected" : "") + ">" + esc(k) + "</option>";
+    }).join("");
+
+    var rows = [];
+    for (var t = 1; t <= 6; t++) {
+      rows.push("<tr><td>T" + t + "</td><td><input class=\"form-input input-sm\" data-tool=\"" + t +
+        "\" value=\"" + esc(bitName(t)) + "\"></td></tr>");
+    }
+    $("map").innerHTML = rows.join("");
+  }
+
+  // ---------- Buttons ----------
+  $("loadout").addEventListener("change", function (e) {
+    data.loadout = e.target.value;
+    for (var t = 4; t <= 6; t++) { delete data.overrides[t]; }
+    save(); renderStatic(); render();
+  });
+  $("map").addEventListener("change", function (e) {
+    var t = e.target.getAttribute("data-tool");
+    if (!t) { return; }
+    var v = e.target.value.trim();
+    var def;
+    var saved = data.overrides[t];
+    delete data.overrides[t];
+    def = bitName(parseInt(t, 10));
+    if (v && v !== def) { data.overrides[t] = v; } else if (!v && saved) { /* back to default */ }
+    save(); renderStatic(); render();
+  });
+  $("totals").addEventListener("click", function (e) {
+    var n = e.target.getAttribute("data-reset");
+    if (!n) { return; }
+    if (!confirm("Start the count again for " + n + "? Use this when you fit a new bit.")) { return; }
+    data.totals[n] = { jobs: 0, run: 0, spindle: 0, since: localIso(Date.now()).slice(0, 10) };
+    save(); renderStatic();
+  });
+  $("b_start").addEventListener("click", function () {
+    if (data.active) { return; }
+    var name = prompt("Job name", "Streamed job");
+    if (name === null) { return; }
+    newJob(name || "Streamed job", true);
+    render();
+  });
+  $("b_stop").addEventListener("click", function () {
+    if (data.active) { endJob("done"); renderStatic(); }
+  });
+
+  function download(name, text, type) {
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([text], { type: type }));
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+  $("b_csv").addEventListener("click", function () {
+    var q = function (s) { return "\"" + String(s).replace(/"/g, "\"\"") + "\""; };
+    var lines = ["Date,File,Tool,Bit,Bit running min,Bit spindle min,Job total min,Job tool change min,Tool changes,Paused min,Untracked min,End"];
+    data.history.slice().reverse().forEach(function (h) {
+      var bits = h.bits.length ? h.bits : [{ tool: "", name: "", run: 0, spindle: 0 }];
+      bits.forEach(function (b) {
+        lines.push([q(h.date.replace("T", " ").slice(0, 16)), q(h.file), b.tool === "" ? "" : "T" + b.tool,
+          q(b.name), (b.run / 60000).toFixed(1), (b.spindle / 60000).toFixed(1),
+          (h.total / 60000).toFixed(1), (h.tc / 60000).toFixed(1), h.tcCount,
+          (h.hold / 60000).toFixed(1), ((h.untracked || 0) / 60000).toFixed(1), q(h.end)].join(","));
+      });
+    });
+    download("cnc-job-log.csv", lines.join("\r\n"), "text/csv");
+  });
+  $("b_backup").addEventListener("click", function () {
+    download("job-timer-backup.json", JSON.stringify(data, null, 1), "application/json");
+  });
+  $("b_restore").addEventListener("click", function () { $("f_restore").click(); });
+  $("f_restore").addEventListener("change", function (e) {
+    var f = e.target.files[0];
+    if (!f) { return; }
+    f.text().then(function (txt) {
+      var d = JSON.parse(txt);
+      if (!d || !d.totals || !d.history) { alert("That file is not a job timer backup."); return; }
+      if (!confirm("Replace the timer data in this browser with the backup?")) { return; }
+      data = Object.assign(blank(), d);
+      save(); renderStatic(); render();
+    }).catch(function () { alert("Could not read that file."); });
+  });
+
+  // ---------- Start up ----------
+  // A job left open from before a reload carries on. Its next tick sees the long
+  // gap and counts the time the page was closed as untracked, not as cutting.
+  renderStatic();
+  render();
+  setInterval(function () {
+    render();
+    if (data.active) { save(); }
+  }, 1000);
+  var shownTotals = data.history.length;
+  setInterval(function () {
+    if (data.history.length !== shownTotals) { shownTotals = data.history.length; renderStatic(); }
+  }, 2000);
+  setTimeout(askTool, 1500);
+})();
+</script>
