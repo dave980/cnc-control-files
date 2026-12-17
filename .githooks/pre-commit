@@ -1,0 +1,7 @@
+#!/bin/sh
+# Blocks a commit if any staged job .nc file fails the G-code check.
+# Macros in macros/ use FluidNC expressions the checker doesn't read; skip them.
+files=$(git diff --cached --name-only --diff-filter=ACM -- '*.nc' | grep -v '^macros/')
+[ -z "$files" ] && exit 0
+python3 tools/check_gcode.py $files || {
+  echo "Commit blocked: fix the G-code above (or see tools/check_gcode.py)."; exit 1; }

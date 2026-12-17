@@ -55,6 +55,8 @@ docs/webui-job-timer.md         installing and using the Job Timer panel
 docs/images/                    photos of the machine and the wiring
 cad/dust-shoe/                  dust shoe: Fusion source and per-part meshes
 cad/dust-extraction/            printable hose cuffs, adapters and couplers
+tools/check_gcode.py            G-code checker for ALARM:17 problems (the only copy)
+.githooks/pre-commit            runs the checker on staged job .nc files
 tools/deploy.sh                 upload config and macros over the network
 tools/deploy.ps1                the same, for Windows PowerShell
 tools/deploy.cmd                double-clickable launcher for the above

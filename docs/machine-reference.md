@@ -95,7 +95,7 @@ The full list of bits and the ATC pocket for each is in `docs/bit-catalogue.md`.
 4. **Set a feed (F) before** the first G1, G2 or G3.
 5. **G53** only on lines with G0 or G1. Fixture and spoilboard work uses G53 X/Y, so it doesn't depend on G54.
 6. **Check every move against the travel**, including probe targets and helix bores: X 0 to −1220, Y 0 to −1200, Z 0 to −115.
-7. **Run `python3 tools/check_gcode.py`** (repo: dave980/morbic12_build) on every `.nc` file. It must print **OK** before the file is handed over. The git pre-commit hook enforces this: `git config core.hooksPath .githooks`.
+7. **Run `tools/check_gcode.py` from this repo** (dave980/cnc-control-files, the only copy) on every job `.nc` file: `python3 <path to cnc-control-files>/tools/check_gcode.py file.nc`. It must print **OK** before the file is handed over. The pre-commit hooks in this repo and in morbic12_build run it on every staged `.nc` file once `git config core.hooksPath .githooks` has been run in that repo. The macros in `macros/` use FluidNC expressions the checker doesn't read, so they're checked by hand against rules 1 to 6.
 8. **Verify split or generated files** against the source: total cut length, coverage, bounds, and no rapids below clearance.
 9. **Never cut more than 0.3 mm into the spoilboard within 15 mm of insert R.** Keep rapids clear of pins and dowels.
 
