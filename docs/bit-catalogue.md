@@ -44,7 +44,7 @@ Empty Bit = nothing there.
 collet and nut to a rack slot. **Hours** is the bit's spindle-on time, kept with the bit (it moves with it)
 until the bit is discarded. The Job Timer panel on the WebUI sends each job's spindle time per tool to the
 app, which adds it to the bit in that ATC pocket. **Since** is the date the bit went into service. When a
-bit is discarded it goes to the Retired bits table below with its hours; if no spare of it is left, a
+bit is worn out or broken it goes to the Retired bits table below with its hours and the reason; if no spare of it is left, a
 backup goes on the To order list.
 
 | Place | Bit | Collet | Hours | Since | Notes |
@@ -82,8 +82,8 @@ backup goes on the To order list.
 
 ## Retired bits
 
-| Bit | Hours | In service | Retired | Notes |
-|---|---|---|---|---|
+| Bit | Hours | In service | Retired | Reason | Notes |
+|---|---|---|---|---|---|
 
 ## Speeds
 
