@@ -49,11 +49,11 @@ backup goes on the To order list.
 
 | Place | Bit | Collet | Hours | Since | Notes |
 |---|---|---|---|---|---|
-| ATC 1 | SpeTool W04019 | 1/4" |  |  | Fixed T1 |
+| ATC 1 | SpeTool W04019 | 1/4" | 1.00 |  | Fixed T1. 1.0 h estimated from the Santa tray Board 1 G-code |
 | ATC 2 | SpeTool W04018 | 1/4" |  |  | Fixed T2 |
-| ATC 3 | Sharpro SPWS2LXD14116122 | 1/4" |  |  | Fixed T3 |
+| ATC 3 | Sharpro SPWS2LXD14116122 | 1/4" | 2.50 |  | Fixed T3. 2.5 h estimated from the Santa tray Board 1 G-code |
 | ATC 4 |  |  |  |  | T4: depends on the job loadout above |
-| ATC 5 |  |  |  |  | T5: depends on the job loadout above |
+| ATC 5 | Freud 20-104 | 1/4" | 0.20 | 2026-12-16 | T5: depends on the job loadout above. 0.2 h estimated from the Santa tray Board 1 G-code |
 | ATC 6 |  |  |  |  | T6: depends on the job loadout above |
 | Rack 1-1 |  |  |  |  |  |
 | Rack 1-2 |  |  |  |  |  |
