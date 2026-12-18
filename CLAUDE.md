@@ -4,8 +4,11 @@
 This list is the single place that says what to read. Chat and project instructions point here, so add or remove a file here and nowhere else.
 - `docs/machine-reference.md`
 - `docs/bit-catalogue.md`
+- `docs/offcut-inventory.md`
 
 **Before writing, changing or checking any G-code, macro, config or VCarve setup, read `docs/machine-reference.md` and `docs/bit-catalogue.md`.** The machine reference has the machine travel, bed fixtures, tiling setup, work offsets, feeds and the G-code rules for this FluidNC machine. The bit catalogue lists every bit Dave owns, which ATC pocket each one goes in, and the tool numbers. Check every new file against both.
+
+**Before laying out any CNC job, read `docs/offcut-inventory.md`** and use a listed offcut when the parts fit, before a new sheet or board. Update the list in the same piece of work when a job uses an offcut or makes a new one (planned when the job is written, in stock once Dave confirms it is cut). The Cabinet Builder web app on the Unraid server edits the same file.
 
 Key rules, in short:
 - Run `tools/check_gcode.py` (in this repo, the only copy) on every job `.nc` file before handing it over. It must print OK.
