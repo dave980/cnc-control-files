@@ -40,38 +40,50 @@ are listed as Tray T<column> R<row> (T1 to T25 left to right, R1 back to R5 fron
 Cabinet Builder web app edits this table; keep its format (one `|` row per place, same columns).
 Empty Bit = nothing there.
 
-| Place | Bit | Collet | Notes |
-|---|---|---|---|
-| ATC 1 | SpeTool W04019 | 1/4" | Fixed T1 |
-| ATC 2 | SpeTool W04018 | 1/4" | Fixed T2 |
-| ATC 3 | Sharpro SPWS2LXD14116122 | 1/4" | Fixed T3 |
-| ATC 4 |  |  | T4: depends on the job loadout above |
-| ATC 5 |  |  | T5: depends on the job loadout above |
-| ATC 6 |  |  | T6: depends on the job loadout above |
-| Rack 1-1 |  |  |  |
-| Rack 1-2 |  |  |  |
-| Rack 1-3 |  |  |  |
-| Rack 1-4 |  |  |  |
-| Rack 1-5 |  |  |  |
-| Rack 1-6 |  |  |  |
-| Rack 2-1 |  |  |  |
-| Rack 2-2 |  |  |  |
-| Rack 2-3 |  |  |  |
-| Rack 2-4 |  |  |  |
-| Rack 2-5 |  |  |  |
-| Rack 2-6 |  |  |  |
-| Rack 3-1 |  |  |  |
-| Rack 3-2 |  |  |  |
-| Rack 3-3 |  |  |  |
-| Rack 3-4 |  |  |  |
-| Rack 3-5 |  |  |  |
-| Rack 3-6 |  |  |  |
-| Rack 4-1 |  |  |  |
-| Rack 4-2 |  |  |  |
-| Rack 4-3 |  |  |  |
-| Rack 4-4 |  |  |  |
-| Rack 4-5 |  |  |  |
-| Rack 4-6 |  |  |  |
+**How bits move:** a bit in use sits in the tool changer (ATC); when it is not needed it goes back in its
+collet and nut to a rack slot. **Hours** is the bit's spindle-on time, kept with the bit (it moves with it)
+until the bit is discarded. The Job Timer panel on the WebUI sends each job's spindle time per tool to the
+app, which adds it to the bit in that ATC pocket. **Since** is the date the bit went into service. When a
+bit is discarded it goes to the Retired bits table below with its hours; if no spare of it is left, a
+backup goes on the To order list.
+
+| Place | Bit | Collet | Hours | Since | Notes |
+|---|---|---|---|---|---|
+| ATC 1 | SpeTool W04019 | 1/4" |  |  | Fixed T1 |
+| ATC 2 | SpeTool W04018 | 1/4" |  |  | Fixed T2 |
+| ATC 3 | Sharpro SPWS2LXD14116122 | 1/4" |  |  | Fixed T3 |
+| ATC 4 |  |  |  |  | T4: depends on the job loadout above |
+| ATC 5 |  |  |  |  | T5: depends on the job loadout above |
+| ATC 6 |  |  |  |  | T6: depends on the job loadout above |
+| Rack 1-1 |  |  |  |  |  |
+| Rack 1-2 |  |  |  |  |  |
+| Rack 1-3 |  |  |  |  |  |
+| Rack 1-4 |  |  |  |  |  |
+| Rack 1-5 |  |  |  |  |  |
+| Rack 1-6 |  |  |  |  |  |
+| Rack 2-1 |  |  |  |  |  |
+| Rack 2-2 |  |  |  |  |  |
+| Rack 2-3 |  |  |  |  |  |
+| Rack 2-4 |  |  |  |  |  |
+| Rack 2-5 |  |  |  |  |  |
+| Rack 2-6 |  |  |  |  |  |
+| Rack 3-1 |  |  |  |  |  |
+| Rack 3-2 |  |  |  |  |  |
+| Rack 3-3 |  |  |  |  |  |
+| Rack 3-4 |  |  |  |  |  |
+| Rack 3-5 |  |  |  |  |  |
+| Rack 3-6 |  |  |  |  |  |
+| Rack 4-1 |  |  |  |  |  |
+| Rack 4-2 |  |  |  |  |  |
+| Rack 4-3 |  |  |  |  |  |
+| Rack 4-4 |  |  |  |  |  |
+| Rack 4-5 |  |  |  |  |  |
+| Rack 4-6 |  |  |  |  |  |
+
+## Retired bits
+
+| Bit | Hours | In service | Retired | Notes |
+|---|---|---|---|---|
 
 ## Speeds
 

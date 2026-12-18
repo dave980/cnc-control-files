@@ -99,6 +99,12 @@
       <button class="btn btn-sm" id="b_stop">Stop timer by hand</button>
     </div>
     <div class="muted">Jobs run from the controller's files start and stop the timer by themselves. The hand buttons are for jobs streamed from a sender.</div>
+    <div class="row">
+      <label>Cabinet Builder app
+        <input class="form-input input-sm" id="builder" placeholder="http://192.168.0.194:8077">
+      </label>
+    </div>
+    <div class="muted" id="builderstate">Bit names for T1 to T6 come from the ATC slots in the app, and each finished job's spindle time is sent there and added to the bit in that pocket. Blank = off.</div>
   </details>
 </div>
 
@@ -139,7 +145,8 @@
   var KEY = "bittimer.v1";
   var data = load();
   function blank() {
-    return { loadout: "Signs", overrides: {}, totals: {}, history: [], active: null };
+    return { loadout: "Signs", overrides: {}, totals: {}, history: [], active: null,
+             builder: "http://192.168.0.194:8077", atc: {}, outbox: [] };
   }
   function load() {
     try {
@@ -156,6 +163,7 @@
     if (t === null || t === undefined) { return "Unknown tool"; }
     if (data.overrides[t]) { return data.overrides[t]; }
     if (t === 0) { return "No tool"; }
+    if (data.atc && data.atc[t]) { return data.atc[t]; }       // from the app's ATC slots
     if (FIXED[t]) { return FIXED[t]; }
     var lo = LOADOUTS[data.loadout];
     if (lo && t >= 4 && t <= 6) { return lo[t - 4]; }
@@ -170,6 +178,7 @@
   };
 
   function newJob(file, manual) {
+    fetchAtcNames();
     data.active = {
       file: file, manual: !!manual, start: Date.now(), lastTick: Date.now(),
       check: live.state.indexOf("Check") === 0,
@@ -201,10 +210,48 @@
       tcCount: j.tcCount, end: j.check ? "dry run" : how, bits: bitList
     });
     if (data.history.length > 200) { data.history.length = 200; }
+    if (!j.check) {
+      data.outbox.push({ job: localIso(j.start) + " " + base(j.file),
+                         bits: bitList.filter(function (b) { return b.spindle > 0; }) });
+      if (data.outbox.length > 100) { data.outbox.shift(); }
+    }
     data.active = null;
     live.inTc = false;
     save();
     render();
+    flushOutbox();
+  }
+
+  // ---------- Cabinet Builder app (bit storage and hours) ----------
+  function builderUrl() { return (data.builder || "").replace(/\/+$/, ""); }
+  function setBuilderState(t) { var e = document.getElementById("builderstate"); if (e) { e.textContent = t; } }
+  function fetchAtcNames() {
+    if (!builderUrl()) { return; }
+    fetch(builderUrl() + "/api/storage").then(function (r) { return r.json(); }).then(function (d) {
+      var m = {};
+      (d.rows || []).forEach(function (r) {
+        var k = /^ATC (\d)$/.exec(r.Place);
+        if (k && r.Bit) { m[k[1]] = r.Bit; }
+      });
+      data.atc = m; save(); renderStatic();
+      setBuilderState("ATC names from the app, " + localIso(Date.now()).slice(11, 16) +
+        (data.outbox.length ? ". Jobs waiting to send: " + data.outbox.length : "."));
+    }).catch(function () { setBuilderState("Can't reach the app; using the names below."); });
+  }
+  var sending = false;
+  function flushOutbox() {
+    if (sending || !builderUrl() || !data.outbox.length) { return; }
+    sending = true;
+    var item = data.outbox[0];
+    // text/plain keeps it a simple request (no preflight); the app reads it as JSON
+    fetch(builderUrl() + "/api/bithours", { method: "POST", body: JSON.stringify(item) })
+      .then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.json(); })
+      .then(function () {
+        data.outbox.shift(); save(); sending = false;
+        setBuilderState("Bit hours sent to the app for " + item.job + ".");
+        if (data.outbox.length) { flushOutbox(); }
+      })
+      .catch(function () { sending = false; setBuilderState("Can't reach the app. Jobs waiting to send: " + data.outbox.length); });
   }
 
   // Add the time since the last tick to the right bucket.
@@ -487,6 +534,10 @@
   }
 
   // ---------- Buttons ----------
+  $("builder").value = data.builder || "";
+  $("builder").addEventListener("change", function (e) {
+    data.builder = e.target.value.trim(); save(); fetchAtcNames(); flushOutbox();
+  });
   $("loadout").addEventListener("change", function (e) {
     data.loadout = e.target.value;
     for (var t = 4; t <= 6; t++) { delete data.overrides[t]; }
@@ -582,5 +633,8 @@
   }, 2000);
   setTimeout(startAutoReport, 1000);
   setTimeout(askTool, 1500);
+  setTimeout(fetchAtcNames, 2000);
+  setTimeout(flushOutbox, 2500);
+  setInterval(function () { flushOutbox(); if (!data.active) { fetchAtcNames(); } }, 5 * 60000);
 })();
 </script>

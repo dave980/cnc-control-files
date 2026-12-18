@@ -8,6 +8,23 @@
 - **Bit totals across all jobs**, with a **New bit** button that restarts a bit's count when you fit a new one.
 - **Recent jobs**, plus **Export CSV** (one row per bit per job, ready for the Bit life sheet), **Back up data** and **Restore data**.
 
+## Link to the Cabinet Builder app (bit storage and hours)
+
+The panel talks to the Cabinet Builder web app on the Unraid server (Setup, **Cabinet Builder app**,
+default `http://192.168.0.194:8077`; blank turns it off):
+
+- **Bit names:** at page load, at the start of each job and every 5 minutes while idle, it reads which bit
+  is in each ATC pocket from the app (the Storage table in `docs/bit-catalogue.md`). Those names win over
+  the loadout lists below, unless a name has been typed over in the Setup table.
+- **Hours:** when a job ends (not a `$C` dry run), it sends each tool's spindle-on time to the app, which
+  adds it to the **Hours** of the bit in that ATC pocket and commits the change to `docs/bit-catalogue.md`.
+  Hours move with the bit when it goes back to a rack; discarding a bit in the app moves its hours to
+  Retired bits. A job is only counted once. If the app can't be reached, the job waits in the panel's
+  outbox and is sent later (when the page next loads, at the next job end, or within 5 minutes).
+- The panel's own **Bit totals** table is still kept in the browser as before; the hours in the app are
+  the ones that follow each physical bit.
+- Chrome may ask once to allow the page to reach devices on the local network: allow it.
+
 ## Installing (machine idle only)
 
 1. Run `tools\deploy.cmd` (or `deploy.sh` / `deploy.ps1`). It now uploads `bittimer.html` to the controller's flash with the macros. Or upload it by hand in the WebUI's flash file manager.
