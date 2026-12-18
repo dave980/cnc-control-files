@@ -1,5 +1,7 @@
 # YL620-A VFD — parameters and calibration
 
+Manufacturer's parameter setup table: [YL620-A-Setup-Table.pdf](YL620-A-Setup-Table.pdf).
+
 Spindle: HLTNC GDZ80X73-2.2, 2.2 kW, **air cooled**, 24000 rpm at 400 Hz.
 So 60 rpm per Hz, and the VFD display is in 0.1 Hz units (483 means 48.3 Hz).
 
@@ -298,7 +300,7 @@ because no motion depends on the transfer completing.
 ### What the dump confirmed
 
 `docs/vfd-parameters.md` is the as-built state, read 2026-10-10. Cross-checked
-against the setup table PDF, it settles several things:
+against the setup table PDF ([YL620-A-Setup-Table.pdf](YL620-A-Setup-Table.pdf)), it settles several things:
 
 - **P00.04 = 4000.** The one parameter whose value was known independently, so
   this validates both the `Pgg.ii -> gg*256 + ii` mapping and the 0.1 Hz
