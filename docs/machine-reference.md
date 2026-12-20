@@ -31,7 +31,7 @@ Last updated 2026-12-10. Items marked *(pending)* still need confirming. **This 
 | **Hole R2** (dowel) | **X −690, Y −287** | Plain bored hole: programmed 10.30, cuts about 10.08, 15 mm deep, takes a 10 mm dowel. File `spoilboard_hole_R2.nc`. Whether it has been cut yet *(pending)*. |
 | **Spoilboard** | Surface at about machine Z −96.4 to −99.8 with the current bit | **Not flat: about 3.4 mm variation**, lowest toward X −1200. Flattening isn't practical. Through-cuts use a height map instead. See section 5. |
 
-Spoilboard height map, 2026-12-05: 4 × 3 grid at X −30 / −400 / −800 / −1200 and Y 0 / −575 / −1150, probed with the 0.5 mm plate. Stored in `cnc/spoilboard_heightmap.csv` (raw PRB and surface = PRB − 0.5). The readings depend on the bit's stick-out, so use **differences** between points, not the raw numbers, once the bit has been changed. To read probe results, pause **after** each G38.2 (`probe_spoilboard_redo.nc`); the WebUI terminal scrolls them away within seconds.
+Spoilboard height map, 2026-12-05: 4 × 3 grid at X −30 / −400 / −800 / −1200 and Y 0 / −575 / −1150, probed with the 0.5 mm plate. Stored in this repo at `data/spoilboard_heightmap.csv` (raw PRB and surface = PRB − 0.5), the only copy; dave980/morbic12_build reads it from here. The readings depend on the bit's stick-out, so use **differences** between points, not the raw numbers, once the bit has been changed. To read probe results, pause **after** each G38.2 (`probe_spoilboard_redo.nc`); the WebUI terminal scrolls them away within seconds.
 
 ## 3. Tiling (sheets longer than the bed)
 
