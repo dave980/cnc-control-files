@@ -68,8 +68,8 @@ backup goes on the To order list.
 | ATC 4 |  |  |  |  | T4: depends on the job loadout above |
 | ATC 5 | Freud 20-104 | 1/4" | 0.20 | 2026-12-16 | T5: depends on the job loadout above. 0.2 h estimated from the Santa tray Board 1 G-code |
 | ATC 6 |  |  |  |  | T6: depends on the job loadout above |
-| Hand T10 | SpeTool W05004 |  | 0.00 |  | Loaded by hand for planing, see docs/surfacing.md |
-| Rack 1-1 |  |  |  |  |  |
+| Hand T10 |  |  |  |  |  |
+| Rack 1-1 | SpeTool W05004 |  | 0.00 |  | Loaded by hand for planing, see docs/surfacing.md |
 | Rack 1-2 |  |  |  |  |  |
 | Rack 1-3 |  |  |  |  |  |
 | Rack 1-4 |  |  |  |  |  |
