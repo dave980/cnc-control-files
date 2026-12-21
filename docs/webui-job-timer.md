@@ -60,7 +60,7 @@ Jobs streamed from a sender on the PC don't show `SD:`. Use **Setup → Start ti
 
 T1 to T3 are the fixed tools from `docs/bit-catalogue.md`. For T4 to T6, pick the loadout in **Setup** (Signs, Cabinets, 3D carving, Bowls and trays, Plastics and acrylic, Aluminum) before the job. Any name can be typed over in the Setup table. Totals are kept **by bit name**, not tool number, so a bit's hours follow it between loadouts. **When the catalogue changes, update the `FIXED` and `LOADOUTS` lists at the top of the script too.**
 
-**Hand-loaded tools** have numbers above 6: T10 is the W05004 surfacing cutter, T11 the 3D probe. The job sets the number with `M61`, and the hours go to the `Hand T10` row in the catalogue's Storage table.
+**Hand-loaded tools** have numbers above 6: T10 is the W05004 surfacing cutter, T11 the 3D probe. The job sets the number with `M61`. The app adds the hours to the bit that has that number in the **Tool** column of the catalogue's Storage table, wherever it is kept: hours are tracked by bit, not by tool number.
 
 ## Limits
 

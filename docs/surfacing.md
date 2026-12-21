@@ -49,10 +49,10 @@ It's for boards. Don't use it on the spoilboard: see the insert notes in `docs/b
 ## Cutter hours
 
 The job sets `M61 Q10`, so the Job Timer books the spindle time to T10 and the Cabinet Builder app adds it to the
-`Hand T10` row in `docs/bit-catalogue.md`. At the next `M6`, `tc.nc` sees a number above 6 and stops for the cutter
+bit with T10 in the **Tool** column of the Storage table in `docs/bit-catalogue.md` (the W05004, wherever it is kept). At the next `M6`, `tc.nc` sees a number above 6 and stops for the cutter
 to be taken out by hand, rather than pushing it into a pocket.
 
-After turning or replacing the inserts, use the app's worn-out button on T10 so the hours start again.
+After turning or replacing the inserts, open the W05004's slot on the app's Bits tab and press Worn out, so its hours start again (it keeps T10).
 
 ## Height check with the 3D probe
 

@@ -233,7 +233,8 @@
     fetch(builderUrl() + "/api/storage").then(function (r) { return r.json(); }).then(function (d) {
       var m = {};
       (d.rows || []).forEach(function (r) {
-        var k = /^(?:ATC |Hand T)(\d+)$/.exec(r.Place);
+        // ATC 1-6 by pocket; a hand-loaded bit by the number in its Tool column (T7 and up)
+        var k = /^(?:ATC |Hand T)(\d+)$/.exec(r.Place) || /^T(\d+)$/.exec(r.Tool || "");
         if (k && r.Bit) { m[k[1]] = r.Bit; }
       });
       data.atc = m; save(); renderStatic();

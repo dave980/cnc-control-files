@@ -22,8 +22,9 @@ Note: section 6 of the machine reference still names T1 as a SpeTool W04004. The
 
 ## Hand-loaded tools (numbers above 6)
 
-Never in the magazine. The job sets the number with `M61`, so hours go to the right cutter, and `tc.nc`
-asks for it to be unloaded by hand at the next `M6`.
+Never in the magazine. The job sets the number with `M61`, and `tc.nc` asks for it to be unloaded by hand at
+the next `M6`. These are the usual numbers; the one that counts for hours is in the **Tool** column of the
+bit's row in the Storage table below, so its hours go to that bit wherever it is kept.
 
 | Tool | Bit | Size |
 |---|---|---|
@@ -47,7 +48,7 @@ Each bit sits in the ATC with its own collet and nut, so a 1/8"-shank bit can go
 
 Where each bit is. A bit kept in a collet and nut sits in one of the 4 racks; Rack 1 is the top rack and
 Rack 4 the bottom, 6 collet holders each, numbered 1 to 6 from the left (Rack 2-4 = second rack down, fourth
-from the left). Hand T10 is the hand-loaded surfacing cutter. ATC 1 to 6 are the tool changer pockets (tool numbers T1 to T6). Bits loose in the bit tray
+from the left). ATC 1 to 6 are the tool changer pockets (tool numbers T1 to T6). Bits loose in the bit tray
 are listed as Tray T<column> R<row> (T1 to T25 left to right in blocks of 5, R1 back to R5 front); only tray
 places that hold a bit are listed. The Bits tab of the
 Cabinet Builder web app edits this table; keep its format (one `|` row per place, same columns).
@@ -55,97 +56,100 @@ Empty Bit = nothing there.
 
 **How bits move:** a bit in use sits in the tool changer (ATC); when it is not needed it goes back in its
 collet and nut to a rack slot. **Hours** is the bit's spindle-on time, kept with the bit (it moves with it)
-until the bit is discarded. The Job Timer panel on the WebUI sends each job's spindle time per tool to the
-app, which adds it to the bit in that ATC pocket. **Since** is the date the bit went into service. When a
+until the bit is discarded. Hours are tracked by bit, never by tool number: a tool number is only a label for
+whatever bit is loaded. The Job Timer panel on the WebUI sends each job's spindle time per tool number to the
+app, which adds it to the bit that had that number: the bit in that ATC pocket for T1 to T6, or for a
+hand-loaded number (T7 and up) the bit whose **Tool** column holds it, wherever it is kept. Set or change a
+hand-load number on the bit's row (Bits tab of the app); it moves with the bit, and one number belongs to one
+bit at a time. A bit put in an ATC pocket drops its hand-load number. **Since** is the date the bit went into service. When a
 bit is worn out or broken it goes to the Retired bits table below with its hours and the reason; if no spare of it is left, a
 backup goes on the To order list.
 
-| Place | Bit | Collet | Hours | Since | Notes |
-|---|---|---|---|---|---|
-| ATC 1 | SpeTool W04019 | 1/4" | 1.19 |  | Fixed T1. 1.0 h estimated from the Santa tray Board 1 G-code |
-| ATC 2 | SpeTool W04018 | 1/4" | 0.00 | 2026-12-20 | Fixed T2. Spare from Tray T7 R3; replaced the broken one (see Retired bits) |
-| ATC 3 | Sharpro SPWS2LXD14116122 | 1/4" | 2.50 |  | Fixed T3. 2.5 h estimated from the Santa tray Board 1 G-code |
-| ATC 4 |  |  |  |  | T4: depends on the job loadout above |
-| ATC 5 | Freud 20-104 | 1/4" | 0.20 | 2026-12-16 | T5: depends on the job loadout above. 0.2 h estimated from the Santa tray Board 1 G-code |
-| ATC 6 |  |  |  |  | T6: depends on the job loadout above |
-| Hand T10 |  |  |  |  |  |
-| Rack 1-1 | SpeTool W05004 |  | 0.00 |  | Loaded by hand for planing, see docs/surfacing.md |
-| Rack 1-2 |  |  |  |  |  |
-| Rack 1-3 |  |  |  |  |  |
-| Rack 1-4 |  |  |  |  |  |
-| Rack 1-5 |  |  |  |  |  |
-| Rack 1-6 |  |  |  |  |  |
-| Rack 2-1 |  |  |  |  |  |
-| Rack 2-2 |  |  |  |  |  |
-| Rack 2-3 |  |  |  |  |  |
-| Rack 2-4 |  |  |  |  |  |
-| Rack 2-5 |  |  |  |  |  |
-| Rack 2-6 |  |  |  |  |  |
-| Rack 3-1 |  |  |  |  |  |
-| Rack 3-2 |  |  |  |  |  |
-| Rack 3-3 |  |  |  |  |  |
-| Rack 3-4 |  |  |  |  |  |
-| Rack 3-5 |  |  |  |  |  |
-| Rack 3-6 |  |  |  |  |  |
-| Rack 4-1 |  |  |  |  |  |
-| Rack 4-2 |  |  |  |  |  |
-| Rack 4-3 |  |  |  |  |  |
-| Rack 4-4 |  |  |  |  |  |
-| Rack 4-5 |  |  |  |  |  |
-| Rack 4-6 |  |  |  |  |  |
-| Tray T1 R1 | SpeTool A02005 |  |  |  |  |
-| Tray T1 R2 | SpeTool A02005 |  |  |  |  |
-| Tray T1 R3 | SpeTool A02005 |  |  |  |  |
-| Tray T1 R4 | SpeTool A02005 |  |  |  |  |
-| Tray T1 R5 | SpeTool A02005 |  |  |  |  |
-| Tray T2 R1 | SpeTool W02007 |  |  |  |  |
-| Tray T2 R2 | SpeTool W02007 |  |  |  |  |
-| Tray T2 R3 | SpeTool W02007 |  |  |  |  |
-| Tray T2 R4 | SpeTool W02007 |  |  |  |  |
-| Tray T2 R5 | SpeTool W02007 |  |  |  |  |
-| Tray T3 R1 | SpeTool A02001 |  |  |  |  |
-| Tray T3 R2 | SpeTool A02001 |  |  |  |  |
-| Tray T3 R3 | SpeTool A02001 |  |  |  |  |
-| Tray T4 R1 | SpeTool W03001 |  |  |  |  |
-| Tray T4 R2 | SpeTool W03001 |  |  |  |  |
-| Tray T4 R3 | SpeTool W03001 |  |  |  |  |
-| Tray T4 R4 | SpeTool W03001 |  |  |  |  |
-| Tray T5 R1 | SpeTool W04019 |  |  |  |  |
-| Tray T5 R2 | SpeTool W04019 |  |  |  |  |
-| Tray T5 R3 | SpeTool W04019 |  |  |  |  |
-| Tray T7 R1 | SpeTool W04018 |  |  |  |  |
-| Tray T7 R2 | SpeTool W04018 |  |  |  |  |
-| Tray T8 R1 | SpeTool W01001 |  |  |  |  |
-| Tray T8 R2 | SpeTool W01001 |  |  |  |  |
-| Tray T8 R3 | SpeTool W01001 |  |  |  |  |
-| Tray T8 R4 | SpeTool W01001 |  |  |  |  |
-| Tray T8 R5 | SpeTool W01001 |  |  |  |  |
-| Tray T9 R1 | SpeTool W01002 |  |  |  |  |
-| Tray T9 R2 | SpeTool W01002 |  |  |  |  |
-| Tray T9 R3 | SpeTool W01002 |  |  |  |  |
-| Tray T9 R4 | SpeTool W01002 |  |  |  |  |
-| Tray T9 R5 | SpeTool W01002 |  |  |  |  |
-| Tray T10 R1 | SpeTool W01003 |  |  |  |  |
-| Tray T10 R2 | SpeTool W01003 |  |  |  |  |
-| Tray T10 R3 | SpeTool W01003 |  |  |  |  |
-| Tray T10 R4 | SpeTool W01003 |  |  |  |  |
-| Tray T11 R1 | SpeTool W01004 |  |  |  |  |
-| Tray T11 R2 | SpeTool W01004 |  |  |  |  |
-| Tray T11 R3 | SpeTool W01004 |  |  |  |  |
-| Tray T11 R4 | SpeTool W01004 |  |  |  |  |
-| Tray T11 R5 | SpeTool W01004 |  |  |  |  |
-| Tray T12 R1 | Sharpro SPWS2QX14141214C |  |  |  |  |
-| Tray T12 R5 | SpeTool W01005 |  |  |  |  |
-| Tray T13 R1 | Sharpro SPWS2LXD14116122 |  |  |  |  |
-| Tray T13 R2 | Sharpro SPWS2LXD14116122 |  |  |  |  |
-| Tray T13 R5 | SpeTool W06006 |  |  |  |  |
-| Tray T14 R1 | SpeTool W03010 |  |  |  |  |
-| Tray T14 R2 | SpeTool W03010 |  |  |  |  |
-| Tray T14 R3 | SpeTool W03010 |  |  |  |  |
-| Tray T15 R1 | SpeTool M03008 |  |  |  |  |
-| Tray T15 R2 | SpeTool M03008 |  |  |  |  |
-| Tray T15 R3 | SpeTool M03008 |  |  |  |  |
-| Tray T15 R4 | SpeTool M03008 |  |  |  |  |
+| Place | Bit | Collet | Hours | Since | Notes | Tool |
+|---|---|---|---|---|---|---|
+| ATC 1 | SpeTool W04019 | 1/4" | 1.19 |  | Fixed T1. 1.0 h estimated from the Santa tray Board 1 G-code |  |
+| ATC 2 | SpeTool W04018 | 1/4" | 0.00 | 2026-12-20 | Fixed T2. Spare from Tray T7 R3; replaced the broken one (see Retired bits) |  |
+| ATC 3 | Sharpro SPWS2LXD14116122 | 1/4" | 2.50 |  | Fixed T3. 2.5 h estimated from the Santa tray Board 1 G-code |  |
+| ATC 4 |  |  |  |  | T4: depends on the job loadout above |  |
+| ATC 5 | Freud 20-104 | 1/4" | 0.20 | 2026-12-16 | T5: depends on the job loadout above. 0.2 h estimated from the Santa tray Board 1 G-code |  |
+| ATC 6 |  |  |  |  | T6: depends on the job loadout above |  |
+| Rack 1-1 | SpeTool W05004 |  | 0.00 |  | Loaded by hand for planing, see docs/surfacing.md | T10 |
+| Rack 1-2 |  |  |  |  |  |  |
+| Rack 1-3 |  |  |  |  |  |  |
+| Rack 1-4 |  |  |  |  |  |  |
+| Rack 1-5 |  |  |  |  |  |  |
+| Rack 1-6 |  |  |  |  |  |  |
+| Rack 2-1 |  |  |  |  |  |  |
+| Rack 2-2 |  |  |  |  |  |  |
+| Rack 2-3 |  |  |  |  |  |  |
+| Rack 2-4 |  |  |  |  |  |  |
+| Rack 2-5 |  |  |  |  |  |  |
+| Rack 2-6 |  |  |  |  |  |  |
+| Rack 3-1 |  |  |  |  |  |  |
+| Rack 3-2 |  |  |  |  |  |  |
+| Rack 3-3 |  |  |  |  |  |  |
+| Rack 3-4 |  |  |  |  |  |  |
+| Rack 3-5 |  |  |  |  |  |  |
+| Rack 3-6 |  |  |  |  |  |  |
+| Rack 4-1 |  |  |  |  |  |  |
+| Rack 4-2 |  |  |  |  |  |  |
+| Rack 4-3 |  |  |  |  |  |  |
+| Rack 4-4 |  |  |  |  |  |  |
+| Rack 4-5 |  |  |  |  |  |  |
+| Rack 4-6 |  |  |  |  |  |  |
+| Tray T1 R1 | SpeTool A02005 |  |  |  |  |  |
+| Tray T1 R2 | SpeTool A02005 |  |  |  |  |  |
+| Tray T1 R3 | SpeTool A02005 |  |  |  |  |  |
+| Tray T1 R4 | SpeTool A02005 |  |  |  |  |  |
+| Tray T1 R5 | SpeTool A02005 |  |  |  |  |  |
+| Tray T2 R1 | SpeTool W02007 |  |  |  |  |  |
+| Tray T2 R2 | SpeTool W02007 |  |  |  |  |  |
+| Tray T2 R3 | SpeTool W02007 |  |  |  |  |  |
+| Tray T2 R4 | SpeTool W02007 |  |  |  |  |  |
+| Tray T2 R5 | SpeTool W02007 |  |  |  |  |  |
+| Tray T3 R1 | SpeTool A02001 |  |  |  |  |  |
+| Tray T3 R2 | SpeTool A02001 |  |  |  |  |  |
+| Tray T3 R3 | SpeTool A02001 |  |  |  |  |  |
+| Tray T4 R1 | SpeTool W03001 |  |  |  |  |  |
+| Tray T4 R2 | SpeTool W03001 |  |  |  |  |  |
+| Tray T4 R3 | SpeTool W03001 |  |  |  |  |  |
+| Tray T4 R4 | SpeTool W03001 |  |  |  |  |  |
+| Tray T5 R1 | SpeTool W04019 |  |  |  |  |  |
+| Tray T5 R2 | SpeTool W04019 |  |  |  |  |  |
+| Tray T5 R3 | SpeTool W04019 |  |  |  |  |  |
+| Tray T7 R1 | SpeTool W04018 |  |  |  |  |  |
+| Tray T7 R2 | SpeTool W04018 |  |  |  |  |  |
+| Tray T8 R1 | SpeTool W01001 |  |  |  |  |  |
+| Tray T8 R2 | SpeTool W01001 |  |  |  |  |  |
+| Tray T8 R3 | SpeTool W01001 |  |  |  |  |  |
+| Tray T8 R4 | SpeTool W01001 |  |  |  |  |  |
+| Tray T8 R5 | SpeTool W01001 |  |  |  |  |  |
+| Tray T9 R1 | SpeTool W01002 |  |  |  |  |  |
+| Tray T9 R2 | SpeTool W01002 |  |  |  |  |  |
+| Tray T9 R3 | SpeTool W01002 |  |  |  |  |  |
+| Tray T9 R4 | SpeTool W01002 |  |  |  |  |  |
+| Tray T9 R5 | SpeTool W01002 |  |  |  |  |  |
+| Tray T10 R1 | SpeTool W01003 |  |  |  |  |  |
+| Tray T10 R2 | SpeTool W01003 |  |  |  |  |  |
+| Tray T10 R3 | SpeTool W01003 |  |  |  |  |  |
+| Tray T10 R4 | SpeTool W01003 |  |  |  |  |  |
+| Tray T11 R1 | SpeTool W01004 |  |  |  |  |  |
+| Tray T11 R2 | SpeTool W01004 |  |  |  |  |  |
+| Tray T11 R3 | SpeTool W01004 |  |  |  |  |  |
+| Tray T11 R4 | SpeTool W01004 |  |  |  |  |  |
+| Tray T11 R5 | SpeTool W01004 |  |  |  |  |  |
+| Tray T12 R1 | Sharpro SPWS2QX14141214C |  |  |  |  |  |
+| Tray T12 R5 | SpeTool W01005 |  |  |  |  |  |
+| Tray T13 R1 | Sharpro SPWS2LXD14116122 |  |  |  |  |  |
+| Tray T13 R2 | Sharpro SPWS2LXD14116122 |  |  |  |  |  |
+| Tray T13 R5 | SpeTool W06006 |  |  |  |  |  |
+| Tray T14 R1 | SpeTool W03010 |  |  |  |  |  |
+| Tray T14 R2 | SpeTool W03010 |  |  |  |  |  |
+| Tray T14 R3 | SpeTool W03010 |  |  |  |  |  |
+| Tray T15 R1 | SpeTool M03008 |  |  |  |  |  |
+| Tray T15 R2 | SpeTool M03008 |  |  |  |  |  |
+| Tray T15 R3 | SpeTool M03008 |  |  |  |  |  |
+| Tray T15 R4 | SpeTool M03008 |  |  |  |  |  |
 
 ## Retired bits
 
