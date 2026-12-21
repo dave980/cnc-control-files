@@ -2,11 +2,13 @@
 
 Read this with `docs/machine-reference.md` before writing, changing or checking any G-code, macro or VCarve setup. It is the master list of the bits Dave owns and which ATC pocket (tool number) each goes in.
 
-Full table, with sizes, flutes, cut lengths, overall lengths, coatings, speeds, uses and product links:
-https://claude.ai/artifact/3UfGJKtgsjvP7N9seknJUp (tab "Bits"; tab "ATC setups" has the loadouts below).
+**This file is the one place to update** where each bit is (ATC, racks and the bit tray), its hours, retired
+bits and the T4 to T6 loadouts. The catalogue Sheet holds specs only: sizes, flutes, cut lengths, overall
+lengths, coatings, speeds, uses and product links, in its "Bits" tab:
+https://claude.ai/artifact/3UfGJKtgsjvP7N9seknJUp
 In that sheet, blue RPM cells are estimates (the maker publishes none) and green rows are bits still to order.
 
-Last updated 2026-12-14.
+Last updated 2026-12-20.
 
 ## Fixed ATC tools (all 1/4" shank)
 
@@ -50,7 +52,7 @@ backup goes on the To order list.
 | Place | Bit | Collet | Hours | Since | Notes |
 |---|---|---|---|---|---|
 | ATC 1 | SpeTool W04019 | 1/4" | 1.19 |  | Fixed T1. 1.0 h estimated from the Santa tray Board 1 G-code |
-| ATC 2 | SpeTool W04018 | 1/4" | 0.01 |  | Fixed T2 |
+| ATC 2 | SpeTool W04018 | 1/4" | 0.00 | 2026-12-20 | Fixed T2. Spare from Tray T7 R3; replaced the broken one (see Retired bits) |
 | ATC 3 | Sharpro SPWS2LXD14116122 | 1/4" | 2.50 |  | Fixed T3. 2.5 h estimated from the Santa tray Board 1 G-code |
 | ATC 4 |  |  |  |  | T4: depends on the job loadout above |
 | ATC 5 | Freud 20-104 | 1/4" | 0.20 | 2026-12-16 | T5: depends on the job loadout above. 0.2 h estimated from the Santa tray Board 1 G-code |
@@ -79,11 +81,137 @@ backup goes on the To order list.
 | Rack 4-4 |  |  |  |  |  |
 | Rack 4-5 |  |  |  |  |  |
 | Rack 4-6 |  |  |  |  |  |
+| Tray T1 R1 | SpeTool A02005 |  |  |  |  |
+| Tray T1 R2 | SpeTool A02005 |  |  |  |  |
+| Tray T1 R3 | SpeTool A02005 |  |  |  |  |
+| Tray T1 R4 | SpeTool A02005 |  |  |  |  |
+| Tray T1 R5 | SpeTool A02005 |  |  |  |  |
+| Tray T2 R1 | SpeTool W02007 |  |  |  |  |
+| Tray T2 R2 | SpeTool W02007 |  |  |  |  |
+| Tray T2 R3 | SpeTool W02007 |  |  |  |  |
+| Tray T2 R4 | SpeTool W02007 |  |  |  |  |
+| Tray T2 R5 | SpeTool W02007 |  |  |  |  |
+| Tray T3 R1 | SpeTool A02001 |  |  |  |  |
+| Tray T3 R2 | SpeTool A02001 |  |  |  |  |
+| Tray T3 R3 | SpeTool A02001 |  |  |  |  |
+| Tray T3 R4 |  |  |  |  |  |
+| Tray T3 R5 |  |  |  |  |  |
+| Tray T4 R1 | SpeTool W03001 |  |  |  |  |
+| Tray T4 R2 | SpeTool W03001 |  |  |  |  |
+| Tray T4 R3 | SpeTool W03001 |  |  |  |  |
+| Tray T4 R4 | SpeTool W03001 |  |  |  |  |
+| Tray T4 R5 |  |  |  |  |  |
+| Tray T5 R1 | SpeTool W04019 |  |  |  |  |
+| Tray T5 R2 | SpeTool W04019 |  |  |  |  |
+| Tray T5 R3 | SpeTool W04019 |  |  |  |  |
+| Tray T5 R4 |  |  |  |  |  |
+| Tray T5 R5 |  |  |  |  |  |
+| Tray T6 R1 |  |  |  |  |  |
+| Tray T6 R2 |  |  |  |  |  |
+| Tray T6 R3 |  |  |  |  |  |
+| Tray T6 R4 |  |  |  |  |  |
+| Tray T6 R5 |  |  |  |  |  |
+| Tray T7 R1 | SpeTool W04018 |  |  |  |  |
+| Tray T7 R2 | SpeTool W04018 |  |  |  |  |
+| Tray T7 R3 |  |  |  |  |  |
+| Tray T7 R4 |  |  |  |  |  |
+| Tray T7 R5 |  |  |  |  |  |
+| Tray T8 R1 | SpeTool W01001 |  |  |  |  |
+| Tray T8 R2 | SpeTool W01001 |  |  |  |  |
+| Tray T8 R3 | SpeTool W01001 |  |  |  |  |
+| Tray T8 R4 | SpeTool W01001 |  |  |  |  |
+| Tray T8 R5 | SpeTool W01001 |  |  |  |  |
+| Tray T9 R1 | SpeTool W01002 |  |  |  |  |
+| Tray T9 R2 | SpeTool W01002 |  |  |  |  |
+| Tray T9 R3 | SpeTool W01002 |  |  |  |  |
+| Tray T9 R4 | SpeTool W01002 |  |  |  |  |
+| Tray T9 R5 | SpeTool W01002 |  |  |  |  |
+| Tray T10 R1 | SpeTool W01003 |  |  |  |  |
+| Tray T10 R2 | SpeTool W01003 |  |  |  |  |
+| Tray T10 R3 | SpeTool W01003 |  |  |  |  |
+| Tray T10 R4 | SpeTool W01003 |  |  |  |  |
+| Tray T10 R5 |  |  |  |  |  |
+| Tray T11 R1 | SpeTool W01004 |  |  |  |  |
+| Tray T11 R2 | SpeTool W01004 |  |  |  |  |
+| Tray T11 R3 | SpeTool W01004 |  |  |  |  |
+| Tray T11 R4 | SpeTool W01004 |  |  |  |  |
+| Tray T11 R5 | SpeTool W01004 |  |  |  |  |
+| Tray T12 R1 | Sharpro SPWS2QX14141214C |  |  |  |  |
+| Tray T12 R2 |  |  |  |  |  |
+| Tray T12 R3 |  |  |  |  |  |
+| Tray T12 R4 |  |  |  |  |  |
+| Tray T12 R5 | SpeTool W01005 |  |  |  |  |
+| Tray T13 R1 | Sharpro SPWS2LXD14116122 |  |  |  |  |
+| Tray T13 R2 | Sharpro SPWS2LXD14116122 |  |  |  |  |
+| Tray T13 R3 |  |  |  |  |  |
+| Tray T13 R4 |  |  |  |  |  |
+| Tray T13 R5 | SpeTool W06006 |  |  |  |  |
+| Tray T14 R1 | SpeTool W03010 |  |  |  |  |
+| Tray T14 R2 | SpeTool W03010 |  |  |  |  |
+| Tray T14 R3 | SpeTool W03010 |  |  |  |  |
+| Tray T14 R4 |  |  |  |  |  |
+| Tray T14 R5 |  |  |  |  |  |
+| Tray T15 R1 | SpeTool M03008 |  |  |  |  |
+| Tray T15 R2 | SpeTool M03008 |  |  |  |  |
+| Tray T15 R3 | SpeTool M03008 |  |  |  |  |
+| Tray T15 R4 | SpeTool M03008 |  |  |  |  |
+| Tray T15 R5 |  |  |  |  |  |
+| Tray T16 R1 |  |  |  |  |  |
+| Tray T16 R2 |  |  |  |  |  |
+| Tray T16 R3 |  |  |  |  |  |
+| Tray T16 R4 |  |  |  |  |  |
+| Tray T16 R5 |  |  |  |  |  |
+| Tray T17 R1 |  |  |  |  |  |
+| Tray T17 R2 |  |  |  |  |  |
+| Tray T17 R3 |  |  |  |  |  |
+| Tray T17 R4 |  |  |  |  |  |
+| Tray T17 R5 |  |  |  |  |  |
+| Tray T18 R1 |  |  |  |  |  |
+| Tray T18 R2 |  |  |  |  |  |
+| Tray T18 R3 |  |  |  |  |  |
+| Tray T18 R4 |  |  |  |  |  |
+| Tray T18 R5 |  |  |  |  |  |
+| Tray T19 R1 |  |  |  |  |  |
+| Tray T19 R2 |  |  |  |  |  |
+| Tray T19 R3 |  |  |  |  |  |
+| Tray T19 R4 |  |  |  |  |  |
+| Tray T19 R5 |  |  |  |  |  |
+| Tray T20 R1 |  |  |  |  |  |
+| Tray T20 R2 |  |  |  |  |  |
+| Tray T20 R3 |  |  |  |  |  |
+| Tray T20 R4 |  |  |  |  |  |
+| Tray T20 R5 |  |  |  |  |  |
+| Tray T21 R1 |  |  |  |  |  |
+| Tray T21 R2 |  |  |  |  |  |
+| Tray T21 R3 |  |  |  |  |  |
+| Tray T21 R4 |  |  |  |  |  |
+| Tray T21 R5 |  |  |  |  |  |
+| Tray T22 R1 |  |  |  |  |  |
+| Tray T22 R2 |  |  |  |  |  |
+| Tray T22 R3 |  |  |  |  |  |
+| Tray T22 R4 |  |  |  |  |  |
+| Tray T22 R5 |  |  |  |  |  |
+| Tray T23 R1 |  |  |  |  |  |
+| Tray T23 R2 |  |  |  |  |  |
+| Tray T23 R3 |  |  |  |  |  |
+| Tray T23 R4 |  |  |  |  |  |
+| Tray T23 R5 |  |  |  |  |  |
+| Tray T24 R1 |  |  |  |  |  |
+| Tray T24 R2 |  |  |  |  |  |
+| Tray T24 R3 |  |  |  |  |  |
+| Tray T24 R4 |  |  |  |  |  |
+| Tray T24 R5 |  |  |  |  |  |
+| Tray T25 R1 |  |  |  |  |  |
+| Tray T25 R2 |  |  |  |  |  |
+| Tray T25 R3 |  |  |  |  |  |
+| Tray T25 R4 |  |  |  |  |  |
+| Tray T25 R5 |  |  |  |  |  |
 
 ## Retired bits
 
 | Bit | Hours | In service | Retired | Reason | Notes |
 |---|---|---|---|---|---|
+| SpeTool W04018 | 0.01 |  | 2026-12-20 | Broken | Was fixed T2 in ATC 2 |
 
 ## Speeds
 
@@ -93,6 +221,7 @@ backup goes on the To order list.
 
 - 1/8" shank (need a 1/8" ER20 collet): SpeTool W03010 1/8" O-flute, M03008 1/8" metal end mill, W01001 to W01004 tapered ball noses (R0.25 to R1.0 mm), Hozly 1/16" upcut, HQ Master 1/8" flat 2-flute.
 - 1/4" shank spares: blue-cap 1/4" ball nose, blue-cap 1/4" 2-flute end mill (direction not yet checked), blue-cap 30 deg V, ZQ132 tapered ball nose (1/32" tip diameter, 6.2 deg).
+- SpeTool W02007 1/4" 2-flute compression spiral, 1/4" shank (in the bit tray, Tray T2).
 - Sicwood bowl and tray bits 5/8" and 1-1/8".
 - SpeTool W05004 1-1/4" spoilboard surfacing bit (1/4" shank, carbide inserts) with spare inserts.
 - Freud 20-104 90 deg V-grooving bit, 1/2" (12.7 mm) diameter, 1/4" shank (arriving 2026-12-16). Takes the place of the SpeTool W06002 on the to-order list: a straight 5 mm plunge cuts the 10 mm confirmat countersink.
