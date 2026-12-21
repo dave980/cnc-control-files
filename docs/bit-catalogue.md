@@ -38,7 +38,8 @@ Each bit sits in the ATC with its own collet and nut, so a 1/8"-shank bit can go
 Where each bit is. A bit kept in a collet and nut sits in one of the 4 racks; Rack 1 is the top rack and
 Rack 4 the bottom, 6 collet holders each, numbered 1 to 6 from the left (Rack 2-4 = second rack down, fourth
 from the left). ATC 1 to 6 are the tool changer pockets (tool numbers T1 to T6). Bits loose in the bit tray
-are listed as Tray T<column> R<row> (T1 to T25 left to right, R1 back to R5 front). The Bits tab of the
+are listed as Tray T<column> R<row> (T1 to T25 left to right in blocks of 5, R1 back to R5 front); only tray
+places that hold a bit are listed. The Bits tab of the
 Cabinet Builder web app edits this table; keep its format (one `|` row per place, same columns).
 Empty Bit = nothing there.
 
@@ -94,28 +95,15 @@ backup goes on the To order list.
 | Tray T3 R1 | SpeTool A02001 |  |  |  |  |
 | Tray T3 R2 | SpeTool A02001 |  |  |  |  |
 | Tray T3 R3 | SpeTool A02001 |  |  |  |  |
-| Tray T3 R4 |  |  |  |  |  |
-| Tray T3 R5 |  |  |  |  |  |
 | Tray T4 R1 | SpeTool W03001 |  |  |  |  |
 | Tray T4 R2 | SpeTool W03001 |  |  |  |  |
 | Tray T4 R3 | SpeTool W03001 |  |  |  |  |
 | Tray T4 R4 | SpeTool W03001 |  |  |  |  |
-| Tray T4 R5 |  |  |  |  |  |
 | Tray T5 R1 | SpeTool W04019 |  |  |  |  |
 | Tray T5 R2 | SpeTool W04019 |  |  |  |  |
 | Tray T5 R3 | SpeTool W04019 |  |  |  |  |
-| Tray T5 R4 |  |  |  |  |  |
-| Tray T5 R5 |  |  |  |  |  |
-| Tray T6 R1 |  |  |  |  |  |
-| Tray T6 R2 |  |  |  |  |  |
-| Tray T6 R3 |  |  |  |  |  |
-| Tray T6 R4 |  |  |  |  |  |
-| Tray T6 R5 |  |  |  |  |  |
 | Tray T7 R1 | SpeTool W04018 |  |  |  |  |
 | Tray T7 R2 | SpeTool W04018 |  |  |  |  |
-| Tray T7 R3 |  |  |  |  |  |
-| Tray T7 R4 |  |  |  |  |  |
-| Tray T7 R5 |  |  |  |  |  |
 | Tray T8 R1 | SpeTool W01001 |  |  |  |  |
 | Tray T8 R2 | SpeTool W01001 |  |  |  |  |
 | Tray T8 R3 | SpeTool W01001 |  |  |  |  |
@@ -130,82 +118,23 @@ backup goes on the To order list.
 | Tray T10 R2 | SpeTool W01003 |  |  |  |  |
 | Tray T10 R3 | SpeTool W01003 |  |  |  |  |
 | Tray T10 R4 | SpeTool W01003 |  |  |  |  |
-| Tray T10 R5 |  |  |  |  |  |
 | Tray T11 R1 | SpeTool W01004 |  |  |  |  |
 | Tray T11 R2 | SpeTool W01004 |  |  |  |  |
 | Tray T11 R3 | SpeTool W01004 |  |  |  |  |
 | Tray T11 R4 | SpeTool W01004 |  |  |  |  |
 | Tray T11 R5 | SpeTool W01004 |  |  |  |  |
 | Tray T12 R1 | Sharpro SPWS2QX14141214C |  |  |  |  |
-| Tray T12 R2 |  |  |  |  |  |
-| Tray T12 R3 |  |  |  |  |  |
-| Tray T12 R4 |  |  |  |  |  |
 | Tray T12 R5 | SpeTool W01005 |  |  |  |  |
 | Tray T13 R1 | Sharpro SPWS2LXD14116122 |  |  |  |  |
 | Tray T13 R2 | Sharpro SPWS2LXD14116122 |  |  |  |  |
-| Tray T13 R3 |  |  |  |  |  |
-| Tray T13 R4 |  |  |  |  |  |
 | Tray T13 R5 | SpeTool W06006 |  |  |  |  |
 | Tray T14 R1 | SpeTool W03010 |  |  |  |  |
 | Tray T14 R2 | SpeTool W03010 |  |  |  |  |
 | Tray T14 R3 | SpeTool W03010 |  |  |  |  |
-| Tray T14 R4 |  |  |  |  |  |
-| Tray T14 R5 |  |  |  |  |  |
 | Tray T15 R1 | SpeTool M03008 |  |  |  |  |
 | Tray T15 R2 | SpeTool M03008 |  |  |  |  |
 | Tray T15 R3 | SpeTool M03008 |  |  |  |  |
 | Tray T15 R4 | SpeTool M03008 |  |  |  |  |
-| Tray T15 R5 |  |  |  |  |  |
-| Tray T16 R1 |  |  |  |  |  |
-| Tray T16 R2 |  |  |  |  |  |
-| Tray T16 R3 |  |  |  |  |  |
-| Tray T16 R4 |  |  |  |  |  |
-| Tray T16 R5 |  |  |  |  |  |
-| Tray T17 R1 |  |  |  |  |  |
-| Tray T17 R2 |  |  |  |  |  |
-| Tray T17 R3 |  |  |  |  |  |
-| Tray T17 R4 |  |  |  |  |  |
-| Tray T17 R5 |  |  |  |  |  |
-| Tray T18 R1 |  |  |  |  |  |
-| Tray T18 R2 |  |  |  |  |  |
-| Tray T18 R3 |  |  |  |  |  |
-| Tray T18 R4 |  |  |  |  |  |
-| Tray T18 R5 |  |  |  |  |  |
-| Tray T19 R1 |  |  |  |  |  |
-| Tray T19 R2 |  |  |  |  |  |
-| Tray T19 R3 |  |  |  |  |  |
-| Tray T19 R4 |  |  |  |  |  |
-| Tray T19 R5 |  |  |  |  |  |
-| Tray T20 R1 |  |  |  |  |  |
-| Tray T20 R2 |  |  |  |  |  |
-| Tray T20 R3 |  |  |  |  |  |
-| Tray T20 R4 |  |  |  |  |  |
-| Tray T20 R5 |  |  |  |  |  |
-| Tray T21 R1 |  |  |  |  |  |
-| Tray T21 R2 |  |  |  |  |  |
-| Tray T21 R3 |  |  |  |  |  |
-| Tray T21 R4 |  |  |  |  |  |
-| Tray T21 R5 |  |  |  |  |  |
-| Tray T22 R1 |  |  |  |  |  |
-| Tray T22 R2 |  |  |  |  |  |
-| Tray T22 R3 |  |  |  |  |  |
-| Tray T22 R4 |  |  |  |  |  |
-| Tray T22 R5 |  |  |  |  |  |
-| Tray T23 R1 |  |  |  |  |  |
-| Tray T23 R2 |  |  |  |  |  |
-| Tray T23 R3 |  |  |  |  |  |
-| Tray T23 R4 |  |  |  |  |  |
-| Tray T23 R5 |  |  |  |  |  |
-| Tray T24 R1 |  |  |  |  |  |
-| Tray T24 R2 |  |  |  |  |  |
-| Tray T24 R3 |  |  |  |  |  |
-| Tray T24 R4 |  |  |  |  |  |
-| Tray T24 R5 |  |  |  |  |  |
-| Tray T25 R1 |  |  |  |  |  |
-| Tray T25 R2 |  |  |  |  |  |
-| Tray T25 R3 |  |  |  |  |  |
-| Tray T25 R4 |  |  |  |  |  |
-| Tray T25 R5 |  |  |  |  |  |
 
 ## Retired bits
 
