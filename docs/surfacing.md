@@ -1,156 +1,73 @@
-# Surfacing a board
+# Planing a board
 
-`tools/surface.py` writes a flattening program. Metric, work coordinates, G54.
-
-**Double-click `tools/surface.cmd`** and it asks for everything. Enter accepts
-the value in brackets. Right-click it, Send to, Desktop for a shortcut.
-
-Run with no options and it does the same from a terminal:
+`tools/surface.py` writes a job that planes a board flat anywhere on the table, not only against the fence.
+**Double-click `tools/surface.cmd`** and answer the questions; Enter accepts the value in brackets. Sizes are
+mm, or inches with `in` after them (`20in`). Or give the values directly:
 
 ```
-python tools/surface.py
+python tools/surface.py --length 400 --width 300 --thickness 25 --depth 1.5 -o plane.nc
 ```
 
-Or supply them, for repeat jobs:
+## Planing
 
-```
-python tools/surface.py --length 400 --width 300 --depth 1.5 -o surface.nc
-```
+1. Home (`$H`). Hold the board from the sides, with every clamp and screw below the finished height. Shim it so
+   it doesn't rock.
+2. Fit the W05004 by hand. Don't run Measure Tool with it: the middle of the cutter is open, so it can miss the
+   setter button.
+3. Set X0 Y0 at the corner you chose (any of the four). Within 4 mm is close enough. If you gave the program the
+   corner's machine X and Y, it sets this itself.
+4. Set Z0 with the touch plate on the **highest** spot of the board. Unplug the spindle or lock it out, then turn
+   the cutter by hand until an insert, not the open middle, sits over the plate.
+5. Run it. It lifts to the top, goes to the start corner, and traces the outline 10 mm above Z0 with the spindle
+   off, then pauses. Watch for clamps and the dust shoe. Cycle start begins cutting. If the outline runs past the
+   travel, ALARM:2 stops it there, before any cutting.
 
-`--length` is X, `--width` is Y, `--depth` is how much material comes off in
-total. Everything else has a default. Both routes produce byte-identical
-output; the prompts only fill in the same values.
+## What it checks
 
-Bad combinations are caught before anything is written, and in the prompt
-version it says what is wrong and asks again rather than quitting — your
-answers come back as the defaults, so Enter keeps the ones that were fine.
+- X 0 to -1220 and Y 0 to -1200, including the cutter's run-off. Without a corner position it prints the machine
+  range the corner can sit in.
+- The fence at X0, unless the finished board is higher than the fence (19.25 mm).
+- The magazine and shoe stand: the cutter's edge stays right of X-1150. `--atc-off` lifts that.
+- The end stop near X-350 Y-8: it warns you to take it out.
+- Every file goes through `check_gcode.py` and isn't written if that fails.
 
-## A standalone .exe
+It's for boards. Don't use it on the spoilboard: see the insert notes in `docs/bit-catalogue.md`.
 
-`tools/surface.cmd` needs Python installed. For a machine without it, there is
-a GitHub Actions workflow that builds a self-contained `surface.exe`:
-
-**Actions** tab -> **build surface.exe** -> **Run workflow**, then download the
-`surface-exe` artifact when it finishes. Nothing to install on the target
-machine.
-
-It builds on GitHub's Windows runner rather than locally because PyInstaller
-compiles natively and cannot cross-compile — an .exe has to be built on
-Windows. The workflow also runs the result once and checks it produced a
-sensible file before publishing it.
-
-To build it yourself on a Windows machine instead:
-
-```
-pip install pyinstaller
-pyinstaller --onefile --console --name surface tools/surface.py
-```
-
-## Setting up
-
-**Work zero goes at the front-left corner of the board, Z0 on the surface you
-are cutting down from.** The board then runs +X to the right and +Y toward the
-back, which matches the machine after the axis flip.
-
-Z0 is the *existing* surface, not the finished height — the program removes
-`--depth` from wherever you zero.
-
-The summary printed after generating gives the span the cutter centre covers,
-including the overhang. Check that against where you set zero: the machine
-envelope is X -1220..0, Y -1200..0, Z -115..0, and the program is in work
-coordinates so nothing in it knows where the board is.
-
-## What it generates
-
-- Raster passes along X, stepping over in Y, alternating direction.
-- The cutter **overhangs every edge** by its radius plus `--lead`, so the whole
-  surface is cut and nothing is left proud at the boundary.
-- The plunge happens off the corner of the board, in air, never into material.
-- Depth is split into equal passes no deeper than `--doc`, so asking for 1.5 mm
-  at the default 0.5 gives three passes of exactly 0.5.
-- Stepover is distributed evenly rather than leaving a thin final pass: a
-  300 mm width with a 10.16 mm maximum becomes 30 passes of exactly 10.0.
-
-Coverage is verified geometrically, not assumed — the generated path was
-checked against a 0.5 mm grid over the full board area with no uncovered
-points.
-
-## Options worth changing
+## Settings
 
 | Option | Default | Note |
 |---|---|---|
-| `--tool-dia` | 25.4 | **Measure it.** Nothing on the machine knows this — see below |
-| `--corner-radius` | 0 | Insert corner radius. Limits how wide the stepover can go |
-| `--stepover` | 0.4 | Fraction of diameter. Lower for a better finish, longer run |
-| `--doc` | 0.5 | Max per depth pass |
-| `--feed` | 2000 | Z `max_rate_mm_per_min` is 2500, X/Y 3000 — do not exceed those |
-| `--rpm` | 15000 | |
-| `--safe-z` | 5.0 | Above work zero |
-| `--park X Y` | — | Machine coordinates to finish at, emitted as `G53` |
+| `--tool-dia` | 31.75 | W05004. Measure it: too big a number leaves uncut strips |
+| `--tool` | 10 | Hand-loaded tool number, above 6 |
+| `--doc` | 0.5 | Deepest cut per level |
+| `--stepover` | 0.4 | Fraction of the diameter |
+| `--feed` / `--rpm` | 2000 / 15000 | SpeTool gives no speed for this cutter, so these are estimates |
+| `--along` | longer side | `x` or `y` to follow the grain |
+| `--corner` | front-left | Also front-right, back-left, back-right |
+| `--safe-z` | 10 | Clearance above Z0 |
 
-## Nothing on the machine knows the tool diameter
+## Cutter hours
 
-FluidNC has no tool table. `M61` records which tool *number* is in the spindle
-and the setter measures its *length* — and that is the whole of what the
-controller knows about a tool. Diameter appears nowhere, so it cannot be looked
-up or inferred, and `--tool-dia` is simply believed.
+The job sets `M61 Q10`, so the Job Timer books the spindle time to T10 and the Cabinet Builder app adds it to the
+`Hand T10` row in `docs/bit-catalogue.md`. At the next `M6`, `tc.nc` sees a number above 6 and stops for the cutter
+to be taken out by hand, rather than pushing it into a pocket.
 
-Get it wrong and the error is quiet: the overhang and the stepover are both
-derived from it, so a diameter set larger than the real cutter leaves uncut
-strips between passes and a short margin at the edges. Measure the cutter, do
-not trust the listing it was bought under.
+After turning or replacing the inserts, use the app's worn-out button on T10 so the hours start again.
 
-## The other radius: insert corners
+## Height check with the 3D probe
 
-A surfacing cutter's inserts are rounded at the corners, so the genuinely flat
-part of its cut is `tool_dia - 2R`, not the full diameter. While adjacent
-passes overlap within that flat width there is no ridge at all. Past it the
-overlap falls on the corner arc and leaves a scallop, and past the arc entirely
-the cutter cannot reach and material is simply left behind.
-
-Pass `--corner-radius` and the script works this out. For a 25.4 mm cutter with
-0.8 mm inserts the flat is 23.80 mm:
-
-| Stepover | Ridge |
-|---|---|
-| 0.90 (22.86 mm) | none — flats still overlap |
-| 0.94 (23.88 mm) | 1 micron |
-| 0.96 (24.38 mm) | 55 microns |
-| 0.98 (24.89 mm) | 215 microns |
-| 1.00 (25.40 mm) | refused — periphery cannot reach |
-
-The default 0.4 stepover is nowhere near this limit, so for normal use the
-corner radius changes nothing. It matters if you are pushing the stepover up to
-shorten a long job, which is exactly when tramlines appear and the cause is not
-obvious.
-
-## The output is checked before it is written
-
-Every generated line goes through `lint()` before the file is saved, and
-generation fails rather than producing something the controller will reject.
-It checks what a G-code parser cares about: a `(` inside a comment, a `)` with
-no comment open, a comment that never closes, and `;` used as a comment.
-
-This exists because of a real failure. The first version emitted
+**Not yet run on the machine.** Test the probe's trigger by hand with a short G38.2 before the first run.
 
 ```
-(3 depth pass(es), 31 lines each)
+python tools/surface.py --height-check --length 400 --width 300
 ```
 
-as line 3. A parser ends a comment at the **first** `)`, so it read the comment
-as `3 depth pass(es`, then tried to execute `, 31 lines each)` and threw
-`error 1, Expected GCode command letter` followed by `ALARM:17`.
+1. Fit the probe. Set X0 Y0 at the corner with it, park the tip 5 to 10 mm above its highest-looking part, and run it.
+   Clamps must be lower than the tip.
+2. It probes a grid (100 mm spacing), prints the high-to-low difference, and parks over the highest spot. Plane at
+   least that much.
+3. Swap to the cutter and set Z0 with the touch plate right there. The probe can't set Z0 for the cutter, because
+   the two stick out by different amounts. X0 Y0 carries over.
 
-The toolpath geometry had been verified carefully — coverage against a 0.5 mm
-grid, pass spacing, depth limits — and none of that was any use, because
-nothing had checked the file was parseable at all. Both checks now run on every
-generation.
-
-## Before running it
-
-- `$H` first. Soft limits mean nothing unless the machine knows where it is.
-- Check the printed span against your work zero. The program cannot.
-- Dry run above the work: set Z zero high, or raise `--safe-z` and watch the
-  first pass before committing to the real depth.
-- Feeds above the axis maximums are silently clamped by FluidNC — the same
-  trap that had every tool change running at 75 % of its intended feed.
+The file uses FluidNC expressions, which `check_gcode.py` doesn't read. Don't commit it: the pre-commit hook would
+refuse it.

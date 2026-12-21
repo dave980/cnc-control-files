@@ -20,6 +20,16 @@ Last updated 2026-12-20.
 
 Note: section 6 of the machine reference still names T1 as a SpeTool W04004. The W04019 is the same size (1/4" downcut, 1" cut, 2-1/2" long).
 
+## Hand-loaded tools (numbers above 6)
+
+Never in the magazine. The job sets the number with `M61`, so hours go to the right cutter, and `tc.nc`
+asks for it to be unloaded by hand at the next `M6`.
+
+| Tool | Bit | Size |
+|---|---|---|
+| T10 | SpeTool W05004 | 1-1/4" (31.75 mm) surfacing cutter, 2 flutes + 2 scorers, 1/4" shank, 50 mm long. 15000 rpm (estimate) |
+| T11 | 3D touch probe | On order. Spindle off, always |
+
 ## T4 to T6 by job
 
 | Job | T4 | T5 | T6 |
@@ -37,7 +47,7 @@ Each bit sits in the ATC with its own collet and nut, so a 1/8"-shank bit can go
 
 Where each bit is. A bit kept in a collet and nut sits in one of the 4 racks; Rack 1 is the top rack and
 Rack 4 the bottom, 6 collet holders each, numbered 1 to 6 from the left (Rack 2-4 = second rack down, fourth
-from the left). ATC 1 to 6 are the tool changer pockets (tool numbers T1 to T6). Bits loose in the bit tray
+from the left). Hand T10 is the hand-loaded surfacing cutter. ATC 1 to 6 are the tool changer pockets (tool numbers T1 to T6). Bits loose in the bit tray
 are listed as Tray T<column> R<row> (T1 to T25 left to right in blocks of 5, R1 back to R5 front); only tray
 places that hold a bit are listed. The Bits tab of the
 Cabinet Builder web app edits this table; keep its format (one `|` row per place, same columns).
@@ -58,6 +68,7 @@ backup goes on the To order list.
 | ATC 4 |  |  |  |  | T4: depends on the job loadout above |
 | ATC 5 | Freud 20-104 | 1/4" | 0.20 | 2026-12-16 | T5: depends on the job loadout above. 0.2 h estimated from the Santa tray Board 1 G-code |
 | ATC 6 |  |  |  |  | T6: depends on the job loadout above |
+| Hand T10 | SpeTool W05004 |  | 0.00 |  | Loaded by hand for planing, see docs/surfacing.md |
 | Rack 1-1 |  |  |  |  |  |
 | Rack 1-2 |  |  |  |  |  |
 | Rack 1-3 |  |  |  |  |  |
@@ -144,7 +155,7 @@ backup goes on the To order list.
 
 ## Speeds
 
-18000 rpm for most bits (the speed the machine normally runs). Exceptions: A02001, A02005 and M03008 at 12000; Sicwood 3/4" bowl bit 16000; Sicwood 1-1/8" bowl bit 14000.
+18000 rpm for most bits (the speed the machine normally runs). Exceptions: W05004 at 15000 (estimate); A02001, A02005 and M03008 at 12000; Sicwood 3/4" bowl bit 16000; Sicwood 1-1/8" bowl bit 14000.
 
 ## Other bits owned
 

@@ -130,7 +130,10 @@
   var FIXED = {
     1: "W04019 1/4in downcut",
     2: "W04018 1/8in downcut",
-    3: "Sharpro 1/16in downcut"
+    3: "Sharpro 1/16in downcut",
+    // Above 6 = loaded by hand, never from the magazine
+    10: "SpeTool W05004",
+    11: "3D touch probe"
   };
   var LOADOUTS = {
     "Signs": ["W06006 60deg V", "V21201 20deg V", "W01014 tapered ball R1/16in"],
@@ -230,7 +233,7 @@
     fetch(builderUrl() + "/api/storage").then(function (r) { return r.json(); }).then(function (d) {
       var m = {};
       (d.rows || []).forEach(function (r) {
-        var k = /^ATC (\d)$/.exec(r.Place);
+        var k = /^(?:ATC |Hand T)(\d+)$/.exec(r.Place);
         if (k && r.Bit) { m[k[1]] = r.Bit; }
       });
       data.atc = m; save(); renderStatic();
@@ -526,10 +529,10 @@
     }).join("");
 
     var rows = [];
-    for (var t = 1; t <= 6; t++) {
+    [1, 2, 3, 4, 5, 6, 10].forEach(function (t) {
       rows.push("<tr><td>T" + t + "</td><td><input class=\"form-input input-sm\" data-tool=\"" + t +
         "\" value=\"" + esc(bitName(t)) + "\"></td></tr>");
-    }
+    });
     $("map").innerHTML = rows.join("");
   }
 
