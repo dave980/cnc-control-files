@@ -165,7 +165,7 @@ backup goes on the To order list.
 
 - 1/8" shank (need a 1/8" ER20 collet): SpeTool W03010 1/8" O-flute, M03008 1/8" metal end mill, W01001 to W01004 tapered ball noses (R0.25 to R1.0 mm), Hozly 1/16" upcut, HQ Master 1/8" flat 2-flute.
 - 1/4" shank spares: blue-cap 1/4" ball nose, blue-cap 1/4" 2-flute end mill (direction not yet checked), blue-cap 30 deg V, ZQ132 tapered ball nose (1/32" tip diameter, 6.2 deg).
-- SpeTool W02003 1/4" 2-flute compression spiral, 1" cut, 2-1/2" long, 1/4" shank (place not recorded yet).
+- SpeTool W02003 1/4" 2-flute compression spiral, 1" cut, 2-1/2" long, 1/4" shank (place not recorded yet). Up-cut section about 5 mm from the tip (measured by Dave 2026-12-21): make the first pass at least 6 mm deep.
 - SpeTool W02007 1/4" 2-flute compression spiral, 1/4" shank (in the bit tray, Tray T2).
 - Sicwood bowl and tray bits 5/8" and 1-1/8".
 - SpeTool W05004 1-1/4" spoilboard surfacing bit (1/4" shank, carbide inserts) with spare inserts.
@@ -178,6 +178,5 @@ backup goes on the To order list.
 
 ## Still to check
 
-- Length of the up-cut section on the W02003 compression bit: the first pass must go deeper than it.
 - Tip widths of the 20 deg and 30 deg V-bits; whether the ZQ132's 6.2 deg is per side; cut length of the blue-cap O-flute.
 - Before surfacing the spoilboard: about 3.4 mm would come off the high end. Brass insert R is only 0.5 to 1 mm below the surface, the tiling pins and end stop are referenced to the current surface, and the ATC holder's 4 M5 inserts are in the spoilboard. See also `docs/surfacing.md`.
