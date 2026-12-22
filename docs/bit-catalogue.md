@@ -165,6 +165,7 @@ backup goes on the To order list.
 
 - 1/8" shank (need a 1/8" ER20 collet): SpeTool W03010 1/8" O-flute, M03008 1/8" metal end mill, W01001 to W01004 tapered ball noses (R0.25 to R1.0 mm), Hozly 1/16" upcut, HQ Master 1/8" flat 2-flute.
 - 1/4" shank spares: blue-cap 1/4" ball nose, blue-cap 1/4" 2-flute end mill (direction not yet checked), blue-cap 30 deg V, ZQ132 tapered ball nose (1/32" tip diameter, 6.2 deg).
+- SpeTool W02003 1/4" 2-flute compression spiral, 1" cut, 2-1/2" long, 1/4" shank (place not recorded yet).
 - SpeTool W02007 1/4" 2-flute compression spiral, 1/4" shank (in the bit tray, Tray T2).
 - Sicwood bowl and tray bits 5/8" and 1-1/8".
 - SpeTool W05004 1-1/4" spoilboard surfacing bit (1/4" shank, carbide inserts) with spare inserts.
@@ -173,7 +174,6 @@ backup goes on the To order list.
 
 ## To order (SpeTool)
 
-- W02003: spare 1/4" compression (Canadian store: CA W02003).
 - (W06002 90 deg V no longer needed: the Freud 20-104 is the same size.)
 
 ## Still to check
