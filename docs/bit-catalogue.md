@@ -3,12 +3,12 @@
 Read this with `docs/machine-reference.md` before writing, changing or checking any G-code, macro or VCarve setup. It is the master list of the bits Dave owns and which ATC pocket (tool number) each goes in.
 
 **This file is the one place to update** where each bit is (ATC, racks and the bit tray), its hours, retired
-bits and the T4 to T6 loadouts. The catalogue Sheet holds specs only: sizes, flutes, cut lengths, overall
-lengths, coatings, speeds, uses and product links, in its "Bits" tab:
-https://claude.ai/artifact/3UfGJKtgsjvP7N9seknJUp
-In that sheet, blue RPM cells are estimates (the maker publishes none) and green rows are bits still to order.
+bits and the T4 to T6 loadouts. Each bit model's specs (sizes, flutes, cut and overall lengths, angle,
+coating, max RPM, uses and product link) are in `docs/bit-specs.csv`, one row per model, keyed by the same
+bit name used here. "RPM estimated" = yes means the maker publishes no speed. The Cabinet Builder app's
+**Add a new bit** form adds a model to both files. (The old CNC bit catalogue spreadsheet is retired.)
 
-Last updated 2026-12-20.
+Last updated 2026-12-21.
 
 ## Fixed ATC tools (all 1/4" shank)
 

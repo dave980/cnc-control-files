@@ -4,9 +4,10 @@
 This list is the single place that says what to read. Chat and project instructions point here, so add or remove a file here and nowhere else.
 - `docs/machine-reference.md`
 - `docs/bit-catalogue.md`
+- `docs/bit-specs.csv`
 - `docs/sheet-goods-inventory.md`
 
-**Before writing, changing or checking any G-code, macro, config or VCarve setup, read `docs/machine-reference.md` and `docs/bit-catalogue.md`.** The machine reference has the machine travel, bed fixtures, tiling setup, work offsets, feeds and the G-code rules for this FluidNC machine. The bit catalogue lists every bit Dave owns, which ATC pocket each one goes in, and the tool numbers. Check every new file against both.
+**Before writing, changing or checking any G-code, macro, config or VCarve setup, read `docs/machine-reference.md`, `docs/bit-catalogue.md` and `docs/bit-specs.csv`.** The machine reference has the machine travel, bed fixtures, tiling setup, work offsets, feeds and the G-code rules for this FluidNC machine. The bit catalogue lists every bit Dave owns, which ATC pocket each one goes in, and the tool numbers. The bit specs file has each bit model's sizes, lengths and max RPM. Check every new file against all three.
 
 **Before laying out any CNC job, read `docs/sheet-goods-inventory.md`** (sheets, boards and offcuts on hand) and use a listed piece when the parts fit, offcuts first, before a new sheet or board. Update the list in the same piece of work when a job uses a piece or makes a new offcut (planned when the job is written, in stock once Dave confirms it is cut). The Cabinet Builder web app on the Unraid server edits the same file.
 
