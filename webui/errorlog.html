@@ -1,0 +1,442 @@
+<script type="application/json" id="esp3dext-manifest">
+{
+  "name": "Error Log",
+  "owner": "dave980",
+  "version": "1.0.0",
+  "github": "https://github.com/dave980/cnc-control-files",
+  "description": "Keeps every alarm and error from the terminal, with the job, line, position and the messages around it",
+  "icon": "AlertTriangle",
+  "target": "panel",
+  "refreshtime": "0",
+  "supportedVersion": "3.*",
+  "targetSystem": "cnc"
+}
+</script>
+<style>
+  .el { font-size: 0.8rem; padding: 0.3rem; font-family: sans-serif; }
+  .el .row { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; justify-content: space-between; }
+  .el .muted { opacity: 0.65; }
+  .el .badge { padding: 0 0.4rem; border-radius: 3px; font-weight: 600; font-size: 0.75rem; background: #2e7d32; color: #fff; }
+  .el .badge.new { background: #c62828; }
+  .el .list { max-height: 24rem; overflow-y: auto; margin: 0.3rem 0; }
+  .el details.item { border: 1px solid rgba(128,128,128,0.35); border-left: 5px solid #c62828; border-radius: 4px; margin: 0.25rem 0; padding: 0.2rem 0.4rem; }
+  .el details.item.warn { border-left-color: #f9a825; }
+  .el details.item.seen { border-left-color: rgba(128,128,128,0.5); }
+  .el details.item > summary { cursor: pointer; overflow-wrap: anywhere; }
+  .el .title { font-weight: 700; }
+  .el .item.seen .title { font-weight: 500; }
+  .el .help { margin: 0.3rem 0; }
+  .el table { border-collapse: collapse; margin: 0.3rem 0; }
+  .el td { padding: 0.05rem 0.6rem 0.05rem 0; font-size: 0.75rem; vertical-align: top; overflow-wrap: anywhere; }
+  .el pre { font-family: monospace; font-size: 0.7rem; white-space: pre-wrap; overflow-wrap: anywhere; background: rgba(128,128,128,0.12); padding: 0.3rem; margin: 0.2rem 0; max-height: 14rem; overflow-y: auto; }
+  .el pre .hit { font-weight: 700; color: #c62828; }
+  .el button { margin: 0.1rem; }
+</style>
+
+<div class="el">
+  <div class="row">
+    <span><span class="badge" id="badge">No new errors</span></span>
+    <span class="muted" id="conn">listening</span>
+  </div>
+  <div class="list" id="list"></div>
+  <div>
+    <button class="btn btn-sm" id="b_seen">Mark all as read</button>
+    <button class="btn btn-sm" id="b_save">Save to file</button>
+    <button class="btn btn-sm" id="b_sample">Show a sample</button>
+    <button class="btn btn-sm" id="b_clear">Clear log</button>
+  </div>
+  <div class="muted" id="note"></div>
+</div>
+
+<script type="text/javascript">
+(function () {
+  "use strict";
+  // This panel only listens. It never sends anything to the controller.
+
+  var KEY = "errorlog.v1";
+  var MAX_ITEMS = 200;       // oldest are dropped after this
+  var LINES_BEFORE = 30;     // terminal lines kept from before the error
+  var LINES_AFTER = 30;      // and from after it
+  var GROUP_MS = 3000;       // messages this close together are one event
+  var REPEAT_MS = 60000;     // the same message again within this is counted, not listed
+
+  // Names from FluidNC's Alarm.h and Protocol.cpp. Advice from docs/machine-reference.md
+  // and docs/troubleshooting.md.
+  var ALARMS = {
+    1: ["Hard limit", "A limit switch input tripped. If the machine was nowhere near a switch, suspect a loose or damaged sensor wire. Home before moving on."],
+    2: ["Soft limit", "A move or probe target was past the travel. Limits are X 0 to -1220, Y 0 to -1200, Z 0 to -115. Check the work zero and the file."],
+    3: ["Abort cycle", "The machine was reset while moving, so position may be lost. Home before moving on."],
+    4: ["Probe fail, initial", "The probe or setter already read as touched before the probe move began. Check the plate, clip and setter."],
+    5: ["Probe fail, contact", "The probe move finished without touching anything. Check the clip and the starting height."],
+    6: ["Homing fail, reset", "Homing was interrupted by a reset."],
+    7: ["Homing fail, door", "Homing was interrupted by the door input."],
+    8: ["Homing fail, pull-off", "The limit switch stayed on after backing away. Check that sensor."],
+    9: ["Homing fail, approach", "Homing never found the switch. Check the sensor and its wiring."],
+    10: ["Spindle control", "The controller could not control the spindle."],
+    11: ["Input on at startup", "A control or limit input was already on at power-up. Check the E-stop and the sensors."],
+    12: ["Ambiguous switch", "A limit switch was already on when homing began. Jog clear of it and home again."],
+    13: ["Hard stop", "The E-stop or a driver fault input stopped the machine. Clear the cause, press Ctrl-X, then home."],
+    14: ["Unhomed", "Home the machine first."],
+    15: ["Init", "The controller has just started. Home the machine."],
+    16: ["Expander reset", "An I/O expander restarted."],
+    17: ["G-code error", "A line in the file was rejected. In the past this has been a comment problem, such as brackets inside brackets. Look at the line named here and run check_gcode.py on the file."],
+    18: ["Probe hard limit", "A limit switch tripped during a probe move."]
+  };
+  var ERRORS = {
+    1: "Expected G-code command letter", 2: "Bad G-code number format", 3: "Invalid $ statement",
+    4: "Negative value", 5: "Setting disabled", 7: "Failed to read settings",
+    8: "Command requires idle state", 9: "G-code locked out in alarm state", 10: "Soft limit error",
+    11: "Line too long", 13: "Check door", 14: "Line too long", 15: "Jog past max travel",
+    16: "Invalid jog command", 18: "No homing defined", 19: "Single axis homing not allowed",
+    20: "Unsupported G-code command", 21: "G-code modal group violation", 22: "No feed rate set",
+    23: "Command value not a whole number", 24: "Axis command conflict", 25: "G-code word repeated",
+    26: "No axis words", 27: "Invalid line number", 28: "Value word missing",
+    29: "Unsupported coordinate system", 30: "G53 needs G0 or G1", 31: "Extra axis words",
+    32: "No axis words in plane", 33: "Invalid target", 34: "Arc radius error",
+    35: "No offsets in plane", 36: "Unused words on the line", 37: "G43 dynamic axis error",
+    38: "Max value exceeded", 39: "P parameter too large", 40: "Check startup pins",
+    60: "Failed to mount storage", 61: "File read failed", 62: "Failed to open folder",
+    63: "Folder not found", 64: "File is empty", 65: "File not found", 66: "Failed to open file",
+    67: "Storage is busy", 80: "Number out of range for setting", 81: "Invalid value for setting",
+    110: "Authentication failed", 120: "Another interface is busy", 130: "Jog cancelled",
+    152: "Configuration is invalid", 160: "File upload failed", 161: "File download failed",
+    162: "Read-only setting", 170: "Expression divide by zero", 171: "Expression invalid argument",
+    173: "Expression unknown operator", 174: "Expression argument out of range",
+    175: "Expression syntax error", 176: "Flow control syntax error",
+    177: "Flow control only works in a macro", 180: "Parameter assignment failed",
+    181: "Invalid word value", 182: "M72 without saved state"
+  };
+  var ERROR_HELP = {
+    9: "The machine is in Alarm. Clear that first.",
+    22: "Set a feed (F) before the first G1, G2 or G3.",
+    30: "Use G53 only on lines with G0 or G1.",
+    40: "The E-stop input is active. Release the E-stop, press Ctrl-X, then home."
+  };
+
+  // ---------- Stored log ----------
+  var storageOk = true;
+  var items = load();
+  function load() {
+    try {
+      var d = JSON.parse(localStorage.getItem(KEY));
+      return Array.isArray(d) ? d : [];
+    } catch (e) { return []; }
+  }
+  function save() {
+    if (items.length > MAX_ITEMS) { items.length = MAX_ITEMS; }
+    // If the browser's storage is full, let go of the oldest until it fits.
+    for (;;) {
+      try { localStorage.setItem(KEY, JSON.stringify(items)); storageOk = true; return; }
+      catch (e) {
+        if (items.length <= 1) { storageOk = false; return; }
+        items.length = Math.floor(items.length / 2);
+      }
+    }
+  }
+  // Another WebUI window shares this storage, so start from what is stored now.
+  function put(item) {
+    items = load();
+    var at = -1, i;
+    for (i = 0; i < items.length; i++) { if (items[i].id === item.id) { at = i; } }
+    if (at >= 0) { item.seen = items[at].seen; items[at] = item; }
+    else {
+      for (i = 0; i < items.length; i++) {
+        // Two windows heard the same thing: keep one copy.
+        if (items[i].win !== WIN && items[i].title === item.title &&
+            Math.abs(items[i].t - item.t) < 5000) { return false; }
+      }
+      items.unshift(item);
+    }
+    save();
+    return true;
+  }
+
+  // ---------- Live state ----------
+  var WIN = Math.random().toString(36).slice(2, 8);
+  var recent = [];           // last terminal lines, status reports left out
+  var last = null;           // last status report, parsed
+  var job = null;            // {file, pct} while a file is running
+  var noSd = 0;
+  var open = null;           // the event still collecting lines
+  var stopper = null;        // {t, name} of the last "Stopped by" message
+  var seq = 0;
+  var sampling = false;
+
+  // An event stops collecting once things have been quiet for a few seconds.
+  function closeOld() { if (open && Date.now() - open.lastHit > GROUP_MS) { open = null; } }
+
+  function parseStatus(line) {
+    var parts = line.slice(1, line.lastIndexOf(">")).split("|");
+    var s = { state: parts[0], raw: line };
+    parts.slice(1).forEach(function (p) {
+      var k = p.indexOf(":"), key = p.slice(0, k), v = p.slice(k + 1).trim();
+      if (key === "MPos") { s.mpos = v; }
+      else if (key === "WPos") { s.wpos = v; }
+      else if (key === "FS") { s.spindle = v.split(",")[1]; }
+      else if (key === "Pn") { s.pins = v; }
+      else if (key === "SD") {
+        var m = v.match(/^([\d.]+),(.+)$/);
+        if (m) { s.file = m[2]; s.pct = parseFloat(m[1]); }
+      }
+    });
+    return s;
+  }
+
+  function onStatus(line) {
+    var s = parseStatus(line);
+    var was = last;
+    last = s;
+    closeOld();
+    if (s.file) {
+      noSd = 0;
+      // Macros run inside a job, so keep the first file as the job and note the inner one.
+      if (!job) { job = { file: s.file, pct: s.pct, inner: s.file }; }
+      job.inner = s.file;
+      if (s.file === job.file) { job.pct = s.pct; }
+    }
+    if (open && !open.after && !open.dup) { open.after = s; put(open); render(); }
+    // In Alarm during a job but no message came through (the connection was down, say).
+    if (job && s.state.indexOf("Alarm") === 0 && was && was.state.indexOf("Alarm") !== 0 &&
+        !open && !(items[0] && Date.now() - items[0].t < 10000)) {
+      begin("error", "Machine went into Alarm, message not seen",
+            "The alarm message did not reach this window. The connection may have dropped.", "");
+    }
+    if (!s.file && job) {
+      noSd += 1;
+      if (noSd >= 2) { job = null; noSd = 0; }
+    }
+  }
+
+  // ---------- Spotting errors ----------
+  function classify(line) {
+    var m;
+    if ((m = line.match(/^ALARM:\s*(\d+)/i))) {
+      var a = ALARMS[m[1]] || ["Unknown alarm", ""];
+      return { level: "error", rank: 2, title: "ALARM:" + m[1] + " " + a[0], help: a[1] };
+    }
+    if ((m = line.match(/^error:\s*(\d+)/i))) {
+      return { level: "error", rank: 1, title: "error:" + m[1] + " " + (ERRORS[m[1]] || ""),
+               help: ERROR_HELP[m[1]] || "" };
+    }
+    if ((m = line.match(/^\[MSG:\s*ERR:\s*(.*?)\]?$/))) {
+      var n = m[1].match(/^(\d+) \(.*\) in (.+) at line (\d+)$/);
+      return { level: "error", rank: n ? 3 : 1, title: m[1], help: n ? ERROR_HELP[n[1]] || "" : "",
+               where: n ? n[2] + ", line " + n[3] : null };
+    }
+    if ((m = line.match(/^\[MSG:\s*WARN:\s*(.*?)\]?$/))) {
+      return { level: "warn", rank: 0, title: m[1], help: "" };
+    }
+    if (/^Grbl \d/i.test(line) && job && !open) {
+      return { level: "error", rank: 1, title: "Controller restarted or was reset during a job",
+               help: "Position may be lost. Home before moving on. If nobody reset it, check the board's power." };
+    }
+    return null;
+  }
+
+  function begin(level, title, help, line, rank, where) {
+    var now = Date.now();
+    var prev = items[0];
+    if (prev && prev.title === title && prev.win === WIN && !prev.sample === !sampling &&
+        now - (prev.lastT || prev.t) < REPEAT_MS &&
+        !prev.seen && (!job || level === "warn")) {
+      prev.count = (prev.count || 1) + 1; prev.lastT = now;
+      put(prev); render(); return;
+    }
+    open = {
+      id: now + "-" + WIN + "-" + (++seq), win: WIN, t: now, level: level, rank: rank || 0,
+      title: title, help: help, where: where || null, seen: false, sample: sampling,
+      job: job ? { file: job.file, pct: job.pct, inner: job.inner } : null,
+      before: last, after: null,
+      lines: recent.slice(-LINES_BEFORE), hits: line ? [line] : []
+    };
+    if (line) { open.lines.push(line); }
+    open.lastHit = now; open.added = 0;
+    if (!put(open)) { open.dup = true; }
+    render();
+  }
+
+  function onLine(line) {
+    var now = Date.now();
+    closeOld();
+    var by = line.match(/Stopped by (\w+)/);      // printed just before the alarm itself
+    if (by) { stopper = { t: now, name: by[1] }; }
+    var c = classify(line);
+    if (c && open) {
+      // One failure prints several messages. Lead with the most useful one.
+      open.lastHit = now; open.hits.push(line);
+      if (c.level === "error") { open.level = "error"; }
+      if (c.where) { open.where = c.where; }
+      if (c.rank > open.rank) {
+        open.title = c.title; open.rank = c.rank; if (c.help) { open.help = c.help; }
+      } else if (c.help && !open.help) { open.help = c.help; }
+    } else if (c) {
+      begin(c.level, c.title, c.help, line, c.rank, c.where);
+    }
+    if (open && !(c && open.hits.length === 1) && open.added < LINES_AFTER) {
+      open.lines.push(line); open.added += 1;
+    }
+    if (open && !open.dup) {
+      if (stopper && now - stopper.t < GROUP_MS) { open.cause = stopper.name; }
+      put(open); render();
+    }
+    recent.push(line);
+    if (recent.length > LINES_BEFORE) { recent.shift(); }
+  }
+
+  function handleText(text) {
+    text.split(/[\r\n]+/).forEach(function (line) {
+      line = line.trim();
+      if (!line || line === "ok" || line.indexOf("[GC:") === 0) { return; }
+      if (line.charAt(0) === "<" && line.indexOf(">") > 0) { onStatus(line); }
+      else { onLine(line); }
+    });
+  }
+
+  // ---------- Listening to the WebUI ----------
+  var buf = "";
+  window.addEventListener("message", function (ev) {
+    var d = ev.data;
+    if (!d || !d.type) { return; }
+    if (d.type === "stream" && typeof d.content === "string") {
+      // A line can arrive split across two messages, so hold the unfinished end.
+      buf += d.content;
+      var cut = Math.max(buf.lastIndexOf("\n"), buf.lastIndexOf("\r"));
+      if (cut >= 0) {
+        var whole = buf.slice(0, cut);
+        buf = buf.slice(cut + 1);
+        handleText(whole);
+      }
+      if (buf.length > 4000) { buf = ""; }
+    } else if (d.type === "notification" && d.content && d.content.isConnected === false) {
+      $("conn").textContent = "disconnected";
+      buf = "";
+      if (job) {
+        begin("error", "Connection to the controller lost during a job",
+              "The job may still be running. Messages sent while disconnected can't be recovered.", "");
+      }
+    } else if (d.type === "notification" && d.content && d.content.isConnected === true) {
+      $("conn").textContent = "listening";
+    }
+  }, false);
+  window.addEventListener("storage", function (e) {
+    if (e.key === KEY) { items = load(); render(); }
+  });
+
+  // ---------- Display ----------
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[c];
+    });
+  }
+  function when(ms) {
+    var d = new Date(ms), z = function (n) { return (n < 10 ? "0" : "") + n; };
+    return d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate()) + " " +
+      z(d.getHours()) + ":" + z(d.getMinutes()) + ":" + z(d.getSeconds());
+  }
+  function causeText(it) {
+    var pins = it.after && it.after.pins || "";
+    if (it.cause === "estop_pin" || pins.indexOf("E") >= 0) { return "E-stop input: button pressed, or the 48 V supply dropped out"; }
+    if (it.cause === "fault_pin" || pins.indexOf("F") >= 0) { return "Driver fault: a stepper driver raised its alarm"; }
+    return it.cause || "";
+  }
+  function facts(it) {
+    var f = [], b = it.before;
+    if (it.where) { f.push(["Failed at", it.where]); }
+    var c = causeText(it);
+    if (c) { f.push(["Stopped by", c]); }
+    f.push(["Job", it.job ? it.job.file + (it.job.pct != null ? " (" + it.job.pct + " %)" : "") : "none running"]);
+    if (it.job && it.job.inner !== it.job.file) { f.push(["Macro running", it.job.inner]); }
+    if (b) {
+      f.push(["State before", b.state]);
+      if (b.mpos) { f.push(["Machine position", b.mpos]); }
+      if (b.wpos) { f.push(["Work position", b.wpos]); }
+      if (b.spindle !== undefined) { f.push(["Spindle", b.spindle + " rpm"]); }
+    }
+    if (it.after) {
+      f.push(["State after", it.after.state]);
+      if (it.after.pins) { f.push(["Inputs on (Pn)", it.after.pins]); }
+    }
+    return f;
+  }
+  function asText(it) {
+    return [when(it.t) + "  " + (it.sample ? "[SAMPLE] " : "") + it.title + (it.count ? "  x" + it.count : "")]
+      .concat(it.help ? ["What it means: " + it.help] : [])
+      .concat(facts(it).map(function (f) { return f[0] + ": " + f[1]; }))
+      .concat(["Terminal:"], it.lines.map(function (l) { return "  " + l; })).join("\r\n");
+  }
+
+  var opened = {};
+  function render() {
+    var fresh = items.filter(function (i) { return !i.seen; }).length;
+    $("badge").className = "badge" + (fresh ? " new" : "");
+    $("badge").textContent = fresh ? fresh + " new" : "No new errors";
+    $("note").textContent = storageOk ? "" : "This browser will not store the log. Save it to a file before closing.";
+    $("list").innerHTML = items.length ? items.map(function (it) {
+      return "<details class=\"item" + (it.level === "warn" ? " warn" : "") + (it.seen ? " seen" : "") +
+        "\" data-id=\"" + esc(it.id) + "\"" + (opened[it.id] ? " open" : "") + "><summary><span class=\"title\">" +
+        (it.sample ? "SAMPLE: " : "") + esc(it.title) + "</span>" + (it.count ? " x" + it.count : "") +
+        "<br><span class=\"muted\">" + when(it.t) + (it.job ? ", " + esc(it.job.file) : "") + "</span></summary>" +
+        (it.help ? "<div class=\"help\">" + esc(it.help) + "</div>" : "") +
+        "<table>" + facts(it).map(function (f) {
+          return "<tr><td class=\"muted\">" + esc(f[0]) + "</td><td>" + esc(f[1]) + "</td></tr>";
+        }).join("") + "</table><pre>" + it.lines.map(function (l) {
+          return it.hits.indexOf(l) >= 0 ? "<span class=\"hit\">" + esc(l) + "</span>" : esc(l);
+        }).join("\n") + "</pre><button class=\"btn btn-sm\" data-copy=\"" + esc(it.id) + "\">Copy</button></details>";
+    }).join("") : "<div class=\"muted\">Nothing logged. Alarms and errors will show here and stay until you clear them.</div>";
+  }
+
+  // ---------- Buttons ----------
+  $("list").addEventListener("toggle", function (e) {
+    var id = e.target.getAttribute && e.target.getAttribute("data-id");
+    if (id) { if (e.target.open) { opened[id] = true; } else { delete opened[id]; } }
+  }, true);
+  $("list").addEventListener("click", function (e) {
+    var id = e.target.getAttribute("data-copy");
+    if (!id) { return; }
+    var it = items.filter(function (i) { return i.id === id; })[0];
+    if (!it) { return; }
+    // The controller's page is plain http, where the newer clipboard call is blocked.
+    var ta = document.createElement("textarea");
+    ta.value = asText(it);
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (err) { /* reported below */ }
+    ta.remove();
+    e.target.textContent = ok ? "Copied" : "Copy failed, use Save to file";
+  });
+  $("b_seen").addEventListener("click", function () {
+    items = load();
+    items.forEach(function (i) { i.seen = true; });
+    if (open) { open.seen = true; }
+    save(); render();
+  });
+  $("b_clear").addEventListener("click", function () {
+    if (!confirm("Delete everything in the error log?")) { return; }
+    items = []; open = null; opened = {}; save(); render();
+  });
+  $("b_save").addEventListener("click", function () {
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([items.map(asText).join("\r\n\r\n----------\r\n\r\n")], { type: "text/plain" }));
+    a.download = "cnc-error-log-" + when(Date.now()).slice(0, 10) + ".txt";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  });
+  $("b_sample").addEventListener("click", function () {
+    // Feeds made-up lines through the real code, then puts the live state back.
+    var keep = [last, job, noSd, open, recent, stopper];
+    stopper = null; last = null; job = null; noSd = 0; open = null; recent = []; sampling = true;
+    handleText("<Run|MPos:-412.300,-655.120,-88.400|FS:2500,18000|SD:42.17,/sample_sign.nc>\n" +
+      "[MSG:INFO: Sample line before the error]\n" +
+      "[MSG:ERR: 36 (Gcode unused words) in /sample_sign.nc at line 1234]\n" +
+      "[MSG:INFO: ALARM: GCode Error]\nALARM:17\n" +
+      "<Alarm|MPos:-415.020,-655.120,-88.400|FS:0,0>\n");
+    sampling = false;
+    last = keep[0]; job = keep[1]; noSd = keep[2]; open = keep[3]; recent = keep[4]; stopper = keep[5];
+  });
+
+  render();
+})();
+</script>

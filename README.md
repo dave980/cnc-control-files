@@ -52,6 +52,8 @@ docs/bit-catalogue.md           every bit owned, ATC pocket per job, bits to ord
 docs/deploying.md               getting files onto the controller
 webui/bittimer.html             WebUI v3 panel: job timer, time per bit, tool change time
 docs/webui-job-timer.md         installing and using the Job Timer panel
+webui/errorlog.html            WebUI v3 panel: keeps alarms and errors from the terminal
+docs/webui-error-log.md         installing and using the Error Log panel
 docs/images/                    photos of the machine and the wiring
 cad/dust-shoe/                  dust shoe: Fusion source and per-part meshes
 cad/dust-extraction/            printable hose cuffs, adapters and couplers

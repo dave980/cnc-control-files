@@ -38,7 +38,8 @@ $files = @(
     (Join-Path $repo 'macros\dustshoe_load.nc'),
     (Join-Path $repo 'macros\zprobe.nc'),
     (Join-Path $repo 'macros\probe_point6.nc'),
-    (Join-Path $repo 'webui\bittimer.html')
+    (Join-Path $repo 'webui\bittimer.html'),
+    (Join-Path $repo 'webui\errorlog.html')
 )
 
 # -s, not -sS. With $ErrorActionPreference = 'Stop', anything a native command

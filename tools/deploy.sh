@@ -43,6 +43,7 @@ FILES=(
     "${REPO}/macros/zprobe.nc"
     "${REPO}/macros/probe_point6.nc"
     "${REPO}/webui/bittimer.html"
+    "${REPO}/webui/errorlog.html"
 )
 
 api() { curl -sS --max-time "${2:-15}" --get --data-urlencode "commandText=$1" "http://${BOARD}/command"; }
