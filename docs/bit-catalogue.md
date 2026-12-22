@@ -75,7 +75,7 @@ backup goes on the To order list.
 | ATC 6 |  |  |  |  | T6: depends on the job loadout above |  |
 | Rack 1-1 | SpeTool W05004 |  | 0.01 |  | Loaded by hand for planing, see docs/surfacing.md | T10 |
 | Rack 1-2 | Whiteside 1404 | 1/4" | 0 | 2026-12-21 |  |  |
-| Rack 1-3 |  |  |  |  |  |  |
+| Rack 1-3 | Spetool W04024 | 1/4" | 0 | 2026-12-21 |  |  |
 | Rack 1-4 |  |  |  |  |  |  |
 | Rack 1-5 |  |  |  |  |  |  |
 | Rack 1-6 |  |  |  |  |  |  |
