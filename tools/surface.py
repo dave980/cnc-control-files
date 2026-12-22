@@ -33,6 +33,9 @@ FENCE_H = 19.25                     # fence face is at X0
 STOP_X, STOP_Y, STOP_R = -350.0, -8.0, 6.5
 
 PROBE_TOOL = 11
+
+# Where files go unless a full path is given
+SAVE_DIR = os.path.join(os.path.expanduser("~"), "Documents")
 CORNERS = ("front-left", "front-right", "back-left", "back-right")
 
 
@@ -414,10 +417,14 @@ def main():
     if bad:
         sys.exit(bad)
     kind = "height_check" if a.height_check else "plane"
-    default = f"{kind}_{a.length:.0f}x{a.width:.0f}.nc"
-    if asking and not a.out:
-        a.out = ask("\n  file name", default, convert=str)
-    a.out = a.out or default
+    if not a.out:
+        a.out = f"{kind}_{a.length:.0f}x{a.width:.0f}.nc"
+        if asking:
+            print(f"\n Saves in {SAVE_DIR}")
+            a.out = ask("file name", a.out, convert=str)
+        # A bare name goes in SAVE_DIR; a full path is used as typed
+        if os.path.isdir(SAVE_DIR):
+            a.out = os.path.join(SAVE_DIR, a.out)
 
     if a.height_check:
         g, n = height_check(a)

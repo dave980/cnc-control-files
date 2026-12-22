@@ -2,7 +2,8 @@
 
 `tools/surface.py` writes a job that planes a board flat anywhere on the table, not only against the fence.
 **Double-click `tools/surface.cmd`** and answer the questions; Enter accepts the value in brackets. Sizes are
-mm, or inches with `in` after them (`20in`). Or give the values directly:
+mm, or inches with `in` after them (`20in`). Files save in your Documents folder unless you type a full path. Or
+give the values directly:
 
 ```
 python tools/surface.py --length 400 --width 300 --thickness 25 --depth 1.5 -o plane.nc
