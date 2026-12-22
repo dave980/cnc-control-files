@@ -2,7 +2,7 @@
 
 This covers Dave's home-built CNC router, run by FluidNC with toolpaths from VCarve Pro 13.004 (V13.0). **Check everything here before writing, editing or handing over any G-code.**
 
-Last updated 2026-12-10. Items marked *(pending)* still need confirming. **This file is the only master copy.** Other repos and Claude projects point here instead of keeping their own copy. dave980/morbic12_build has only a pointer at `cnc/MACHINE_REFERENCE.md`. Make all changes here.
+Last updated 2026-12-22. Items marked *(pending)* still need confirming. **This file is the only master copy.** Other repos and Claude projects point here instead of keeping their own copy. dave980/morbic12_build has only a pointer at `cnc/MACHINE_REFERENCE.md`. Make all changes here.
 
 **Read `docs/bit-catalogue.md` with this file.** It lists every bit, its size and speed, and which ATC pocket (tool number) it goes in for each kind of job.
 
@@ -98,6 +98,13 @@ The full list of bits and the ATC pocket for each is in `docs/bit-catalogue.md`.
 7. **Run `tools/check_gcode.py` from this repo** (dave980/cnc-control-files, the only copy) on every job `.nc` file: `python3 <path to cnc-control-files>/tools/check_gcode.py file.nc`. It must print **OK** before the file is handed over. The pre-commit hooks in this repo and in morbic12_build run it on every staged `.nc` file once `git config core.hooksPath .githooks` has been run in that repo. The macros in `macros/` use FluidNC expressions the checker doesn't read, so they're checked by hand against rules 1 to 6.
 8. **Verify split or generated files** against the source: total cut length, coverage, bounds, and no rapids below clearance.
 9. **Never cut more than 0.3 mm into the spoilboard within 15 mm of insert R.** Keep rapids clear of pins and dowels.
+10. **Always do a second pass over the G-code to cut run time where possible** (Dave, 2026-12-22), once it is correct and before it is handed over. Look for:
+    - air cutting, repeated passes and slow G1 moves through clear air that could be rapids
+    - Z lifts higher than the clearance needs, and long trips between cuts that a better cutting order would shorten
+    - extra tool changes: group the work by bit where the cutting order allows
+    - feeds, plunges and depths per pass below what section 6 and the bit allow, and dwells longer than needed
+
+    Never trade safety or cut quality for time: keep the clearances, travel limits, feed limits and hold-down order in this file. Rerun the checks in rules 6 to 8 after any change, and tell Dave what was changed and roughly how much time it saves.
 
 ## 9. Mould sheets (Morbic 12)
 
