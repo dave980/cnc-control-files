@@ -19,7 +19,7 @@
 
 | Event | How it's detected |
 |---|---|
-| Alarm | `ALARM:n` |
+| Alarm | `ALARM:n`. ALARM:14 (Unhomed) is ignored when no job is running, because it is normal after power-up or a reset. |
 | Error | `error:n` or `[MSG:ERR: ...]`. For a job this gives the file and line number. |
 | Warning | `[MSG:WARN: ...]`, marked amber |
 | Controller restart or reset during a job | The `Grbl` start-up line arrives while a file is running |

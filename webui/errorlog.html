@@ -2,7 +2,7 @@
 {
   "name": "Error Log",
   "owner": "dave980",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "github": "https://github.com/dave980/cnc-control-files",
   "description": "Keeps every alarm and error from the terminal, with the job, line, position and the messages around it",
   "icon": "AlertTriangle",
@@ -211,6 +211,8 @@
   function classify(line) {
     var m;
     if ((m = line.match(/^ALARM:\s*(\d+)/i))) {
+      // "Unhomed" is normal after power-up or a reset, so it only counts during a job.
+      if (m[1] === "14" && !job) { return null; }
       var a = ALARMS[m[1]] || ["Unknown alarm", ""];
       return { level: "error", rank: 2, title: "ALARM:" + m[1] + " " + a[0], help: a[1] };
     }
