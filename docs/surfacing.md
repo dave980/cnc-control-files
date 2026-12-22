@@ -26,8 +26,9 @@ python tools/surface.py --length 400 --width 300 --thickness 25 --depth 1.5 -o p
 
 - X 0 to -1220 and Y 0 to -1200, including the cutter's run-off. Without a corner position it prints the machine
   range the corner can sit in.
-- The fence at X0, unless the finished board is higher than the fence (19.25 mm).
-- The magazine and shoe stand: the cutter's edge stays right of X-1150. `--atc-off` lifts that.
+- The fence at X0, unless the finished board is higher than the fence (19.25 mm). `--fence-off` lifts that, for when the fence is taken off.
+- The magazine and shoe stand: the shoe stand's right edge is at X-1150 (measured 2026-12-21), so the cutter's edge stays right of X-1145. `--atc-off` lifts that.
+- Coverage: passes run off both ends of the board, but across the passes the outside passes sit just inside the edges, with the cutter's flat bottom 1 mm past each edge. Give `--corner-radius` if the inserts have one.
 - The end stop near X-350 Y-8: it warns you to take it out.
 - Every file goes through `check_gcode.py` and isn't written if that fails.
 

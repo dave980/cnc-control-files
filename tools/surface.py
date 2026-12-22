@@ -26,7 +26,9 @@ X_MIN, X_MAX = -1220.0, 0.0
 Y_MIN, Y_MAX = -1200.0, 0.0
 MAX_FEED = 3000.0
 ACCEL = 150.0                       # X and Y, mm/s2
-ATC_X = -1150.0                     # keep the cutter's edge right of this
+# Shoe stand's right edge measured at X-1150 (2026-12-21); the magazine sits
+# further left. Keep the cutter's edge 5 mm clear of it.
+ATC_X = -1145.0                     # keep the cutter's edge right of this
 FENCE_H = 19.25                     # fence face is at X0
 STOP_X, STOP_Y, STOP_R = -350.0, -8.0, 6.5
 
@@ -63,20 +65,29 @@ def centre_span(a):
 
     Passes run off both ends of the board far enough to clear it completely,
     so the plunge and the step-over happen in air. Across the passes the first
-    and last lines sit on the board's edges, which is full coverage.
+    and last lines sit just inside the board's edges, so the cutter's flat
+    bottom still runs 1 mm past each edge: full coverage with the least
+    overhang, which keeps a full-width board clear of the fence and the stand.
     """
     x0, x1, y0, y1 = extents(a)
     out = a.tool_dia / 2 + a.lead
+    inset = edge_inset(a)
     if along_x(a):
-        return x0 - out, x1 + out, y0, y1
-    return x0, x1, y0 - out, y1 + out
+        return x0 - out, x1 + out, y0 + inset, y1 - inset
+    return x0 + inset, x1 - inset, y0 - out, y1 + out
+
+
+def edge_inset(a):
+    """How far the outside passes sit inside the board's edges."""
+    return max(0.0, a.tool_dia / 2 - a.corner_radius - 1.0)
 
 
 def zero_range(a):
     """Machine X and Y range in which the zero corner may sit."""
     x0, x1, y0, y1 = centre_span(a)
     r = a.tool_dia / 2
-    fence = a.thickness is None or a.thickness - a.depth < FENCE_H + 1
+    fence = not a.fence_off and (a.thickness is None
+                                 or a.thickness - a.depth < FENCE_H + 1)
     x_hi = X_MAX - x1 - (r if fence else 0)
     x_lo = X_MIN - x0
     if not a.atc_off:
@@ -356,6 +367,8 @@ def interactive(a):
             a.rpm = ask("spindle rpm", a.rpm, convert=float)
             a.atc_off = ask("is the ATC off the table, y or n",
                             "y" if a.atc_off else "n", convert=yes) in (True, "y")
+            a.fence_off = ask("is the fence off the table, y or n",
+                              "y" if a.fence_off else "n", convert=yes) in (True, "y")
         bad = problem(a)
         if not bad:
             return
@@ -385,6 +398,7 @@ def main():
     p.add_argument("--safe-z", type=mm, default=10.0, help="clearance above Z0 (default 10)")
     p.add_argument("--lead", type=mm, default=5.0, help="extra run-off past each end (default 5)")
     p.add_argument("--atc-off", action="store_true", help="tool changer and shoe stand removed")
+    p.add_argument("--fence-off", action="store_true", help="fence removed, so the cutter may pass X0")
     p.add_argument("--height-check", action="store_true", help="write a 3D probe grid instead")
     p.add_argument("--grid", type=mm, default=100.0, help="probe spacing (default 100)")
     p.add_argument("--inset", type=mm, default=10.0, help="probe distance in from the edges")
@@ -427,7 +441,9 @@ def main():
         print(f"  The {a.corner} corner can sit anywhere from\n"
               f"    machine X {x_lo:.1f} to {x_hi:.1f}\n"
               f"    machine Y {y_lo:.1f} to {y_hi:.1f}")
-    if a.thickness is None:
+    if a.fence_off:
+        print("  Fence treated as removed: take it off before running this.")
+    elif a.thickness is None:
         print("  No thickness given, so the fence is treated as in the way.")
     if over_stop(a):
         print("  Take the end stop out if the cutter passes near X-350 Y-8.")
