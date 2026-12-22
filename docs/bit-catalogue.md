@@ -5,7 +5,11 @@ Read this with `docs/machine-reference.md` before writing, changing or checking 
 **This file is the one place to update** where each bit is (ATC, racks and the bit tray), its hours, retired
 bits and the T4 to T6 loadouts. Each bit model's specs (sizes, flutes, cut and overall lengths, angle,
 coating, max RPM, uses and product link) are in `docs/bit-specs.csv`, one row per model, keyed by the same
-bit name used here. "RPM estimated" = yes means the maker publishes no speed. The Cabinet Builder app's
+bit name used here. "RPM estimated" = yes means the maker publishes no speed. **Life (h)** is the spindle-on hours a bit is
+expected to last; the app colours each bit by its Hours against it (green under 75 %, yellow 75 to 100 %,
+red past it). The starting values are rough estimates for hardwood and sheet goods: 1/4" spirals 20 h,
+1/8" 10 h, 1/16" 4 h, V-bits 10 to 15 h, carbide-tipped 25 h. Change a bit's value as you learn it; MDF and
+melamine wear bits faster. The Cabinet Builder app's
 **Add a new bit** form adds a model to both files. (The old CNC bit catalogue spreadsheet is retired.)
 
 Last updated 2026-12-21.
