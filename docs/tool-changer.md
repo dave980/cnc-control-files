@@ -133,7 +133,8 @@ Unload:
 1. Rapid to the pocket, Z−82
 2. `M4 S2100`, dwell 1 s
 3. Plunge Z−105, retract Z−93 — unthreads
-4. Z−74, read beam — must be **clear**
+4. Z−74, read beam — must be **clear**. If it is blocked, steps 1 to 3 run once
+   more and the beam is read again; still blocked means a failed unload
 5. Lift to Z−60 only (since 2026-12-22, was Z0): the spindle is empty. A failed
    unload still goes to Z0, and so do T0 and hand-loaded tools before any XY move
 

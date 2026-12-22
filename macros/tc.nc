@@ -61,6 +61,9 @@ o1000 else
             G53 G90 G1 Z-93.000 F2000.0
             M5
             G53 G90 G0 Z-74.000
+            (Read the beam again after the second try)
+            G4 P0.1
+            M66 P0 L0
             o1311 if [#5399 EQ 0]
                 G53 G90 G0 Z0.000
                 (print, Failed unload at zone 1. Manually unload tool and cycle start to continue.)
