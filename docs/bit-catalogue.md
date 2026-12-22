@@ -83,7 +83,7 @@ backup goes on the To order list.
 | Rack 1-4 |  |  |  |  |  |  |
 | Rack 1-5 |  |  |  |  |  |  |
 | Rack 1-6 |  |  |  |  |  |  |
-| Rack 2-1 |  |  |  |  |  |  |
+| Rack 2-1 | Spetool W06017 | 1/4" | 0 | 2026-12-21 |  |  |
 | Rack 2-2 |  |  |  |  |  |  |
 | Rack 2-3 |  |  |  |  |  |  |
 | Rack 2-4 |  |  |  |  |  |  |
