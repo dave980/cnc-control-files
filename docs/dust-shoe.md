@@ -24,8 +24,8 @@ G53 machine coordinates, given by Dave on 2026-10-19 (Z corrected from −90 to 
 | Lead-in (shoe on, clear of the stand) | −1210.000 | −730.000 | −87.500 |
 | Parked (shoe fully home on the stand) | −1210.000 | −610.000 | −87.500 |
 
-The shoe slides along Y at X−1210, 120 mm from Y−730 to Y−610 at F1000. Coming
-out it is the reverse.
+The shoe slides along Y at X−1210, 120 mm from Y−730 to Y−610 at F2000. Coming
+out it is the reverse, also at F2000. Both were F1000 until 2026-12-22.
 Breaking the magnets is a 15 mm pull from Z −87.5 to −72.5 at F300, then a rapid
 to Z0. Picking up is a rapid to Z −72.5 and a slow F300 descent to −87.5.
 

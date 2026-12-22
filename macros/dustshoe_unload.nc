@@ -8,7 +8,7 @@
 #<ds_clear_y>  = -730.000
 #<ds_engage_z> = -87.500     (Z where the shoe's side slot lines up with the stand flanges)
 #<ds_lift>     = 15.000    (how far to pull straight up to break the magnets)
-#<ds_slide_f>  = 1000.0    (feed for sliding into the stand)
+#<ds_slide_f>  = 2000.0    (feed for sliding into the stand)
 #<ds_lift_f>   = 300.0     (feed for pulling off the magnets)
 
 o100 if [#<ds_park_x> EQ 0]

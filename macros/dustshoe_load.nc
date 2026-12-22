@@ -8,7 +8,7 @@
 #<ds_clear_y>  = -730.000
 #<ds_engage_z> = -87.500     (Z where the spindle plate meets the parked shoe)
 #<ds_lift>     = 15.000    (start the slow descent this far above engage Z)
-#<ds_slide_f>  = 1000.0    (feed for sliding out of the stand)
+#<ds_slide_f>  = 2000.0    (feed for sliding out of the stand)
 #<ds_lift_f>   = 300.0     (feed for the final descent onto the magnets)
 
 o100 if [#<ds_park_x> EQ 0]

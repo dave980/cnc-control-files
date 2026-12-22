@@ -31,7 +31,7 @@ o1000 else
     G53 G90 G0 Z0.000
     G53 G90 G0 X-1210.000 Y-730.000
     G53 G90 G0 Z-87.500
-    G53 G90 G1 Y-610.000 F1000.0
+    G53 G90 G1 Y-610.000 F2000.0
     G53 G90 G1 Z-72.500 F300.0
     G53 G90 G0 Z0.000
     G53 G90 G0 Z0.000
@@ -66,11 +66,13 @@ o1000 else
                 (print, Failed unload at zone 1. Manually unload tool and cycle start to continue.)
                 M0
             o1311 else
-                G53 G90 G0 Z0.000
+                (Spindle is empty: lift to 30 mm above the magazine)
+                G53 G90 G0 Z-60.000
             o1311 endif
         o1310 else
             M5
-            G53 G90 G0 Z0.000
+            (Spindle is empty: lift to 30 mm above the magazine)
+            G53 G90 G0 Z-60.000
         o1310 endif
     o1300 endif
     o1400 if [#<_rc_bypass> EQ 1]
@@ -126,7 +128,7 @@ o1000 else
     G53 G90 G0 Z-72.500
     G53 G90 G1 Z-87.500 F300.0
     G4 P0.3
-    G53 G90 G1 Y-730.000 F1000.0
+    G53 G90 G1 Y-730.000 F2000.0
     G53 G90 G0 Z0.000
     G53 G90 G0 X[#<_rc_start_x>] Y[#<_rc_start_y>]
     G4 P0

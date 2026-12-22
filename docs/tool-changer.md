@@ -49,6 +49,7 @@ headroom can only come from the XY position, which is what the offset does.
 | Z | Purpose |
 |---|---|
 | 0 | Safe / traverse |
+| −60 | Traverse to the next pocket with an empty spindle, after an unload |
 | −68 | Tool recognition zone 2 |
 | −74 | Tool recognition zone 1 |
 | −82 | Approach, just above the nut |
@@ -71,6 +72,7 @@ So spindle nose height above the spoil board = `25 + (115 + Z)`:
 | Z | Nose height | vs magazine top | |
 |---|---|---|---|
 | 0 | 140 mm | +90 mm | safe / traverse |
+| −60 | 80 mm | +30 mm | empty-spindle traverse |
 | −68 | 72 mm | +22 mm | recognition zone 2 |
 | −74 | 66 mm | +16 mm | recognition zone 1 |
 | −82 | 58 mm | +8 mm | approach |
@@ -82,9 +84,9 @@ So spindle nose height above the spoil board = `25 + (115 + Z)`:
 **Z−90 is the clearance plane over the magazine.** Above it the spindle passes
 over the magazine freely; below it the nose is inside the magazine's envelope.
 
-This verifies the macro geometrically: every XY move in `tc.nc` happens at Z0,
-and the lowest the axis goes before an XY move is the −82 approach — both above
-−90. The only travel below the clearance plane is the engagement plunge to
+This verifies the macro geometrically: every XY move over the magazine in `tc.nc`
+happens at Z0, or at Z−60 with an empty spindle straight after an unload, and
+the −82 approach is straight down over a pocket — all above −90. The only travel below the clearance plane is the engagement plunge to
 −105, which happens stationary over a pocket. Nothing traverses while the nose
 is down inside the magazine.
 
@@ -132,6 +134,8 @@ Unload:
 2. `M4 S2100`, dwell 1 s
 3. Plunge Z−105, retract Z−93 — unthreads
 4. Z−74, read beam — must be **clear**
+5. Lift to Z−60 only (since 2026-12-22, was Z0): the spindle is empty. A failed
+   unload still goes to Z0, and so do T0 and hand-loaded tools before any XY move
 
 ## How tool length offsets work
 
