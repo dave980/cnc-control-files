@@ -71,7 +71,7 @@ backup goes on the To order list.
 
 | Place | Bit | Collet | Hours | Since | Notes | Tool |
 |---|---|---|---|---|---|---|
-| ATC 1 | SpeTool W04019 | 1/4" | 1.48 |  | Fixed T1. 1.0 h estimated from the Santa tray Board 1 G-code |  |
+| ATC 1 | SpeTool W04019 | 1/4" | 1.50 |  | Fixed T1. 1.0 h estimated from the Santa tray Board 1 G-code |  |
 | ATC 2 | SpeTool W04018 | 1/4" | 0.07 | 2026-12-20 | Fixed T2. Spare from Tray T7 R3; replaced the broken one (see Retired bits) |  |
 | ATC 3 | Sharpro SPWS2LXD14116122 | 1/4" | 2.91 |  | Fixed T3. 2.5 h estimated from the Santa tray Board 1 G-code |  |
 | ATC 4 |  |  |  |  | T4: depends on the job loadout above |  |
