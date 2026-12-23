@@ -64,6 +64,9 @@ the shoe already on would drive the shoe into the stand.
 
 - **Long tools.** At Z −87.5 the tool sits inside the shoe and passes over the
   stand's base plate. Check stick-out against the stand on the first run.
+  Two SpeTool W04018 1/8" bits (3" long) have broken this way, on 2026-12-20
+  and 2026-12-22: the tip hit the stand during the pickup. Keep every tool's
+  tip at or above T1's tip, about 30 mm stick-out for the W04018.
 - **Path at Z −87.5.** The shoe moves X−1210, from Y−730 to Y−610, beside the
   magazine (pockets run Y−85 to −310 at X−1211.4). Keep that space clear.
 - **`measuretool.nc` (config `macro0`) does not remove the shoe.** It probes

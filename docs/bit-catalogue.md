@@ -72,7 +72,7 @@ backup goes on the To order list.
 | Place | Bit | Collet | Hours | Since | Notes | Tool |
 |---|---|---|---|---|---|---|
 | ATC 1 | SpeTool W04019 | 1/4" | 1.50 |  | Fixed T1. 1.0 h estimated from the Santa tray Board 1 G-code |  |
-| ATC 2 | SpeTool W04018 | 1/4" | 0.07 | 2026-12-20 | Fixed T2. Spare from Tray T7 R3; replaced the broken one (see Retired bits) |  |
+| ATC 2 | SpeTool W04018 | 1/4" | 0.00 | 2026-12-22 | Fixed T2. Spare from Tray T7 R2; replaced the broken one (see Retired bits). Stick-out about 30 mm from the nut face and never lower than T1, or the tip hits the dust shoe stand at the Z -87.5 pickup |  |
 | ATC 3 | Sharpro SPWS2LXD14116122 | 1/4" | 2.91 |  | Fixed T3. 2.5 h estimated from the Santa tray Board 1 G-code |  |
 | ATC 4 |  |  |  |  | T4: depends on the job loadout above |  |
 | ATC 5 | Freud 20-104 | 1/4" | 0.23 | 2026-12-16 | T5: depends on the job loadout above. 0.2 h estimated from the Santa tray Board 1 G-code |  |
@@ -122,7 +122,6 @@ backup goes on the To order list.
 | Tray T5 R2 | SpeTool W04019 |  |  |  |  |  |
 | Tray T5 R3 | SpeTool W04019 |  |  |  |  |  |
 | Tray T7 R1 | SpeTool W04018 |  |  |  |  |  |
-| Tray T7 R2 | SpeTool W04018 |  |  |  |  |  |
 | Tray T8 R1 | SpeTool W01001 |  |  |  |  |  |
 | Tray T8 R2 | SpeTool W01001 |  |  |  |  |  |
 | Tray T8 R3 | SpeTool W01001 |  |  |  |  |  |
@@ -160,6 +159,7 @@ backup goes on the To order list.
 | Bit | Hours | In service | Retired | Reason | Notes |
 |---|---|---|---|---|---|
 | SpeTool W04018 | 0.01 |  | 2026-12-20 | Broken | Was fixed T2 in ATC 2 |
+| SpeTool W04018 | 0.07 | 2026-12-20 | 2026-12-22 | Broken | Was fixed T2 in ATC 2. Tip hit the dust shoe stand during the shoe pickup after a tool change - stick-out too long for the fixed Z -87.5 pickup |
 
 ## Speeds
 
