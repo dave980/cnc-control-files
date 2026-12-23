@@ -179,6 +179,7 @@ backup goes on the To order list.
 ## To order (SpeTool)
 
 - (W06002 90 deg V no longer needed: the Freud 20-104 is the same size.)
+- **On order 2026-12-22:** SpeTool W04006, 5 pack - 1/8" downcut, 1/4" shank, 1/2" cut, 2" long. To replace the 3" W04018 as fixed T2: short enough that its tip stays above T1 at the dust shoe pickup. Add to the specs and catalogue when it arrives.
 
 ## Still to check
 
