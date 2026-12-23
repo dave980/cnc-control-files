@@ -72,7 +72,7 @@ backup goes on the To order list.
 | Place | Bit | Collet | Hours | Since | Notes | Tool |
 |---|---|---|---|---|---|---|
 | ATC 1 | SpeTool W04019 | 6 mm | 1.52 |  | Fixed T1. 1.0 h estimated from the Santa tray Board 1 G-code. Moved to a 6 mm collet 2026-12-22 - the 1/4 in collets were too loose |  |
-| ATC 2 | SpeTool W04018 | 6 mm | 0.00 | 2026-12-22 | Fixed T2. Spare from Tray T7 R2; replaced the broken one (see Retired bits). Stick-out about 30 mm from the nut face and never lower than T1, or the tip hits the dust shoe stand at the Z -87.5 pickup |  |
+| ATC 2 | SpeTool W04018 | 6 mm | 0.17 | 2026-12-22 | Fixed T2. Spare from Tray T7 R2; replaced the broken one (see Retired bits). Stick-out about 30 mm from the nut face and never lower than T1, or the tip hits the dust shoe stand at the Z -87.5 pickup |  |
 | ATC 3 | Sharpro SPWS2LXD14116122 | 1/4" | 2.91 |  | Fixed T3. 2.5 h estimated from the Santa tray Board 1 G-code |  |
 | ATC 4 | SpeTool W06006 | 6 mm | 0.00 | 2026-12-22 | T4: depends on the job loadout above. From Tray T13 R5; fell out of its 1/4 in collet, now in a 6 mm collet |  |
 | ATC 5 | Freud 20-104 | 1/4" | 0.23 | 2026-12-16 | T5: depends on the job loadout above. 0.2 h estimated from the Santa tray Board 1 G-code |  |
