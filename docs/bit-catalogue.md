@@ -159,7 +159,7 @@ backup goes on the To order list.
 | Bit | Hours | In service | Retired | Reason | Notes |
 |---|---|---|---|---|---|
 | SpeTool W04018 | 0.01 |  | 2026-12-20 | Broken | Was fixed T2 in ATC 2 |
-| SpeTool W04018 | 0.07 | 2026-12-20 | 2026-12-22 | Broken | Was fixed T2 in ATC 2. Tip hit the dust shoe stand during the shoe pickup after a tool change - stick-out too long for the fixed Z -87.5 pickup |
+| SpeTool W04018 | 0.07 | 2026-12-20 | 2026-12-22 | Broken | Was fixed T2 in ATC 2. Tip hit the dust shoe stand during the shoe pickup after a tool change - the bit dropped in a loose 1/4" collet on the way down |
 
 ## Speeds
 
