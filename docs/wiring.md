@@ -105,14 +105,18 @@ output needs, so no config change is expected.
 
 - Both only pull the signal to GND, so they can stay connected together. Either one triggers `Pn:P`.
 - Green light: powered. Red light: triggered.
-- Size: 6 mm shank 20 mm long, body 33 mm across and 21 mm high, stylus 26 mm below the body. With the body up
+- Size: 6 mm shank 20 mm long, body 33 mm across and 21 mm high, tip 26 mm below the body. With the body up
   against the collet nut, the tip is 47 mm below the nut.
+- Stylus: screws in, so it can be replaced. M2.5 x 0.45 thread 4.5 mm long, 22 mm from the shoulder to the tip,
+  2 mm ball. When finding an edge, the edge is 1 mm (the ball's radius) past the spindle centre.
 - **It fails silent.** Normally open means an unplugged or broken wire looks the same as not touching. Before every
   use, push the tip by hand and check that `Pn:P` comes on and goes off.
 
 ![Probe wiring, from the maker](images/probe-tp05c-wiring.png)
 
 ![Probe dimensions, from the maker](images/probe-tp05c-dimensions.png)
+
+![Stylus dimensions, from the maker](images/probe-tp05c-stylus.png)
 
 ## Emergency stop
 
