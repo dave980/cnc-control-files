@@ -20,7 +20,6 @@ confirmed as cut; **used** = gone.
 
 | ID | Material | Thickness | Size mm | Size in | Status | From | Notes |
 |---|---|---|---|---|---|---|---|
-| SG-005 | Plywood | 19.0 (3/4") | 1150 x 1170 | 45.3 x 46.1 | planned | Under-CNC cabinets, sheet 19.0 mm no. 2 |  |
 | SG-006 | Plywood | 12.0 | 880 x 1620 | 34.6 x 63.8 | in stock | added 2026-12-17 | good 2 sides |
 | SG-007 | Plywood | 19 | 1220 x 1280 | 48.0 x 50.4 | in stock | added 2026-12-17 | good one side |
 | SG-008 | Plywood | 19 | 1130 x 1220 | 44.5 x 48.0 | in stock | added 2026-12-17 | Good 2 Sides |
