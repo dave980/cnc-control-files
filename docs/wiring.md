@@ -93,7 +93,7 @@ on that one.
 
 ## 3D touch probe (T11) - planned, not wired yet
 
-DIYO TP05 series, 5-24 V, 3-wire NPN-NO with a 10k pull-up inside (from the maker's diagram, 2026-12-23). It
+DIYO TP05C, 5-24 V, 3-wire NPN-NO with a 10k pull-up inside (from the maker's diagram, 2026-12-23). It
 shares gpio.48 with the touch plate. That input is optocoupled and already set to `:low`, which is what an NPN-NO
 output needs, so no config change is expected.
 
@@ -105,8 +105,14 @@ output needs, so no config change is expected.
 
 - Both only pull the signal to GND, so they can stay connected together. Either one triggers `Pn:P`.
 - Green light: powered. Red light: triggered.
+- Size: 6 mm shank 20 mm long, body 33 mm across and 21 mm high, stylus 26 mm below the body. With the body up
+  against the collet nut, the tip is 47 mm below the nut.
 - **It fails silent.** Normally open means an unplugged or broken wire looks the same as not touching. Before every
   use, push the tip by hand and check that `Pn:P` comes on and goes off.
+
+![Probe wiring, from the maker](images/probe-tp05c-wiring.png)
+
+![Probe dimensions, from the maker](images/probe-tp05c-dimensions.png)
 
 ## Emergency stop
 
