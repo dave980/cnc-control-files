@@ -33,7 +33,7 @@ bit's row in the Storage table below, so its hours go to that bit wherever it is
 | Tool | Bit | Size |
 |---|---|---|
 | T10 | SpeTool W05004 | 1-1/4" (31.75 mm) surfacing cutter, 2 flutes + 2 scorers, 1/4" shank, 50 mm long. 15000 rpm (estimate) |
-| T11 | 3D touch probe | Arrived 2026-12-23, in Rack 1-6 in a 6 mm collet. Spindle off, always. Not wired or tested yet |
+| T11 | 3D touch probe | Arrived 2026-12-23, in Rack 1-6 in a 6 mm collet. DIYO TP05 series, 5-24 V, 3-wire NPN-NO. Load by hand with `M61 Q11`, never `M6`. Spindle off, always. Not wired or tested yet, see docs/wiring.md |
 
 ## T4 to T6 by job
 
