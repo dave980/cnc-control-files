@@ -12,7 +12,7 @@ red past it). The starting values are rough estimates for hardwood and sheet goo
 melamine wear bits faster. The Cabinet Builder app's
 **Add a new bit** form adds a model to both files. (The old CNC bit catalogue spreadsheet is retired.)
 
-Last updated 2026-12-21.
+Last updated 2026-12-23.
 
 ## Fixed ATC tools (all 1/4" shank)
 
@@ -153,6 +153,10 @@ backup goes on the To order list.
 | Tray T15 R3 | SpeTool M03008 |  |  |  |  |  |
 | Tray T15 R4 | SpeTool M03008 |  |  |  |  |  |
 | Tray T16 R1 | Spetool W04006 | 6 mm | 0 | 2026-12-23 |  |  |
+| Tray T16 R2 | Spetool W04006 | 6 mm | 0 | 2026-12-23 |  |  |
+| Tray T16 R3 | Spetool W04006 | 6 mm | 0 | 2026-12-23 |  |  |
+| Tray T16 R4 | Spetool W04006 | 6 mm | 0 | 2026-12-23 |  |  |
+| Tray T16 R5 | Spetool W04006 | 6 mm | 0 | 2026-12-23 |  |  |
 
 ## Retired bits
 
@@ -180,7 +184,7 @@ backup goes on the To order list.
 ## To order (SpeTool)
 
 - (W06002 90 deg V no longer needed: the Freud 20-104 is the same size.)
-- **On order 2026-12-22:** SpeTool W04006, 5 pack - 1/8" downcut, 1/4" shank, 1/2" cut, 2" long. Keep using the W04018 in ATC 2 until it breaks or wears out, then the W04006 takes over as fixed T2: short enough that its tip stays above T1 at the dust shoe pickup. Add to the specs and catalogue when it arrives.
+- **Arrived 2026-12-23:** SpeTool W04006, 5 pack - 1/8" downcut, 1/4" shank, 1/2" cut, 2" long, in Tray T16 R1 to R5. Keep using the W04018 in ATC 2 until it breaks or wears out, then the W04006 takes over as fixed T2: short enough that its tip stays above T1 at the dust shoe pickup.
 
 ## Still to check
 
