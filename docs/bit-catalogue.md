@@ -33,7 +33,7 @@ bit's row in the Storage table below, so its hours go to that bit wherever it is
 | Tool | Bit | Size |
 |---|---|---|
 | T10 | SpeTool W05004 | 1-1/4" (31.75 mm) surfacing cutter, 2 flutes + 2 scorers, 1/4" shank, 50 mm long. 15000 rpm (estimate) |
-| T11 | 3D touch probe | On order. Spindle off, always |
+| T11 | 3D touch probe | Arrived 2026-12-23, in Rack 1-6 in a 6 mm collet. Spindle off, always. Not wired or tested yet |
 
 ## T4 to T6 by job
 
@@ -82,7 +82,7 @@ backup goes on the To order list.
 | Rack 1-3 | SpeTool W04024 | 1/4" | 0 | 2026-12-21 |  |  |
 | Rack 1-4 |  |  |  |  |  |  |
 | Rack 1-5 |  |  |  |  |  |  |
-| Rack 1-6 |  |  |  |  |  |  |
+| Rack 1-6 | 3D touch probe | 6 mm |  | 2026-12-23 | Spindle off, always. Not a cutter, so no hours | T11 |
 | Rack 2-1 | Spetool W06017 | 1/4" | 0 | 2026-12-21 |  |  |
 | Rack 2-2 |  |  |  |  |  |  |
 | Rack 2-3 |  |  |  |  |  |  |
