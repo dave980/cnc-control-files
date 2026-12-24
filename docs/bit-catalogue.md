@@ -80,7 +80,7 @@ backup goes on the To order list.
 | Rack 1-1 | SpeTool W05004 |  | 2.54 |  | Loaded by hand for planing, see docs/surfacing.md | T10 |
 | Rack 1-2 | Whiteside 1404 | 1/4" | 0 | 2026-12-21 |  |  |
 | Rack 1-3 | SpeTool W04024 | 1/4" | 0 | 2026-12-21 |  |  |
-| Rack 1-4 |  |  |  |  |  |  |
+| Rack 1-4 | SpeTool W02003 | 6 mm | 0 | 2026-12-24 |  |  |
 | Rack 1-5 |  |  |  |  |  |  |
 | Rack 1-6 | 3D touch probe | 6 mm |  | 2026-12-23 | Spindle off, always. Not a cutter, so no hours | T11 |
 | Rack 2-1 | Spetool W06017 | 1/4" | 0 | 2026-12-21 |  |  |
