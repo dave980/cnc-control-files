@@ -181,10 +181,11 @@ backup goes on the To order list.
 - Freud 20-104 90 deg V-grooving bit, 1/2" (12.7 mm) diameter, 1/4" shank (arriving 2026-12-16). Takes the place of the SpeTool W06002 on the to-order list: a straight 5 mm plunge cuts the 10 mm confirmat countersink.
 - Workkyma 90 deg V-groove / chamfer bit, 2-pack: 1/4" (6.35 mm) diameter, 2 flutes, 1/4" shank, 43 mm long, non-stick coating (arrived 2026-12-14). Good for chamfers and small V grooves. Its cone is only 6.35 mm across, so a plunge can't make the 10 mm confirmat countersink; it would need a profile on a 4 mm circle at 3 mm deep. Use the Freud for countersinks.
 
-## To order (SpeTool)
+## To order
 
 - (W06002 90 deg V no longer needed: the Freud 20-104 is the same size.)
 - **Arrived 2026-12-23:** SpeTool W04006, 5 pack - 1/8" downcut, 1/4" shank, 1/2" cut, 2" long, in Tray T16 R1 to R5. Keep using the W04018 in ATC 2 until it breaks or wears out, then the W04006 takes over as fixed T2: short enough that its tip stays above T1 at the dust shoe pickup.
+- **On order 2026-12-23:** spare stylus tips for the 3D touch probe (T11, TP05C) - M2.5 x 0.45 thread 4.5 mm long, 22 mm long, 2 mm ball. 1 due 2026-12-29, 10 more in January 2027. Record where they are kept when they arrive.
 
 ## Still to check
 
