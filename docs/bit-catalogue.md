@@ -152,6 +152,7 @@ backup goes on the To order list.
 | Tray T15 R2 | SpeTool M03008 |  |  |  |  |  |
 | Tray T15 R3 | SpeTool M03008 |  |  |  |  |  |
 | Tray T15 R4 | SpeTool M03008 |  |  |  |  |  |
+| Tray T16 R1 | Spetool W04006 | 6 mm | 0 | 2026-12-23 |  |  |
 
 ## Retired bits
 
