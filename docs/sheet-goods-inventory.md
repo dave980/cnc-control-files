@@ -20,7 +20,6 @@ confirmed as cut; **used** = gone.
 
 | ID | Material | Thickness | Size mm | Size in | Status | From | Notes |
 |---|---|---|---|---|---|---|---|
-| SG-001 | Laminated birch board (Alexandria Moulding) | 19.05 (3/4") | 508 x 537 | 20 x 21.1 | in stock | Santa trays, Board 2 (Noah), Dec 2026 | Freed by the cross-cut at work Y -374. |
 | SG-002 | Plywood | 12.7 (1/2") | 1150 x 1279 | 45.3 x 50.3 | planned | Under-CNC cabinets, sheet 12.7 mm no. 2 | The second 1/2" sheet holds only 2 drawer bottoms. |
 | SG-003 | Plywood | 15.9 (5/8") | 1150 x 606 | 45.3 x 23.9 | planned | Under-CNC cabinets, sheet 15.9 mm no. 1 |  |
 | SG-004 | Plywood | 19.0 (3/4") | 1150 x 360 | 45.3 x 14.2 | planned | Under-CNC cabinets, sheet 19.0 mm no. 1 |  |
@@ -33,6 +32,7 @@ confirmed as cut; **used** = gone.
 
 | ID | Used for | Date |
 |---|---|---|
+| SG-001 | noah christmas tray (Laminated birch board (Alexandria Moulding), 19.05 (3/4"), 508 x 537 mm) | 2026-12-23 |
 
 ## Using a piece on the machine
 
