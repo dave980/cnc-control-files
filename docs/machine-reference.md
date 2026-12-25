@@ -70,7 +70,7 @@ The full list of bits and the ATC pocket for each is in `docs/bit-catalogue.md`.
 | Bit T1 | SpeTool W04004, 1/4" (6.35 mm) 2-flute **down-cut**, 1" cut length. Maximum practical depth is about 24 mm. |
 | Spindle | 18000 rpm, started with `M3 S18000` then `G4 P3`. |
 | MDF profiling | Feed **2500** mm/min, plunge **600** mm/min, about 2.7 to 3 mm per pass. |
-| 3D touch probe (T99) | DIYO TP05C, 6 mm shank, 67 mm overall, tip 47 mm below the nut with the body against it, body 33 mm across, 2 mm ball (allow its 1 mm radius when finding edges). Hand-loaded with `M61 Q99`, never `M6`. **Never start the spindle with it fitted.** Uses gpio.48, plugged in instead of the touch plate. Wired and working 2026-12-24; push the tip by hand and check `Pn:P` before every use. See `docs/wiring.md`. |
+| 3D touch probe (T99) | DIYO TP05C, 6 mm shank, 67 mm overall, tip 47 mm below the nut with the body against it, body 33 mm across, 2 mm ball (allow its 1 mm radius when finding edges). Hand-loaded with `M61 Q99`, never `M6`. **Never start the spindle with it fitted.** `tc.nc`, the dust shoe macros and `measuretool.nc` raise an alarm and refuse to move while T99 is loaded; an `M3` is not blocked. Uses gpio.48, plugged in instead of the touch plate. Wired and working 2026-12-24; push the tip by hand and check `Pn:P` before every use. See `docs/wiring.md`. |
 | Bores and holes | 1 mm per helix turn at F1000. **Holes cut about 0.22 mm under the programmed size in MDF.** Program a 10.30 mm hole for 10.08 actual, or 10.45 for 10.23. |
 | Rapids and clearance | **Z10** over the sheet. Any pin or dowel top must sit **below 10 mm** above the sheet. |
 | Mould MDF | Nominal 15.9 mm; the current mould sheets measure **16.0 mm**. **Measure each sheet.** |

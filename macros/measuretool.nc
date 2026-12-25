@@ -1,4 +1,7 @@
-o1000 if [#<_current_tool> GT 0]
+o1000 if [#<_current_tool> EQ 99]
+    (print, STOP: the 3D probe is T99. Take it out, then send M61 Q0.)
+    $Alarm/Send=3
+o1000 elseif [#<_current_tool> GT 0]
     M5
     o1100 if [#<_metric> EQ 0]
         #<_rc_return_units> = 20

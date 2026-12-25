@@ -1,6 +1,10 @@
 o1000 if [#<_current_tool> LT 0]
     (print, Current tool not initialized. Tool change aborted.)
     $Alarm/Send=3
+o1000 elseif [[#<_current_tool> EQ 99] OR [#<_selected_tool> EQ 99]]
+    (The probe would hit the dust shoe stand or be pushed onto the setter)
+    (print, STOP: the 3D probe is T99. Take it out, then send M61 Q0.)
+    $Alarm/Send=3
 o1000 else
     (The selected tool may already be loaded -- M61 says so after a restart.)
     (Skip the magazine in that case, but still measure it on the setter:)

@@ -1,7 +1,11 @@
 (dustshoe_unload.nc -- park the magnetic dust shoe in its stand)
 (All moves are G53 machine coordinates. Machine Z0 is the ceiling.)
 (Positions match the dust shoe block in tc.nc -- change both together.)
-
+(The probe would hit the stand, so refuse to move with T99 in)
+o90 if [#<_current_tool> EQ 99]
+    (print, STOP: the 3D probe is T99. Take it out, then send M61 Q0.)
+    $Alarm/Send=3
+o90 else
 #<ds_park_x>   = -1210.000     (XY where the shoe sits fully home in the stand)
 #<ds_park_y>   = -610.000
 #<ds_clear_x>  = -1210.000     (XY in line with the stand rails, shoe fully clear of them)
@@ -42,3 +46,4 @@ G53 G90 G0 Z0.000
 G53 G90 G0 X[#<ds_start_x>] Y[#<ds_start_y>]
 (print, Dust shoe parked.)
 G[#<ds_units>]
+o90 endif

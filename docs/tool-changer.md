@@ -303,6 +303,7 @@ in motion", which is misleading — nothing reset and no position was lost.
 | Message | Meaning | Fix |
 |---|---|---|
 | Current tool not initialized | `current_tool` is −1 after a restart | `$X`, `M61 Q<n>`, retry |
+| STOP: the 3D probe is T99 | The probe is loaded, or T99 was asked for. The whole job stops before anything moves | `$X`, take the probe out, `M61 Q0`, dust shoe load macro, then run the job again |
 | IR beam obstructed | Something in the beam at the start | Clear the magazine |
 | Failed unload at zone 1 | Tool still on the spindle after unloading | Remove by hand, cycle start |
 | Failed load at zone 1 | No tool detected after loading | Thread by hand, cycle start |
