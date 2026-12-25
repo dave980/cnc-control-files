@@ -39,6 +39,7 @@ $files = @(
     (Join-Path $repo 'macros\zprobe.nc'),
     (Join-Path $repo 'macros\heightcheck.nc'),
     (Join-Path $repo 'macros\boardthickness.nc'),
+    (Join-Path $repo 'macros\boardthickness_plate.nc'),
     (Join-Path $repo 'webui\bittimer.html'),
     (Join-Path $repo 'webui\errorlog.html')
 )

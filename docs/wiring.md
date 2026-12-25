@@ -91,7 +91,7 @@ closed-loop feedback.
 The other half carries SPNDL and TOOL CHNG — the 5-wire magazine harness lands
 on that one.
 
-## 3D touch probe (T11) - wired 2026-12-24
+## 3D touch probe (T99) - wired 2026-12-24
 
 DIYO TP05C, 5-24 V, 3-wire NPN-NO with a 10k pull-up inside (from the maker's diagram, 2026-12-23). It
 uses gpio.48, the touch plate's input. That input is optocoupled and already set to `:low`, which is what an NPN-NO

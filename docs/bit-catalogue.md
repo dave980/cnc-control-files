@@ -33,7 +33,7 @@ bit's row in the Storage table below, so its hours go to that bit wherever it is
 | Tool | Bit | Size |
 |---|---|---|
 | T10 | SpeTool W05004 | 1-1/4" (31.75 mm) surfacing cutter, 2 flutes + 2 scorers, 1/4" shank, 50 mm long. 15000 rpm (estimate) |
-| T11 | 3D touch probe | Arrived 2026-12-23, in Rack 1-6 in a 6 mm collet. DIYO TP05C, 5-24 V, 3-wire NPN-NO. 6 mm shank 20 mm long, body 33 mm across and 21 mm high, tip 26 mm below the body (67 mm overall), 2 mm ball. Load by hand with `M61 Q11`, never `M6`. Spindle off, always. Wired and working 2026-12-24, see docs/wiring.md |
+| T99 | 3D touch probe | Number kept for the probe alone, never use it for a bit (Dave, 2026-12-24). Arrived 2026-12-23, in Rack 1-6 in a 6 mm collet. DIYO TP05C, 5-24 V, 3-wire NPN-NO. 6 mm shank 20 mm long, body 33 mm across and 21 mm high, tip 26 mm below the body (67 mm overall), 2 mm ball. Load by hand with `M61 Q99`, never `M6`. Spindle off, always. Wired and working 2026-12-24, see docs/wiring.md |
 
 ## T4 to T6 by job
 
@@ -82,7 +82,7 @@ backup goes on the To order list.
 | Rack 1-3 | SpeTool W04024 | 1/4" | 0 | 2026-12-21 |  |  |
 | Rack 1-4 | SpeTool W02003 | 6 mm | 0 | 2026-12-24 |  |  |
 | Rack 1-5 |  |  |  |  |  |  |
-| Rack 1-6 | 3D touch probe | 6 mm |  | 2026-12-23 | Spindle off, always. Not a cutter, so no hours | T11 |
+| Rack 1-6 | 3D touch probe | 6 mm |  | 2026-12-23 | Spindle off, always. Not a cutter, so no hours | T99 |
 | Rack 2-1 | Spetool W06017 | 1/4" | 0 | 2026-12-21 |  |  |
 | Rack 2-2 |  |  |  |  |  |  |
 | Rack 2-3 |  |  |  |  |  |  |
@@ -185,7 +185,7 @@ backup goes on the To order list.
 
 - (W06002 90 deg V no longer needed: the Freud 20-104 is the same size.)
 - **Arrived 2026-12-23:** SpeTool W04006, 5 pack - 1/8" downcut, 1/4" shank, 1/2" cut, 2" long, in Tray T16 R1 to R5. Keep using the W04018 in ATC 2 until it breaks or wears out, then the W04006 takes over as fixed T2: short enough that its tip stays above T1 at the dust shoe pickup.
-- **On order 2026-12-23:** spare stylus tips for the 3D touch probe (T11, TP05C) - M2.5 x 0.45 thread 4.5 mm long, 22 mm long, 2 mm ball. 1 due 2026-12-29, 10 more in January 2027. Record where they are kept when they arrive.
+- **On order 2026-12-23:** spare stylus tips for the 3D touch probe (T99, TP05C) - M2.5 x 0.45 thread 4.5 mm long, 22 mm long, 2 mm ball. 1 due 2026-12-29, 10 more in January 2027. Record where they are kept when they arrive.
 
 ## Still to check
 

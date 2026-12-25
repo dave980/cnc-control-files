@@ -32,7 +32,7 @@ ATC_X = -1145.0                     # keep the cutter's edge right of this
 FENCE_H = 19.25                     # fence face is at X0
 STOP_X, STOP_Y, STOP_R = -350.0, -8.0, 6.5
 
-PROBE_TOOL = 11
+PROBE_TOOL = 99
 
 # Where files go unless a full path is given
 SAVE_DIR = os.path.join(os.path.expanduser("~"), "Documents")

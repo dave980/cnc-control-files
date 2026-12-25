@@ -43,7 +43,8 @@ macros/tc.nc                    M6 tool change
 macros/measuretool.nc           macro0 — measure current tool
 macros/findzposition.nc         macro1 — find IR beam Z position
 macros/heightcheck.nc           WebUI button "Height Check": map how flat a board is with the 3D touch probe
-macros/boardthickness.nc        WebUI button "Board Thickness": two touches with the 3D touch probe, board then spoilboard
+macros/boardthickness.nc        WebUI button "Board Thickness Auto": one press with the 3D touch probe
+macros/boardthickness_plate.nc  WebUI button "Board Thickness Plate": two presses with the clip-on touch plate
 docs/wiring.md                  pin assignments and the reasoning behind them
 docs/vfd-yl620a.md              VFD parameters and speed calibration
 docs/tool-changer.md            ATC coordinates, sequence, recovery

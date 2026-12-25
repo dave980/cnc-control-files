@@ -68,7 +68,7 @@ o200 if [#<hc_ok> EQ 1]
         #<hc_ok> = 0
     o210 else
         (print, Probe is working. Hands clear.)
-        M61 Q11
+        M61 Q99
         G4 P3
         G53 G0 Z[#<hc_top>]
         #<hc_run> = 1

@@ -73,12 +73,18 @@ board size. **Tested in a simulator only, not yet run on the machine (2026-12-24
 Moves between points stop if the tip bumps something. After the first point it only goes 5 mm below the lowest spot
 found so far. It does not set Z0. The settings are at the top of the file.
 
-## Board thickness macro
+## Board thickness macros
 
-`macros/boardthickness.nc`, WebUI command `$LocalFS/Run=boardthickness.nc`. Two presses with the 3D probe, jogging in
-between: touch 1 on the board (tap the tip when asked), touch 2 on the bare spoilboard right beside it. It prints the
-thickness in mm and inches. Keep touch 2 close, because the spoilboard varies by about 3.4 mm. It does not set Z0.
-**Tested in a simulator only, not yet run on the machine (2026-12-24).**
+**Tested in a simulator only, not yet run on the machine (2026-12-24).** Neither sets Z0. The spoilboard varies by about
+3.4 mm, so both measure right beside the board.
+
+**3D probe, one press:** `$LocalFS/Run=boardthickness.nc`. Tip over the board, 10 mm in from its left edge and 5 to
+10 mm above it. Tap the tip when asked. It touches the board, moves 40 mm left, touches the spoilboard, prints the
+thickness and goes back over the board at the top of Z. Keep that strip clear of clamps. Boards up to 40 mm thick.
+
+**Clip-on touch plate, two presses:** `$LocalFS/Run=boardthickness_plate.nc`. Clip on the bit, bit 5 to 10 mm above the
+board. Press, touch the plate to the bit when asked, lay it on the board, press Resume. Then put the plate on the bare
+spoilboard beside the board, jog the bit 5 to 10 mm above it and press again. The plate's thickness cancels out.
 
 ## Height check with the 3D probe, as a file
 

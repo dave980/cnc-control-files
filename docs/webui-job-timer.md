@@ -46,7 +46,7 @@ It reads the status reports the WebUI already gets from FluidNC. It sends two re
 
 | What | How it's detected |
 |---|---|
-| Job start | The status shows `SD:` with a file that isn't one of the macros (`tc.nc`, `measuretool.nc`, `findzposition.nc`, the dust shoe macros, `zprobe.nc`, `heightcheck.nc`, `boardthickness.nc`). |
+| Job start | The status shows `SD:` with a file that isn't one of the macros (`tc.nc`, `measuretool.nc`, `findzposition.nc`, the dust shoe macros, `zprobe.nc`, `heightcheck.nc`, `boardthickness.nc`, `boardthickness_plate.nc`). |
 | Job end | The `SD:` field is gone from two status reports in a row. Marked **done** if it had reached 99 %+, **alarm** if the machine is in Alarm, otherwise **stopped**. |
 | Tool change | `tc.nc` or `measuretool.nc` is the running file, **or** the spindle is at machine X −1195 or further left (magazine, setter and dust shoe stand). Jobs never cut out there (machine reference, section 8). |
 | Current tool | The `T` in the `$G` reply, read at job start and after each tool change. |
@@ -60,7 +60,7 @@ Jobs streamed from a sender on the PC don't show `SD:`. Use **Setup → Start ti
 
 T1 to T3 are the fixed tools from `docs/bit-catalogue.md`. For T4 to T6, pick the loadout in **Setup** (Signs, Cabinets, 3D carving, Bowls and trays, Plastics and acrylic, Aluminum) before the job. Any name can be typed over in the Setup table. Totals are kept **by bit name**, not tool number, so a bit's hours follow it between loadouts. **When the catalogue changes, update the `FIXED` and `LOADOUTS` lists at the top of the script too.**
 
-**Hand-loaded tools** have numbers above 6: T10 is the W05004 surfacing cutter, T11 the 3D probe. The job sets the number with `M61`. The app adds the hours to the bit that has that number in the **Tool** column of the catalogue's Storage table, wherever it is kept: hours are tracked by bit, not by tool number.
+**Hand-loaded tools** have numbers above 6: T10 is the W05004 surfacing cutter, T99 the 3D probe. The job sets the number with `M61`. The app adds the hours to the bit that has that number in the **Tool** column of the catalogue's Storage table, wherever it is kept: hours are tracked by bit, not by tool number.
 
 ## Limits
 
