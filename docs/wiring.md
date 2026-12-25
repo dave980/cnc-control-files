@@ -100,14 +100,15 @@ output needs, so the config did not change. Dave reported it working on 2026-12-
 The gpio.48 cable ends in a green 4-pin screw-terminal connector by the spindle. **Either the probe or the touch
 plate is plugged into it, never both.**
 
-| Harness wire | Probe cable | Touch plate plug (2-pin) |
-|---|---|---|
-| Yellow, signal | Yellow, OUT | Red, plate |
-| Black, GND | Black, GND | Black, clip |
-| Red, Vcc 5 V | Red, VCC | not used |
+| Position | Harness wire | Probe plug (4-pin) | Touch plate plug (2-pin) |
+|---|---|---|---|
+| 1 | Red, Vcc 5 V | Red, VCC | not used |
+| 2 | empty | empty | not used |
+| 3 | Black, GND | Black, GND | Black, clip |
+| 4 | Yellow, signal | Yellow, OUT | Red, plate |
 
-- The touch plate's plug is only 2 wide. It goes on the yellow and black end; one position over could put 5 V on
-  the plate or clip.
+- The probe's plug fills all 4 positions, so it can't go in shifted. The touch plate's 2-pin plug goes on the
+  black and yellow end. The empty position 2 keeps 5 V away from it: one position over, the plate just doesn't work.
 - The probe's cable has a USB-C plug at the probe end, but it is not USB. Never plug it into a charger or computer.
 - The connector carries live 5 V, the same supply as the limit switches and tool changer sensors. Don't let it hang
   loose against metal.
