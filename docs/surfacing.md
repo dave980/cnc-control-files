@@ -56,7 +56,24 @@ to be taken out by hand, rather than pushing it into a pocket.
 
 After turning or replacing the inserts, open the W05004's slot on the app's Bits tab and press Worn out, so its hours start again (it keeps T10).
 
-## Height check with the 3D probe
+## Height check macro (the easy way)
+
+`macros/heightcheck.nc`, run from a WebUI button with the command `$LocalFS/Run=heightcheck.nc`. It works for any
+board size. **Tested in a simulator only, not yet run on the machine (2026-12-24).**
+
+1. Home, park the bottom dust shoe, fit and plug in the 3D probe. Clamps lower than the board top.
+2. Tip over one corner of the board: set X0 Y0.
+3. Jog to the opposite corner, tip 5 to 10 mm above the board, and run the macro.
+4. It prints the board size it worked out and pauses. If that is right, press Resume and tap the tip by hand within
+   15 seconds. No tap seen, it stops: that is the check for an unplugged or broken probe.
+5. It probes a grid (points up to 100 mm apart, 10 mm in from the edges), prints the high-to-low difference and where
+   the high and low spots are, and parks over the highest one.
+6. Swap to the cutter and set Z0 with the touch plate right there. X0 Y0 carries over.
+
+Moves between points stop if the tip bumps something. After the first point it only goes 5 mm below the lowest spot
+found so far. It does not set Z0. The settings are at the top of the file.
+
+## Height check with the 3D probe, as a file
 
 **Not yet run on the machine.** Test the probe's trigger by hand with a short G38.2 before the first run.
 
