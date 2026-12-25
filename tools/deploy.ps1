@@ -38,6 +38,7 @@ $files = @(
     (Join-Path $repo 'macros\dustshoe_load.nc'),
     (Join-Path $repo 'macros\zprobe.nc'),
     (Join-Path $repo 'macros\heightcheck.nc'),
+    (Join-Path $repo 'macros\boardthickness.nc'),
     (Join-Path $repo 'webui\bittimer.html'),
     (Join-Path $repo 'webui\errorlog.html')
 )

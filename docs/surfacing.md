@@ -73,6 +73,13 @@ board size. **Tested in a simulator only, not yet run on the machine (2026-12-24
 Moves between points stop if the tip bumps something. After the first point it only goes 5 mm below the lowest spot
 found so far. It does not set Z0. The settings are at the top of the file.
 
+## Board thickness macro
+
+`macros/boardthickness.nc`, WebUI command `$LocalFS/Run=boardthickness.nc`. Two presses with the 3D probe, jogging in
+between: touch 1 on the board (tap the tip when asked), touch 2 on the bare spoilboard right beside it. It prints the
+thickness in mm and inches. Keep touch 2 close, because the spoilboard varies by about 3.4 mm. It does not set Z0.
+**Tested in a simulator only, not yet run on the machine (2026-12-24).**
+
 ## Height check with the 3D probe, as a file
 
 **Not yet run on the machine.** Test the probe's trigger by hand with a short G38.2 before the first run.

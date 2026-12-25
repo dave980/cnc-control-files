@@ -46,7 +46,7 @@ It reads the status reports the WebUI already gets from FluidNC. It sends two re
 
 | What | How it's detected |
 |---|---|
-| Job start | The status shows `SD:` with a file that isn't one of the macros (`tc.nc`, `measuretool.nc`, `findzposition.nc`, the dust shoe macros, `zprobe.nc`, `heightcheck.nc`). |
+| Job start | The status shows `SD:` with a file that isn't one of the macros (`tc.nc`, `measuretool.nc`, `findzposition.nc`, the dust shoe macros, `zprobe.nc`, `heightcheck.nc`, `boardthickness.nc`). |
 | Job end | The `SD:` field is gone from two status reports in a row. Marked **done** if it had reached 99 %+, **alarm** if the machine is in Alarm, otherwise **stopped**. |
 | Tool change | `tc.nc` or `measuretool.nc` is the running file, **or** the spindle is at machine X −1195 or further left (magazine, setter and dust shoe stand). Jobs never cut out there (machine reference, section 8). |
 | Current tool | The `T` in the `$G` reply, read at job start and after each tool change. |
