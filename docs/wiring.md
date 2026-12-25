@@ -91,19 +91,28 @@ closed-loop feedback.
 The other half carries SPNDL and TOOL CHNG — the 5-wire magazine harness lands
 on that one.
 
-## 3D touch probe (T11) - planned, not wired yet
+## 3D touch probe (T11) - wired 2026-12-24
 
 DIYO TP05C, 5-24 V, 3-wire NPN-NO with a 10k pull-up inside (from the maker's diagram, 2026-12-23). It
-shares gpio.48 with the touch plate. That input is optocoupled and already set to `:low`, which is what an NPN-NO
-output needs, so no config change is expected.
+uses gpio.48, the touch plate's input. That input is optocoupled and already set to `:low`, which is what an NPN-NO
+output needs, so the config did not change. Dave reported it working on 2026-12-24.
 
-| Probe wire | gpio.48 connector |
-|---|---|
-| Red, VCC | Vcc |
-| Yellow, OUT | signal, with the touch plate's plate wire |
-| Black, GND | GND, with the touch plate's clip wire |
+The gpio.48 cable ends in a green 4-pin screw-terminal connector by the spindle. **Either the probe or the touch
+plate is plugged into it, never both.**
 
-- Both only pull the signal to GND, so they can stay connected together. Either one triggers `Pn:P`.
+| Harness wire | Probe cable | Touch plate plug (2-pin) |
+|---|---|---|
+| Yellow, signal | Yellow, OUT | Red, plate |
+| Black, GND | Black, GND | Black, clip |
+| Red, Vcc 5 V | Red, VCC | not used |
+
+- The touch plate's plug is only 2 wide. It goes on the yellow and black end; one position over could put 5 V on
+  the plate or clip.
+- The probe's cable has a USB-C plug at the probe end, but it is not USB. Never plug it into a charger or computer.
+- The connector carries live 5 V, the same supply as the limit switches and tool changer sensors. Don't let it hang
+  loose against metal.
+- Park the bottom dust shoe before fitting the probe, and take the probe out before picking the shoe up.
+- The probe's cable needs slack for the full 115 mm of Z travel.
 - Green light: powered. Red light: triggered.
 - Size: 6 mm shank 20 mm long, body 33 mm across and 21 mm high, tip 26 mm below the body. With the body up
   against the collet nut, the tip is 47 mm below the nut.
@@ -172,7 +181,7 @@ the contiguous 36-42 range it looks like — 48, 47 and 3 sit on the end.
 | gpio.38 | IR beam |
 | gpio.37 | CL57T ALM, four ganged (`control: fault_pin`) |
 | gpio.36 | tool setter (`probe: toolsetter_pin`) |
-| gpio.48 | V1 Engineering touch plate (`probe: pin`) — plate to signal, clip to GND |
+| gpio.48 | V1 Engineering touch plate (`probe: pin`) — plate to signal, clip to GND — or the 3D touch probe, whichever is plugged in |
 | gpio.47 | E-stop, 48 V supply DC OK contact (`control: estop_pin`) |
 | **gpio.3** | **free, but see below** |
 
