@@ -41,7 +41,6 @@ FILES=(
     "${REPO}/macros/dustshoe_unload.nc"
     "${REPO}/macros/dustshoe_load.nc"
     "${REPO}/macros/zprobe.nc"
-    "${REPO}/macros/probe_point6.nc"
     "${REPO}/macros/heightcheck.nc"
     "${REPO}/webui/bittimer.html"
     "${REPO}/webui/errorlog.html"
