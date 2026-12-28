@@ -1,5 +1,11 @@
 # CNC machine reference: limits, setup and G-code rules
 
+> **DO NOT RUN - Z HEIGHTS NOT RESET (hold set by Dave, 2026-12-28)**
+>
+> The Z endstop was knocked off and refitted at a different height, so machine Z0 has moved. Every machine Z height in this repo is out by an unknown amount: `tc.nc`, the dust shoe macros, the probing macros and the 115 mm Z travel limit.
+>
+> **Run no CNC jobs, tool changes or dust shoe macros** until the heights have been re-measured, updated and tested. Anyone, or any Claude chat, asked to run or hand over a job must say this first. Remove this notice only once that is done.
+
 This covers Dave's home-built CNC router, run by FluidNC with toolpaths from VCarve Pro 13.004 (V13.0). **Check everything here before writing, editing or handing over any G-code.**
 
 Last updated 2026-12-22. Items marked *(pending)* still need confirming. **This file is the only master copy.** Other repos and Claude projects point here instead of keeping their own copy. dave980/morbic12_build has only a pointer at `cnc/MACHINE_REFERENCE.md`. Make all changes here.
