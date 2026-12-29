@@ -26,7 +26,7 @@ same columns) so the app can read them.
 | Electricity | 0.15 $/kWh | Ontario, all in |
 | Machine wear | 1 $/h | Bits, spoilboard and upkeep, per hour of cutting |
 | Machine time factor | 1 | Times the G-code estimate; set it from the Job Timer real times |
-| Job setup | 20 min | A job (each export, or each cabinet when priced on its own): home, check the bits in the tool changer, load the files, dry run |
+| Job setup | 10 min | A job (each export, or each cabinet when priced on its own): home, check the bits in the tool changer, load the files, dry run |
 | Sheet handling | 10 min | A sheet: load, square, zero, height map, unload (half for a flipped part) |
 | Tool change | 1.5 min | Dust shoe off and on |
 | Pause | 3 min | Offcut screws |
