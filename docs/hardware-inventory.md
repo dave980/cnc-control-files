@@ -34,7 +34,7 @@ same columns) so the app can read them.
 | Assembly per drawer | 0.25 h | Box, slides, front and pull |
 | Assembly per door | 0.17 h | Hinges, plates, hanging and adjusting |
 | Assembly per front | 0.25 h | Doors and drawer fronts made on their own |
-| Edge hole by hand | 0.5 min | Each edge pilot drilled at assembly |
+| Edge hole by hand | 0.25 min | Each edge pilot drilled at assembly |
 
 ## Full sheets
 
