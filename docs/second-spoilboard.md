@@ -22,7 +22,8 @@ fence height, pin lengths, height map no longer needed for through-cuts) and `FE
    (a 5/16 in drill shank) held to the end stop post. That puts the back edge at Y-22.4. Clamp it at the edges,
    clamps lower than 10 mm.
 3. **Job B** (`jobs/spoilboard/second_board_B.nc`): the dowel holes through, clearance holes for the insert R
-   pin (12 mm) and the R2 dowel, and 16 screw holes with 12 mm counterbores. T1. Z0 with the touch plate on the
+   pin (12 mm) and the R2 dowel, the two **standard-sheet pin holes P1 (X-300 Y-287) and P2 (X-914 Y-287)**
+   (10.30 programmed, 12 mm deep after planing, for a 10 mm pin), and 16 screw holes with 12 mm counterbores. T1. Z0 with the touch plate on the
    new board at X-25.8 Y-287, over insert R. The R hole stops 0.2 mm into the old board (brass 0.5 to 1 mm
    down); the others go 1.5 mm in.
 4. Tap in the two **locating dowels** (10 mm x 25 mm: 15 mm in the old board, top about 5 mm below the planed
@@ -40,3 +41,15 @@ the repo are for 19.05 mm. The new board follows the old board's shape until it 
 start and depth come from `data/spoilboard_heightmap.csv`, relative to the Z0 spot. The counterbores end
 7.5 mm below the planed top: 3 mm for later re-planing plus a 4.5 mm head. Both files pass `check_gcode.py`.
 Run times: job A about 1 min, job B about 8.5 min.
+
+## Standard sheet pins (added 2026-12-29)
+
+The cabinets repo's standard full-width sheet (4 base sides with their back edges on the factory edges, and
+2 bottoms) fills the sheet, so hole H can't land in waste at X-25.8 or X-690. Instead hole H after tile 1 is
+drilled at **X-300 Y-1100**, through one of the bottoms, and the sheet goes on pin **P1**; after tile 2 it is
+drilled at **X-914 Y-1100**, through the other bottom, and the sheet goes on pin **P2**. The G-code says which
+pin at the top of each tile 2 and tile 3 file. Ordinary jobs still use insert R (X-25.8).
+
+**Open question:** the new board is 1140 mm wide (X0 to X-1140) and a full-width sheet is 1219 mm, so it hangs
+about 79 mm past the board, over where the magazine, tool setter and shoe stand sit on the old board. Full-width
+jobs need those clear of the sheet (or lower than the new board's top).

@@ -9,7 +9,8 @@ Job A, old board, before the new board goes on:
     two 10 mm locating dowel holes, 15 mm deep.
 Job B, new board, laid in place and clamped at its edges:
     the two dowel holes through, clearance holes for the insert R pin and
-    the R2 dowel, and 16 counterbored screw holes.
+    the R2 dowel, the two standard-sheet pin holes (P1 X-300, P2 X-914, both
+    Y-287), and the counterbored screw holes.
 
 All positions are machine X and Y (G53 style, through G54 with X0 Y0 at
 machine 0 0). Z0 is set with the touch plate at one spot per job; the
@@ -35,11 +36,17 @@ SAFE = 10.0                                  # above Z0
 
 R_PIN = (-25.8, -287.0)                      # insert R, pin centre
 R2 = (-690.0, -287.0)
+# Standard-sheet pins (cabinets repo, standard full-width sheet): hole H after tile 1 is drilled at
+# X-300 Y-1100 and goes on P1; after tile 2 at X-914 Y-1100 and goes on P2. Plain blind holes in the
+# new board for a 10 mm pin, PIN_DEPTH below the planed top.
+P1, P2 = (-300.0, -287.0), (-914.0, -287.0)
+PIN_DEPTH = 12.0
 DOWELS = [(-50.0, -615.0), (-1100.0, -615.0)]
 SCREW_X = [-50.0, -400.0, -750.0, -1100.0]
 SCREW_Y = [-60.0, -430.0, -800.0, -1140.0]
 AVOID = [(R_PIN, 30), (R2, 25), ((-25.8, -1100.0), 25), ((-690.0, -1100.0), 25),
-         ((-350.0, -8.0), 25)] + [(d, 40) for d in DOWELS]
+         ((-350.0, -8.0), 25), (P1, 30), (P2, 30), ((P1[0], -1100.0), 25), ((P2[0], -1100.0), 25)] + \
+    [(d, 40) for d in DOWELS]
 
 # Programmed sizes. Holes cut about 0.22 mm under size in MDF.
 D_DOWEL = 10.30        # cuts about 10.08, snug on a 10 mm dowel
@@ -142,7 +149,7 @@ def main():
 
     screws = [(x, y) for x in SCREW_X for y in SCREW_Y
               if all(math.dist((x, y), c) >= d for c, d in AVOID)]
-    for x, y in screws + DOWELS + [R_PIN, R2]:
+    for x, y in screws + DOWELS + [R_PIN, R2, P1, P2]:
         if not (x1 + 20 <= x <= x0 - 20 and y1 + 20 <= y <= y0 - 20):
             sys.exit(f"hole at X{x} Y{y} is too close to the board edge")
 
@@ -182,7 +189,7 @@ def main():
     helix(*R_PIN, D_RPIN, 0.0, -(T + 0.2), B)
     B.append(f"G0 Z{SAFE:.3f}")
 
-    holes = order([("dowel", p) for p in DOWELS] + [("r2", R2)] +
+    holes = order([("dowel", p) for p in DOWELS] + [("r2", R2)] + [("pin", P1), ("pin", P2)] +
                   [("screw", p) for p in screws])
     for kind, (x, y) in holes:
         top = off(x, y, ref_b)
@@ -190,6 +197,9 @@ def main():
             B.append(f"(Screw X{x:g} Y{y:g})")
             helix(x, y, D_CBORE, top, cbore_z, B)
             helix(x, y, D_SCREW, cbore_z, through(x, y), B)
+        elif kind == "pin":
+            B.append(f"(Standard sheet pin X{x:g} Y{y:g} - {PIN_DEPTH:g} mm deep after planing)")
+            helix(x, y, D_DOWEL, top, plane_z - PIN_DEPTH, B)
         elif kind == "dowel":
             B.append(f"(Dowel X{x:g} Y{y:g} - through, old hole below)")
             helix(x, y, D_DOWEL, top, through(x, y), B)
