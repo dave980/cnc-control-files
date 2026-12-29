@@ -37,10 +37,10 @@ same columns) so the app can read them.
 | Key | Item | On hand | Unit | Reorder at | Pack | Pack price | Supplier | Updated | Notes |
 |---|---|---|---|---|---|---|---|---|---|
 | confirmat | Confirmat screw, 7 x 50 mm, countersunk, hex socket (uxcell) | 0 | screws | 0 | 100 | 38.69 | Amazon.ca | 2026-12-28 | uxcell 7x50mm, pack of 100 ($0.39 each) |
+| confirmat_small | Confirmat screw, 5 x 40 mm, countersunk, hex socket (uxcell), for 1/2" drawer boxes | 0 | screws | 0 | 100 | 22.09 | Amazon.ca | 2026-12-28 | uxcell 5x40mm, pack of 100 |
 | slide_screw_euro | Euro screws (system screws), 6.3 x 13 mm, for 5 mm holes | 0 | screws | 0 | 100 | 10.00 | Lee Valley, Richelieu |  | estimate |
 | top_screw | #8 wood screw (length per list) | 0 | screws | 0 | 100 | 9.00 | any hardware store |  | estimate |
 | wall_screw | Cabinet screw, #10 x 3" (washer head) | 0 | screws | 0 | 50 | 25.00 | Home Depot Canada, RONA |  | estimate |
-| glue | Wood glue (PVA), 500 ml bottle | 0 | bottles | 0 | 1 | 10.00 | any hardware store |  | estimate |
 | slide_pair | Drawer slides, side mount, 3-fold ball bearing, full extension, soft close, 20", 100 lb (pair) | 0 | pairs | 0 | 6 | 69.99 | Amazon.ca | 2026-12-14 | Amazon.ca 2026-12-14, 6 pairs |
 | slide_pair_heavy | Heavy-duty drawer slides, side mount, full extension, 200 lb, 20" (pair) | 0 | pairs | 0 | 1 | 52.60 | Lee Valley, cabinetparts.com | 2026-12-14 | Lee Valley 2026-12-14, 20" pair ($44.65 each for 5 or more) |
 | hinge_generic | Chibery frameless soft-close hinge, 110 deg, full overlay, clip-on plate and screws included | 0 | hinges | 0 | 50 | 90.93 | Amazon.ca | 2026-12-28 | 50-pack, $1.82 each (the 20-pack is $52.99) |
