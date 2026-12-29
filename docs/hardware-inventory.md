@@ -25,8 +25,8 @@ same columns) so the app can read them.
 | Plywood | 3/4 | 4 x 8 | 0 | 0 | 74.98 | Home Depot Collingwood | 2026-12-28 | HDG sanded birch, SKU 1001860350, aisle 16 bay 016; 10% off 24 or more |
 | Plywood | 5/8 | 4 x 8 | 0 | 0 | 78.00 |  |  | birch, estimate |
 | Plywood | 1/2 | 4 x 8 | 0 | 0 | 52.98 | Home Depot Collingwood | 2026-12-28 | Metrie sanded birch, SKU 1001822308; 10% off 36 or more |
-| Plywood | 1/4 | 4 x 8 | 0 | 0 | 54.59 | RONA / Kent | 2026-12-14 | birch, RONA 2026-12-14 (hardboard is about $45 a 4x8 as two 4x4s at $22.69) |
-| Hardboard | 1/8 | 4 x 8 | 0 | 0 | 45.38 | RONA / Kent | 2026-12-14 | backs; two 4x4s at $22.69 |
+| Plywood | 1/4 | 4 x 8 | 0 | 0 | 36.98 | Home Depot Collingwood | 2026-12-28 | Metrie sanded birch, SKU 1001970036 (drawer bottoms) |
+| Hardboard | 1/8 | 4 x 8 | 0 | 0 | 15.98 | Home Depot Collingwood | 2026-12-28 | Fibrex 3 mm standard hardboard 4 x 8, SKU 1000117636 (backs) |
 | Melamine | 3/4 | 4 x 8 | 0 | 0 | 68.99 | RONA / Kent | 2026-12-14 | white, Kent 2026-12-14 |
 | Melamine | 5/8 | 4 x 8 | 0 | 0 | 60.00 |  |  | estimate |
 | MDF | 3/4 | 4 x 8 | 0 | 0 | 48.98 | BMR | 2026-12-14 | BMR 2026-12-14 |
