@@ -32,7 +32,7 @@ same columns) so the app can read them.
 | Pause | 3 min | Offcut screws |
 | Assembly per cabinet | 1 h | Carcass, back and getting it ready to install |
 | Assembly per drawer | 0.25 h | Box, slides, front and pull |
-| Assembly per door | 0.25 h | Hinges, plates, hanging and adjusting |
+| Assembly per door | 0.17 h | Hinges, plates, hanging and adjusting |
 | Assembly per front | 0.25 h | Doors and drawer fronts made on their own |
 | Edge hole by hand | 0.5 min | Each edge pilot drilled at assembly |
 
