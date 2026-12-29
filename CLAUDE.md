@@ -11,6 +11,8 @@ This list is the single place that says what to read. Chat and project instructi
 
 **Before laying out any CNC job, read `docs/sheet-goods-inventory.md`** (sheets, boards and offcuts on hand) and use a listed piece when the parts fit, offcuts first, before a new sheet or board. Update the list in the same piece of work when a job uses a piece or makes a new offcut (planned when the job is written, in stock once Dave confirms it is cut). The Cabinet Builder web app on the Unraid server edits the same file.
 
+`docs/hardware-inventory.md` holds the full sheets and hardware on hand, their prices, the scrap allowance and the stock log. The Cabinet Builder web app prices every cabinet from it and takes a job's parts off it when Dave marks the export as built. Edit it only in its table format.
+
 Key rules, in short:
 - Run `tools/check_gcode.py` (in this repo, the only copy) on every job `.nc` file before handing it over. It must print OK.
 - Comments use `( )` only, on their own line, under 72 characters, using only letters, digits, spaces and `. , : / + - _`. Anything else risks ALARM:17.

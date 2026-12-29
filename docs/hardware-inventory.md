@@ -1,0 +1,59 @@
+# Hardware and sheet stock
+
+What is on the shelf for building cabinets, and what it cost. The Cabinet Builder web app (Inventory tab)
+reads and edits this file. It uses it to price every cabinet it builds, and to check an export against the
+stock and take the parts off when the job is built. Keep the tables in this format (`|`-separated, the
+same columns) so the app can read them.
+
+- **On hand** counts single items (screws, pairs of slides, sheets), not packs.
+- **Pack** and **Pack price** are what you buy: price in CAD before tax for one pack. The app works out
+  the cost of one item from them.
+- **Reorder at**: the app lists an item to buy when on hand drops to this number (0 = never).
+- Offcuts and part sheets are in `docs/sheet-goods-inventory.md`, not here. This file has full sheets only.
+
+## Costing
+
+| Setting | Value | Notes |
+|---|---|---|
+| Scrap allowance | 20 % | Added to the sheet area each cabinet uses, for kerfs, edge margins and the scrap that is not kept. Each export shows its real scrap, so set this from those. |
+| HST | 13 % | Ontario |
+
+## Full sheets
+
+| Material | Thickness | Size | On hand | Reorder at | Price | Supplier | Updated | Notes |
+|---|---|---|---|---|---|---|---|---|
+| Plywood | 3/4 | 4 x 8 | 0 | 0 | 85.00 | RONA / Kent | 2026-12-14 | birch, $80 to $90 |
+| Plywood | 5/8 | 4 x 8 | 0 | 0 | 78.00 |  |  | birch, estimate |
+| Plywood | 1/2 | 4 x 8 | 0 | 0 | 72.99 | RONA / Kent | 2026-12-14 | birch, RONA 2026-12-14 |
+| Plywood | 1/4 | 4 x 8 | 0 | 0 | 54.59 | RONA / Kent | 2026-12-14 | birch, RONA 2026-12-14 (hardboard is about $45 a 4x8 as two 4x4s at $22.69) |
+| Hardboard | 1/8 | 4 x 8 | 0 | 0 | 45.38 | RONA / Kent | 2026-12-14 | backs; two 4x4s at $22.69 |
+| Melamine | 3/4 | 4 x 8 | 0 | 0 | 68.99 | RONA / Kent | 2026-12-14 | white, Kent 2026-12-14 |
+| Melamine | 5/8 | 4 x 8 | 0 | 0 | 60.00 |  |  | estimate |
+| MDF | 3/4 | 4 x 8 | 0 | 0 | 48.98 | BMR | 2026-12-14 | BMR 2026-12-14 |
+| MDF | 5/8 | 4 x 8 | 0 | 0 | 45.00 | RONA / Kent |  | estimate (RONA 4x4 is $32.79) |
+
+## Hardware
+
+| Key | Item | On hand | Unit | Reorder at | Pack | Pack price | Supplier | Updated | Notes |
+|---|---|---|---|---|---|---|---|---|---|
+| confirmat | Confirmat screw, 7 x 50 mm, flat head, #3 Pozi | 0 | screws | 0 | 50 | 25.00 | Amazon.ca |  | price is an estimate: update it from the Amazon order |
+| slide_screw_euro | Euro screws (system screws), 6.3 x 13 mm, for 5 mm holes | 0 | screws | 0 | 100 | 10.00 | Lee Valley, Richelieu |  | estimate |
+| top_screw | #8 wood screw (length per list) | 0 | screws | 0 | 100 | 9.00 | any hardware store |  | estimate |
+| wall_screw | Cabinet screw, #10 x 3" (washer head) | 0 | screws | 0 | 50 | 25.00 | Home Depot Canada, RONA |  | estimate |
+| glue | Wood glue (PVA), 500 ml bottle | 0 | bottles | 0 | 1 | 10.00 | any hardware store |  | estimate |
+| slide_pair | Drawer slides, side mount, 3-fold ball bearing, full extension, soft close, 20", 100 lb (pair) | 0 | pairs | 0 | 6 | 69.99 | Amazon.ca | 2026-12-14 | Amazon.ca 2026-12-14, 6 pairs |
+| slide_pair_heavy | Heavy-duty drawer slides, side mount, full extension, 200 lb, 20" (pair) | 0 | pairs | 0 | 1 | 52.60 | Lee Valley, cabinetparts.com | 2026-12-14 | Lee Valley 2026-12-14, 20" pair ($44.65 each for 5 or more) |
+| hinge | Blum CLIP top BLUMOTION 110 deg hinge, full overlay, soft close, screw-on | 0 | hinges | 0 | 1 | 15.75 | Richelieu, Lee Valley, cabinetparts.com | 2026-12-14 | RONA 2026-12-14: Blum soft-close $31.49 a pair. Generic soft-close about $7.76 each (10 for $77.59) |
+| hinge_plate | Blum CLIP mounting plate, 0 mm, 2-piece, for Euro screws (5 mm holes) | 0 | plates | 0 | 1 | 3.00 | Richelieu, cabinetparts.com |  | estimate, about $3 each in Canada |
+| shelf_pin | Shelf support pin, 5 mm, steel | 0 | pins | 0 | 50 | 7.20 | Lee Valley | 2026-12-14 | Lee Valley 2026-12-14 |
+| pull | Pull, 5" T-bar, 3" (76 mm) centres, matte black | 0 | pulls | 0 | 30 | 26.99 | Amazon.ca | 2026-12-14 | Amazon.ca 2026-12-14, on sale (list $38.99) |
+| leg | Adjustable cabinet leg, plastic, 95-137 mm (3.74" to 5.37"), with toe-kick clip | 0 | legs | 0 | 12 | 23.99 | Amazon.ca | 2026-12-14 | Amazon.ca 2026-12-14, 12 pack ($2.00 a leg) |
+| edge_band | Iron-on melamine edge banding, white, 13/16" x 50 ft roll | 0 | ft | 0 | 50 | 14.39 | Kent, RONA, Home Hardware (250 ft rolls too) | 2026-12-14 | 2026-12-14, 50 ft roll |
+| lazy_susan | Full-round lazy susan, 2 shelves, adjustable pole | 0 | each | 0 | 1 | 200.00 | Lee Valley, Richelieu, Home Depot, Amazon |  | estimate, Rev-A-Shelf full-round 2-shelf sets vary a lot by size |
+
+## Movements
+
+Every change the app makes to an on-hand count: received, built (taken off for a job) or counted.
+
+| Date | Job | Item | Change | Notes |
+|---|---|---|---|---|
