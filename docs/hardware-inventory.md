@@ -9,6 +9,8 @@ same columns) so the app can read them.
 - **Pack** and **Pack price** are what you buy: price in CAD before tax for one pack. The app works out
   the cost of one item from them.
 - **Reorder at**: the app lists an item to buy when on hand drops to this number (0 = never).
+- **Costing** settings: shop supplies, labour, machine time and electricity, used for every cabinet's cost.
+  Glue and other small supplies are not listed: the shop supplies percentage covers them.
 - Offcuts and part sheets are in `docs/sheet-goods-inventory.md`, not here. This file has full sheets only.
 
 ## Costing
@@ -17,6 +19,21 @@ same columns) so the app can read them.
 |---|---|---|
 | Scrap allowance | 20 % | Added to the sheet area each cabinet uses, for kerfs, edge margins and the scrap that is not kept. Each export shows its real scrap, so set this from those. |
 | HST | 13 % | Ontario |
+| Shop supplies | 3 % | Of the materials: glue, sandpaper, finish and other small supplies that are not priced one by one |
+| Labour rate | 20 $/h | Full rate for assembly and for work at the machine (loading sheets, tool changes) |
+| Labour while the machine cuts | 25 % | Of the labour rate, for the time the machine runs on its own |
+| Machine power | 2.5 kW | Spindle, steppers and dust collection while cutting |
+| Electricity | 0.15 $/kWh | Ontario, all in |
+| Machine wear | 1 $/h | Bits, spoilboard and upkeep, per hour of cutting |
+| Machine time factor | 1 | Times the G-code estimate; set it from the Job Timer real times |
+| Sheet handling | 10 min | A sheet: load, square, zero, height map, unload (half for a flipped part) |
+| Tool change | 1.5 min | Dust shoe off and on |
+| Pause | 3 min | Offcut screws |
+| Assembly per cabinet | 1 h | Carcass, back and getting it ready to install |
+| Assembly per drawer | 0.5 h | Box, slides, front and pull |
+| Assembly per door | 0.25 h | Hinges, plates, hanging and adjusting |
+| Assembly per front | 0.25 h | Doors and drawer fronts made on their own |
+| Edge hole by hand | 0.5 min | Each edge pilot drilled at assembly |
 
 ## Full sheets
 
