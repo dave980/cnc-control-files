@@ -17,7 +17,7 @@ same columns) so the app can read them.
 
 | Setting | Value | Notes |
 |---|---|---|
-| Scrap allowance | 20 % | Added to the sheet area each cabinet uses, for kerfs, edge margins and the scrap that is not kept. Each export shows its real scrap, so set this from those. |
+| Scrap allowance | 10 % | Added to the sheet area each cabinet uses, for kerfs, edge margins and the scrap that is not kept. Each export shows its real scrap, so set this from those. |
 | HST | 13 % | Ontario |
 | Shop supplies | 3 % | Of the materials: glue, sandpaper, finish and other small supplies that are not priced one by one |
 | Labour rate | 20 $/h | Full rate for assembly and for work at the machine (loading sheets, tool changes) |
