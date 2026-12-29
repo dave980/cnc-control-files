@@ -50,6 +50,14 @@ drilled at **X-300 Y-1100**, through one of the bottoms, and the sheet goes on p
 drilled at **X-914 Y-1100**, through the other bottom, and the sheet goes on pin **P2**. The G-code says which
 pin at the top of each tile 2 and tile 3 file. Ordinary jobs still use insert R (X-25.8).
 
-**Open question:** the new board is 1140 mm wide (X0 to X-1140) and a full-width sheet is 1219 mm, so it hangs
-about 79 mm past the board, over where the magazine, tool setter and shoe stand sit on the old board. Full-width
-jobs need those clear of the sheet (or lower than the new board's top).
+**Full-width sheets (Dave, 2026-12-29):** the magazine, tool setter and shoe stand all come off for these jobs. A
+full-width sheet is 1219 mm and this board stops at X-1140, so the last 79 mm needs a removable **filler strip**:
+3/4 in MDF from the same sheet as the board, 79 (X) x 1155 (Y) mm, at X-1140 to X-1219. The sheet is cut right
+through over it, so without the strip those cuts are unsupported.
+
+- Fit the strip before planing, with the three fixtures off, and plane board and strip together so they are flush:
+  the step 5 command with `--length 1219` and `--atc-off`.
+- Screw it down with the heads at least 7.5 mm below the planed top, clear of the magazine, setter and stand
+  mounting holes. Mark which end is the rear: it only sits flush in the spot where it was planed.
+- After the fixtures go back on, check the magazine pocket, tool setter and shoe stand positions before the first
+  `M6` or shoe macro.
