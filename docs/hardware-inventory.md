@@ -22,9 +22,9 @@ same columns) so the app can read them.
 
 | Material | Thickness | Size | On hand | Reorder at | Price | Supplier | Updated | Notes |
 |---|---|---|---|---|---|---|---|---|
-| Plywood | 3/4 | 4 x 8 | 0 | 0 | 85.00 | RONA / Kent | 2026-12-14 | birch, $80 to $90 |
+| Plywood | 3/4 | 4 x 8 | 0 | 0 | 74.98 | Home Depot Collingwood | 2026-12-28 | HDG sanded birch, SKU 1001860350, aisle 16 bay 016; 10% off 24 or more |
 | Plywood | 5/8 | 4 x 8 | 0 | 0 | 78.00 |  |  | birch, estimate |
-| Plywood | 1/2 | 4 x 8 | 0 | 0 | 72.99 | RONA / Kent | 2026-12-14 | birch, RONA 2026-12-14 |
+| Plywood | 1/2 | 4 x 8 | 0 | 0 | 52.98 | Home Depot Collingwood | 2026-12-28 | Metrie sanded birch, SKU 1001822308; 10% off 36 or more |
 | Plywood | 1/4 | 4 x 8 | 0 | 0 | 54.59 | RONA / Kent | 2026-12-14 | birch, RONA 2026-12-14 (hardboard is about $45 a 4x8 as two 4x4s at $22.69) |
 | Hardboard | 1/8 | 4 x 8 | 0 | 0 | 45.38 | RONA / Kent | 2026-12-14 | backs; two 4x4s at $22.69 |
 | Melamine | 3/4 | 4 x 8 | 0 | 0 | 68.99 | RONA / Kent | 2026-12-14 | white, Kent 2026-12-14 |
@@ -36,7 +36,7 @@ same columns) so the app can read them.
 
 | Key | Item | On hand | Unit | Reorder at | Pack | Pack price | Supplier | Updated | Notes |
 |---|---|---|---|---|---|---|---|---|---|
-| confirmat | Confirmat screw, 7 x 50 mm, flat head, #3 Pozi | 0 | screws | 0 | 50 | 25.00 | Amazon.ca |  | price is an estimate: update it from the Amazon order |
+| confirmat | Confirmat screw, 7 x 50 mm, countersunk, hex socket (uxcell) | 0 | screws | 0 | 100 | 38.69 | Amazon.ca | 2026-12-28 | uxcell 7x50mm, pack of 100 ($0.39 each) |
 | slide_screw_euro | Euro screws (system screws), 6.3 x 13 mm, for 5 mm holes | 0 | screws | 0 | 100 | 10.00 | Lee Valley, Richelieu |  | estimate |
 | top_screw | #8 wood screw (length per list) | 0 | screws | 0 | 100 | 9.00 | any hardware store |  | estimate |
 | wall_screw | Cabinet screw, #10 x 3" (washer head) | 0 | screws | 0 | 50 | 25.00 | Home Depot Canada, RONA |  | estimate |
