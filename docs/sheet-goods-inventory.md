@@ -23,6 +23,10 @@ confirmed as cut; **used** = gone.
 | SG-006 | Plywood | 12.0 | 880 x 1620 | 34.6 x 63.8 | in stock | added 2026-12-17 | good 2 sides |
 | SG-007 | Plywood | 19 | 1220 x 1280 | 48.0 x 50.4 | in stock | added 2026-12-17 | good one side |
 | SG-008 | Plywood | 19 | 1130 x 1220 | 44.5 x 48.0 | in stock | added 2026-12-17 | Good 2 Sides |
+| SG-009 | Plywood | 3.2 | 1150 x 1628 | 45.3 x 64.1 | planned | base 2026-12-28 2325, sheet_3.2mm_1 | offcut line at Y -809 on tile 1 |
+| SG-010 | Plywood | 6.4 | 1150 x 1853 | 45.3 x 73.0 | planned | base 2026-12-28 2325, sheet_6.4mm_1 | offcut line at Y -584 on tile 1 |
+| SG-011 | Plywood | 12.7 | 1150 x 1840 | 45.3 x 72.4 | planned | base 2026-12-28 2325, sheet_12.7mm_1 | offcut line at Y -597 on tile 1 |
+| SG-012 | Plywood | 19.0 | 1150 x 1205 | 45.3 x 47.4 | planned | base 2026-12-28 2325, sheet_19.0mm_2 | offcut line at Y -1232 on tile 2 |
 
 ## Used
 
