@@ -62,8 +62,6 @@ same columns) so the app can read them.
 | slide_pair | Drawer slides, side mount, 3-fold ball bearing, full extension, soft close, 20", 100 lb (pair) | 6 | pairs | 0 | 6 | 69.99 | Amazon.ca | 2026-12-14 | Amazon.ca 2026-12-14, 6 pairs |
 | slide_pair_heavy | Heavy-duty drawer slides, side mount, full extension, 200 lb, 20" (pair) | 0 | pairs | 0 | 1 | 52.60 | Lee Valley, cabinetparts.com | 2026-12-14 | Lee Valley 2026-12-14, 20" pair ($44.65 each for 5 or more) |
 | hinge_generic | Chibery frameless soft-close hinge, 110 deg, full overlay, clip-on plate and screws included | 50 | hinges | 0 | 50 | 90.93 | Amazon.ca | 2026-12-28 | 50-pack, $1.82 each (the 20-pack is $52.99) |
-| hinge | Blum CLIP top BLUMOTION 110 deg hinge, full overlay, soft close, screw-on | 0 | hinges | 0 | 1 | 15.75 | Richelieu, Lee Valley, cabinetparts.com | 2026-12-14 | RONA 2026-12-14: Blum soft-close $31.49 a pair. Generic soft-close about $7.76 each (10 for $77.59) |
-| hinge_plate | Blum CLIP mounting plate, 0 mm, 2-piece, for Euro screws (5 mm holes) | 0 | plates | 0 | 1 | 3.00 | Richelieu, cabinetparts.com |  | estimate, about $3 each in Canada |
 | shelf_pin | Shelf support pin, 5 mm, steel | 0 | pins | 0 | 50 | 7.20 | Lee Valley | 2026-12-14 | Lee Valley 2026-12-14 |
 | pull | Pull, 5" T-bar, 3" (76 mm) centres, matte black | 0 | pulls | 0 | 30 | 26.99 | Amazon.ca | 2026-12-14 | Amazon.ca 2026-12-14, on sale (list $38.99) |
 | leg | Adjustable cabinet leg, plastic, 95-137 mm (3.74" to 5.37"), with toe-kick clip | 0 | legs | 0 | 12 | 23.99 | Amazon.ca | 2026-12-14 | Amazon.ca 2026-12-14, 12 pack ($2.00 a leg) |
