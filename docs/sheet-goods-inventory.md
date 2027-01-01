@@ -25,6 +25,7 @@ confirmed as cut; **used** = gone.
 | SG-008 | Plywood | 19 | 1130 x 1220 | 44.5 x 48.0 | in stock | added 2026-12-17 | Good 2 Sides |
 | SG-009 | Aluminum 6061 | 10 | 490 x 1240 | 19.3 x 48.8 | in stock | Metal Mart Barrie |  |
 | SG-010 | MDF | 19 | 1245 x 1305 | 49.0 x 51.4 | in stock | added 2027-01-01 |  |
+| SG-011 | Butcher Block | 32 | 990 x 885 | 39.0 x 34.8 | in stock | added 2027-01-01 |  |
 
 ## Used
 
