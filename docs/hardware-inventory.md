@@ -60,7 +60,7 @@ same columns) so the app can read them.
 | top_screw | #8 wood screw (length per list) | 0 | screws | 0 | 100 | 9.00 | any hardware store |  | estimate |
 | wall_screw | Cabinet screw, #10 x 3" (washer head) | 0 | screws | 0 | 50 | 25.00 | Home Depot Canada, RONA |  | estimate |
 | slide_pair | FCOUMY drawer slides, side mount, 3-fold ball bearing, full extension, soft close, 20", 100 lb (pair) | 6 | pairs | 0 | 6 | 69.99 | Amazon.ca | 2026-12-14 | Amazon.ca 2026-12-14, 6 pairs |
-| slide_pair_vevor | VEVOR drawer slides, side mount, full extension, 20", 100 lb (pair), 4605S2.500 | 0 | pairs | 0 | 10 | 88.90 | Amazon.ca | 2027-01-01 | 10 pairs, $8.89 a pair; bought 2026-12-14, not counted yet |
+| slide_pair_vevor | VEVOR drawer slides, side mount, full extension, 20", 100 lb (pair), 4605S2.500 | 10 | pairs | 0 | 10 | 88.90 | Amazon.ca | 2027-01-01 | 10 pairs, $8.89 a pair; bought 2026-12-14 |
 | slide_pair_heavy | Heavy-duty drawer slides, side mount, full extension, 200 lb, 20" (pair) | 0 | pairs | 0 | 1 | 52.60 | Lee Valley, cabinetparts.com | 2026-12-14 | Lee Valley 2026-12-14, 20" pair ($44.65 each for 5 or more) |
 | hinge_generic | Chibery frameless soft-close hinge, 110 deg, full overlay, clip-on plate and screws included | 50 | hinges | 0 | 50 | 90.93 | Amazon.ca | 2026-12-28 | 50-pack, $1.82 each (the 20-pack is $52.99) |
 | shelf_pin | Shelf support pin, 5 mm, steel | 0 | pins | 0 | 50 | 7.20 | Lee Valley | 2026-12-14 | Lee Valley 2026-12-14 |
@@ -77,3 +77,4 @@ Every change the app makes to an on-hand count: received, built (taken off for a
 |---|---|---|---|---|
 | 2027-01-01 |  | Chibery frameless soft-close hinge, 110 deg, full overlay, clip-on plate and screws included | +50 | received |
 | 2027-01-01 |  | Drawer slides, side mount, 3-fold ball bearing, full extension, soft close, 20", 100 lb (pair) | +6 | received |
+| 2027-01-01 |  | VEVOR drawer slides, side mount, full extension, 20", 100 lb (pair), 4605S2.500 | +10 | counted: 10 |
