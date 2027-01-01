@@ -28,6 +28,7 @@ confirmed as cut; **used** = gone.
 | SG-011 | Butcher Block | 32 | 990 x 885 | 39.0 x 34.8 | in stock | added 2027-01-01 |  |
 | SG-012 | MDF | 19 | 610 x 1245 | 24.0 x 49.0 | in stock | added 2027-01-01 |  |
 | SG-013 | MDF | 19 | 610 x 1245 | 24.0 x 49.0 | in stock | added 2027-01-01 |  |
+| SG-014 | MDF | 16 | 620 x 1245 | 24.4 x 49.0 | in stock | added 2027-01-01 |  |
 
 ## Used
 
