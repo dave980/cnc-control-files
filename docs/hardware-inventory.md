@@ -57,6 +57,7 @@ same columns) so the app can read them.
 | confirmat | Confirmat screw, 7 x 50 mm, countersunk, hex socket (uxcell) | 0 | screws | 0 | 100 | 38.69 | Amazon.ca | 2026-12-28 | uxcell 7x50mm, pack of 100 ($0.39 each) |
 | confirmat_small | Confirmat screw, 5 x 40 mm, countersunk, hex socket (uxcell), for 1/2" drawer boxes | 0 | screws | 0 | 100 | 22.09 | Amazon.ca | 2026-12-28 | uxcell 5x40mm, pack of 100 |
 | slide_screw_euro | Euro screws (system screws), 6.3 x 13 mm, for 5 mm holes | 0 | screws | 0 | 100 | 10.00 | Lee Valley, Richelieu |  | estimate |
+| slide_screw_box | #8 x 1/2" pan-head wood screws, drawer slides to the drawer boxes | 0 | screws | 0 | 100 | 8.00 | any hardware store |  | estimate |
 | top_screw | #8 wood screw (length per list) | 0 | screws | 0 | 100 | 9.00 | any hardware store |  | estimate |
 | wall_screw | Cabinet screw, #10 x 3" (washer head) | 0 | screws | 0 | 50 | 25.00 | Home Depot Canada, RONA |  | estimate |
 | slide_pair | FCOUMY drawer slides, side mount, 3-fold ball bearing, full extension, soft close, 20", 100 lb (pair) | 6 | pairs | 0 | 6 | 69.99 | Amazon.ca | 2026-12-14 | Not restocked: use these up, VEVOR is the stocked slide (2027-01-01) |
