@@ -32,6 +32,7 @@ confirmed as cut; **used** = gone.
 | SG-015 | MDF | 16 | 620 x 980 | 24.4 x 38.6 | in stock | added 2027-01-01 |  |
 | SG-016 | Plywood | 19 | 620 x 1220 | 24.4 x 48.0 | in stock | added 2027-01-02 | G1S |
 | SG-017 | HDPE White | 13.5 | 24 x 48 | 0.9 x 1.9 | in stock | added 2027-01-02 |  |
+| SG-018 | Plexiglass Clear | 1/4" | 457 x 610 | 18.0 x 24.0 | in stock | added 2027-01-02 |  |
 
 ## Used
 
