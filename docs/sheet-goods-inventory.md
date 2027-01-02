@@ -30,6 +30,7 @@ confirmed as cut; **used** = gone.
 | SG-013 | MDF | 19 | 610 x 1245 | 24.0 x 49.0 | in stock | added 2027-01-01 |  |
 | SG-014 | MDF | 16 | 620 x 1245 | 24.4 x 49.0 | in stock | added 2027-01-01 |  |
 | SG-015 | MDF | 16 | 620 x 980 | 24.4 x 38.6 | in stock | added 2027-01-01 |  |
+| SG-016 | Plywood | 19 | 620 x 1220 | 24.4 x 48.0 | in stock | added 2027-01-02 | G1S |
 
 ## Used
 
